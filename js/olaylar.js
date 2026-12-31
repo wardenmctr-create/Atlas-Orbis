@@ -10,6 +10,30 @@ const buyuk = (o, f = () => true) => sec(o, o.C.filter(c => c.parca && c.usta < 
 const ad = (o, u) => o.C[u].ad;
 const bas = o => ({});
 export const OLAYLAR = {
+  kedi: { a: 1, k: bas, b: 'Meclise kedi girdi', y: () => 'Bir sokak kedisi bütçe görüşmesinde kürsüye yattı. Ülke bütçeyi unuttu, kediyi konuşuyor.', s: [
+    ['Resmî kedi ilan et', 'Halk bayılır', o => { ist(o, 4); par(o, -.2); return 'Kediye makam minderi verildi. Anketlerde birinci.'; }],
+    ['Bütçeyi hızla geçir', 'Ekonomi büyür, fark eden kızar', o => { buy(o, 1.2); ist(o, -3); return 'Herkes kediye bakarken bütçe onaylandı.'; }],
+    ['Kediyi dışarı çıkar', 'İstikrar düşer', o => { ist(o, -5); return 'Kedi çıkarıldı. Meydanda miyavlı protesto var.'; }]] },
+  yemek: { a: 2, k: o => { const u = komsu(o, k => o.iliski(o.ben, k) > -50); return u === null ? null : { u }; }, b: 'Yemek kimin?', y: (o, c) => `${ad(o, c.u)} senin milli yemeğini kendi adına tescil ettirdi. Sosyal medya savaş istiyor.`, s: [
+    ['Ortak mutfak festivali yap', 'İlişki artar', (o, c) => { par(o, -.6); ilk(o, c.u, 14); return 'İki taraf da doydu, tartışma kapandı.'; }],
+    ['Uluslararası dava aç', 'İstikrar artar, ilişki düşer', (o, c) => { ist(o, 5); ilk(o, c.u, -12); return 'Hâkim iki tarafı da tattı, karar yıllar sürecek.'; }],
+    ['Onların tatlısını tescil et', 'Yarı yarıya', (o, c) => { if (o.sans() < .5) { ist(o, 7); ilk(o, c.u, -6); return 'Karşı hamle tuttu, ülke kahkahaya boğuldu.'; } ilk(o, c.u, -18); return 'Şaka anlaşılmadı, büyükelçi geri çağrıldı.'; }]] },
+  internet: { a: 2, k: bas, b: 'İnternet gitti', y: () => 'Bir çapa ana kabloyu kopardı. İnsanlar birbirinin yüzüne bakmak zorunda kaldı.', s: [
+    ['Acil onarım gemisi yolla', 'Pahalı, ekonomi korunur', o => { par(o, -2); buy(o, .4); return 'Kablo bir gecede bağlandı.'; }],
+    ['Uydu hattı kur', 'Çok pahalı, teknoloji artar', o => { par(o, -4.5); o.C[o.ben].teknik += .03; return 'Ülke artık yedek uydu hattına sahip.'; }],
+    ['Kitap okuma haftası ilan et', 'Bedava, ekonomi zarar görür', o => { ist(o, 3); buy(o, -.8); return 'Kütüphanelerde yer kalmadı, borsada herkes gitti.'; }]] },
+  harita: { a: 2, k: o => { const u = komsu(o); return u === null ? null : { u }; }, b: 'Haritada hata var', y: (o, c) => `${ad(o, c.u)} ders kitaplarında sınırını üç santim kaydırmış. "Baskı hatası" diyorlar.`, s: [
+    ['Cetvel hediye et', 'Halk güler, ilişki biraz düşer', (o, c) => { ist(o, 4); ilk(o, c.u, -4); return 'Altın kaplama cetvel törenle teslim edildi.'; }],
+    ['Kitapların toplanmasını iste', 'İlişki sert düşer, istikrar artar', (o, c) => { ist(o, 6); ilk(o, c.u, -18); return 'Kitaplar toplandı, kızgınlık kaldı.'; }],
+    ['Görmezden gel', 'İlişki artar, içeride tepki', (o, c) => { ist(o, -4); ilk(o, c.u, 8); return 'Konu kapandı ama muhalefet kapatmadı.'; }]] },
+  hayalet: { a: 2, k: o => o.birlikleri(o.ben, 'kara').length > 2 ? {} : null, b: 'Kayıp konvoy', y: () => 'Bir ikmal konvoyu navigasyona uyup tarlaya girdi. Köylüler çay ikram ediyor.', s: [
+    ['Köye yol yap', 'Para gider, halk sever', o => { par(o, -1.2); ist(o, 5); buy(o, .3); return 'Köy yola, konvoy adrese kavuştu.'; }],
+    ['Haritacıları eğit', 'Teknoloji artar', o => { par(o, -2); o.C[o.ben].teknik += .015; return 'Ordunun haritaları yenilendi.'; }],
+    ['Tatbikattı de', 'Yarı yarıya', o => { if (o.sans() < .5) { ist(o, 4); return 'Herkes inandı. Köylüler bile.'; } ist(o, -5); return 'Çay fotoğrafları yayıldı, kimse inanmadı.'; }]] },
+  robot: { a: 2, k: o => o.C[o.ben].teknik > .8 ? {} : null, b: 'Robot memur', y: () => 'Yapay zekâlı memur bir günde bütün evrakı bitirdi. Kalan memurlar tedirgin.', s: [
+    ['Her daireye koy', 'Ekonomi ve teknoloji artar, istikrar düşer', o => { buy(o, 2); o.C[o.ben].teknik += .015; ist(o, -6); return 'Kuyruklar bitti, kahvehaneler doldu.'; }],
+    ['Çay molası öğret', 'İstikrar artar', o => { ist(o, 5); return 'Robot artık "öğleden sonra gel" diyebiliyor.'; }],
+    ['Fişini çek', 'Bir şey değişmez', o => { ist(o, 1); return 'Evrak yeniden birikmeye başladı.'; }]] },
   sinir: { a: 3, k: o => { const u = komsu(o, k => o.iliski(o.ben, k) < 25 && !o.muttefik(o.ben, k)); return u === null ? null : { u }; }, b: 'Sınırda silah sesleri', y: (o, c) => `${ad(o, c.u)} devriyesi ile sınır birliklerin çatıştı. Halk cevap bekliyor.`, s: [
     ['Nota ver', 'İlişki biraz düşer', (o, c) => { ilk(o, c.u, -6); ist(o, 1); return 'Nota iletildi, sınır sakinleşti.'; }],
     ['Sınıra birlik yığ', 'İstikrar artar, ilişki sert düşer', (o, c) => { ilk(o, c.u, -20); ist(o, 4); par(o, -.6); return `${ad(o, c.u)} sınırına yeni birlikler kaydırıldı.`; }],
