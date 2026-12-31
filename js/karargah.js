@@ -22,7 +22,7 @@ export function karargahKur(A) {
   }
   /** hedefi vurabilecek en iyi birliğimiz */
   function vurucu(x, y, b) { const o = O(); return o.birlikleri(o.ben).filter(q => !q.yol && o.menzil(q) >= km(q.x, q.y, x, y) && (q.hazir || 0) <= o.gun && !(q.s === 'kara' && (b?.s === 'deniz' && !q.kv.fuze || q.em))).sort((p, q) => (q.s === 'hava') - (p.s === 'hava') || o.gucu(q) - o.gucu(p))[0]; }
-  const vur = (id, x, y, t) => { const r = yap('vur', id, x, y, t); haber(r[1], r[0] ? 'zafer' : 'kriz'); };
+  const vur = (id, x, y, t) => { const r = yap('vur', id, x, y, t); if (!r[0]) haber(r[1], 'kriz'); };
   $('birlikBar').addEventListener('click', e => {
     const k = e.target.closest('[data-k]'), t = e.target.closest('[data-b]')?.dataset.b, o = O(), b = o.bir(sec); if (k) return ac_(+k.dataset.k, kume); if (!t) return; if (!b) return kapat();
     ({ kapat, vazgec() { kip = null; ciz(); }, git() { kip = 'git'; ciz(); }, vur() { kip = 'vur'; bsk = ''; ciz(); }, baskin() { kip = 'vur'; bsk = 'baskin'; ciz(); }, kat() { kip = 'kat'; ciz(); }, dur() { yap('dur', b.id); ciz(); }, bol() { const y = yap('birlikBol', b.id); if (!y) return haber('Bu birlik daha fazla bölünmez.'); haber(`${b.ad} ikiye bölündü, yeni birlik ${y.ad}.`); ac_(b.id, [b.id, y.id]); }, takviye() { kurPencere({ s: b.s, id: b.id, p: b.p }); }, vurdur() { const v = vurucu(b.x, b.y, b); if (!v) return haber('Menzilde hazır uçak, gemi ya da komando yok. Hava filosunu yaklaştır.', 'kriz'); vur(v.id, b.x, b.y); if (o.bir(sec)) ciz(); else kapat(); }, hedef() { if (b.s !== 'kara') return Z().uc(b.x, b.y); A.sehreSaldir({ p: b.p, ad: konum(b) }); kapat(); }, ulke() { kapat(); A.ulke(o.efendi(b.c)); } })[t]?.(); ust();
