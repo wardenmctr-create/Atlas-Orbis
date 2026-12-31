@@ -1,6 +1,6 @@
 // Haritadaki 3D birlikler. Tek bir boş countryball vardır; bayrak, ülke ekrana ilk geldiğinde koddan giydirilir.
 import { EN, sar } from './harita.js'; import { BIRIM } from './kuvvet.js';
-const AR = ['tank', 'arazi', 'topcu', 'heli', 'hss', 'ucak', 'siha', 'iha', 'gemi', 'denizalti', 'cikarma', 'ucakgemi'], K = 104, FW = 84, FH = 63, CB = 168, R = 57.5, OX = 84, OY = 90;
+const AR = ['tank', 'arazi', 'topcu', 'heli', 'hss', 'fuze', 'ucak', 'siha', 'iha', 'gemi', 'denizalti', 'cikarma', 'ucakgemi'], K = 104, FW = 84, FH = 63, CB = 168, R = 57.5, OX = 84, OY = 90;
 const KIRPIK = new Set('ca fr gr ch az jp cz cn dk id fi kr es kg hu kktc sg pa cl bm'.split(' '));
 let arac, cb, bay, BL = [], OL = [], hazir = 0; const toplar = new Map(), al = u => new Promise((r, h) => { const i = new Image(); i.onload = () => r(i); i.onerror = h; i.src = u; });
 export async function simgeYukle(b) { BL = b.b; OL = b.o; [arac, cb, bay] = await Promise.all(['veri/araclar.webp', 'veri/cb.webp', 'veri/bayraklar.webp'].map(al)); hazir = 1; }
@@ -18,10 +18,10 @@ export function top(c) {
 export function topCiz(c, ulke, x, y, b) { const t = top(ulke); if (t) c.drawImage(t, 24, 28, 120, 112, x - b / 2, y - b * .467, b, b * .933); }
 export function aracCiz(c, ad, x, y, b, a = .4) { if (!hazir) return; const s = AR.indexOf(ad), k = ((Math.round(a / (Math.PI / 8)) % 16) + 16) % 16; c.drawImage(arac, k * K, s * K, K, K, x - b / 2, y - b / 2, b, b); }
 /** arayüzde küçük görsel */
-export const aracResim = (ad, b = 44) => (ad = ad === 'komando' ? 'arazi' : ad, `<i class="ar" style="width:${b}px;height:${b}px;background-size:${b * 16}px ${b * 12}px;background-position:-${b * (ad === 'gemi' || ad === 'denizalti' || ad === 'cikarma' || ad === 'ucakgemi' ? 1 : 14)}px -${b * AR.indexOf(ad)}px"></i>`);
+export const aracResim = (ad, b = 44) => (ad = ad === 'komando' ? 'arazi' : ad, `<i class="ar" style="width:${b}px;height:${b}px;background-size:${b * 16}px ${b * 13}px;background-position:-${b * (ad === 'gemi' || ad === 'denizalti' || ad === 'cikarma' || ad === 'ucakgemi' ? 1 : 14)}px -${b * AR.indexOf(ad)}px"></i>`);
 export function topResim(ulke, b = 44) { const t = top(ulke); if (!t) return ''; const e = document.createElement('canvas'); e.width = 120; e.height = 112; e.getContext('2d').drawImage(t, -24, -28); return `<img class="top" alt="" width="${b}" height="${Math.round(b * .933)}" src="${e.toDataURL()}">`; }
 /** birliğin haritada görünecek araçları, önem sırasıyla */
-export function yuz(b) { const v = b.kv; if (b.s === 'hava') return ['ucak', 'siha', 'iha'].filter(k => v[k]).slice(0, 2); if (b.s === 'deniz') return ['ucakgemi', 'gemi', 'denizalti', 'cikarma'].filter(k => v[k]).slice(0, 2); return b.gemide ? ['cikarma'] : v.tank ? v.topcu > v.tank * 2 ? ['topcu', v.heli ? 'heli' : 'tank'] : ['tank', v.heli ? 'heli' : 'topcu'] : v.topcu ? ['topcu', 'arazi'] : ['arazi']; }
+export function yuz(b) { const v = b.kv; if (b.s === 'hava') return ['ucak', 'siha', 'iha'].filter(k => v[k]).slice(0, 2); if (b.s === 'deniz') return ['ucakgemi', 'gemi', 'denizalti', 'cikarma'].filter(k => v[k]).slice(0, 2); return b.gemide ? ['cikarma'] : v.fuze >= 40 && v.tank < 60 ? ['fuze', 'arazi'] : v.tank ? v.topcu > v.tank * 2 ? ['topcu', v.heli ? 'heli' : 'tank'] : ['tank', v.heli ? 'heli' : 'topcu'] : v.topcu ? ['topcu', 'arazi'] : v.fuze ? ['fuze'] : ['arazi']; }
 export const sayisi = b => b.s === 'kara' ? (b.asker >= 10 ? Math.round(b.asker) : Math.max(.1, b.asker).toFixed(1).replace('.', ',')) + ' bin' : b.s === 'hava' ? String((b.kv.ucak || 0) + (b.kv.siha || 0) || b.kv.iha || 0) : String((b.kv.gemi || 0) + (b.kv.denizalti || 0) + (b.kv.cikarma || 0) + (b.kv.ucakgemi || 0));
 const yer = new WeakMap();
 /** z: Cizim. Her dünya kopyası için çağrılır; dokunma kutularını z.bk listesine yazar */
@@ -30,7 +30,7 @@ export function birlikCiz(z, c, t) {
   for (const b of o.birlikler) {
     const biz = ben >= 0 && o.efendi(b.c) === ben, dus = D.has(b.c); if (!biz && !(dus ? v.s > 1.6 : v.s > (ben < 0 ? 4 : 4.6)) || v.s < .7) continue;
     let q = yer.get(b); if (!q || Math.abs(q[0] - b.x) > EN / 2 || z.anlik) yer.set(b, q = [b.x, b.y]); const dx = b.x - q[0], dy = b.y - q[1]; if (Math.abs(dx) + Math.abs(dy) > .004) { q[0] += dx * ks; q[1] += dy * ks; z.iste = 1; } else { q[0] = b.x; q[1] = b.y; }
-    const [x, y] = z.ekran(q[0], q[1]); if (x < -60 || y < -60 || x > z.G + 60 || y > z.Y + 60) continue; l.push({ b, x, y, biz, dus });
+    const [x, y] = z.ekran(q[0], q[1]); if (!b.yol && !b.em && b.s !== 'deniz' && v.s > 11) q.k = 1; else q.k = 0; if (x < -60 || y < -60 || x > z.G + 60 || y > z.Y + 60) continue; l.push({ b, x, y: q.k ? y + 34 : y, biz, dus });
   }
   // üst üste gelen birlikler tek kümede toplanır
   const s = v.s, B = s < 2 ? 30 : s < 5 ? 38 : s < 14 ? 46 : 54, ar = B * 1.02, kume = []; l.sort((a, b) => (b.biz - a.biz) || (b.dus - a.dus) || (b.b.id === z.birSec) - (a.b.id === z.birSec) || a.b.id - b.b.id);

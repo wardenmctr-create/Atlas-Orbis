@@ -47,6 +47,8 @@ input[type=range]{accent-color:var(--vurgu);padding:0;border:0;min-height:32px}
 .uret{display:grid}.uret>div{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--cizgi);padding:3px 0}.uret span{flex:1;font-weight:700;line-height:1.2}.uret small,.tb small{display:block;font-weight:500;font-size:14px;color:var(--ikincil)}.uret button{width:44px;min-height:44px;padding:0;font-size:22px}.uret b{min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
 .tl{max-height:34vh;overflow-y:auto;outline:0}.tl h3{font-size:16px}.tb{font-weight:700;border-bottom:1px solid var(--cizgi);padding:4px 0}.tb span{line-height:1.2}
 body.birlikli #araclar,body.birlikli #olcek{display:none}
+.ars{display:flex;gap:10px;align-items:center}.ars>div{flex:1}.ars button{flex:none;max-width:38%;line-height:1.2}.ars button small{display:block;font-size:13px;font-weight:500}.ars.tamam span{color:var(--iyi);font-weight:700}.satir b small{font-weight:500}
+.bsr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.bsr div{padding:8px 10px;border-radius:8px;background:var(--zemin);color:var(--ikincil);line-height:1.25}.bsr small{display:block;font-size:14px}.bsr .var{background:#F4C64E;color:var(--murekkep)}
 .kirpik{display:flex;gap:14px;align-items:center}.kirpik>div{flex:1;display:grid;gap:6px}
 #cizimBar span{flex:1}#secimBar .ozet{flex:1 1 100%;display:flex;gap:4px 14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 #haberler{position:fixed;z-index:5;left:8px;right:8px;top:calc(var(--ust) + 6px);display:grid;gap:6px;pointer-events:none;justify-items:center}
