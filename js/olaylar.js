@@ -81,6 +81,7 @@ OLAYLAR.ultimatom = { a: 0, k: () => null, b: 'Uluslararası ültimatom', y: (o,
 export function olaySec(o) { const l = []; for (const [id, e] of Object.entries(OLAYLAR)) { if (o.sonOlaylar.includes(id)) continue; const c = e.k(o); if (c) l.push([id, c, e.a]); } let t = l.reduce((s, x) => s + x[2], 0) * o.sans(); for (const [id, c, a] of l) if ((t -= a) <= 0) return { id, c }; return null; }
 // ------------------------------------------------------------ hedefler
 const muttefikSay = o => o.C.filter(c => c.parca && c.usta < 0 && c.i !== o.ben && o.muttefik(o.ben, c.i)).length;
+export function hedefBasla(o) { if (!o.hedefler.length) o.hedefler = ['eko', 'toprak', 'dost'].map(t => hedefKur(o, t)); }
 export function hedefKur(o, tur, kat = 1) {
   const c = o.C[o.ben], h = { tur, kat, son: o.gun + 365 * 3, bas: 0, ist: 0 };
   if (tur === 'eko') { h.bas = c.gsyh; h.ist = c.gsyh * (1.1 + .02 * kat); h.metin = `Ekonomiyi %${10 + 2 * kat} büyüt`; }
@@ -91,6 +92,6 @@ export function hedefKur(o, tur, kat = 1) {
 }
 export const hedefDeger = (o, h) => { const c = o.C[o.ben]; return h.tur === 'eko' ? c.gsyh : h.tur === 'dost' ? muttefikSay(o) : h.tur === 'huzur' ? c.istikrar : c.alan; };
 export function hedefBak(o) {
-  if (!o.hedefler.length) o.hedefler = ['eko', 'toprak', 'dost'].map(t => hedefKur(o, t));
+  hedefBasla(o);
   o.hedefler = o.hedefler.map(h => { const v = hedefDeger(o, h), t = h.tur === 'huzur' ? 'toprak' : h.tur; if (v >= h.ist) { par(o, 10); ist(o, 6); o.puan += 100 * h.kat; o.yaz(`Hedef tamamlandı: ${h.metin}. Hazineye ${mil(o, 10).toFixed(1)} milyar $ ve istikrar geldi.`, 'zafer', [o.ben]); return hedefKur(o, t, h.kat + 1); } if (o.gun > h.son) { ist(o, -3); o.yaz(`Hedefin süresi doldu: ${h.metin}.`, 'kriz', [o.ben]); return hedefKur(o, t, h.kat); } return h; });
 }

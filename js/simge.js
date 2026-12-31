@@ -1,5 +1,5 @@
 // Haritadaki 3D birlikler. Tek bir boş countryball vardır; bayrak, ülke ekrana ilk geldiğinde koddan giydirilir.
-import { EN, sar, Y as ENLEM } from './harita.js'; import { BIRIM } from './kuvvet.js';
+import { EN, sar, Y as ENLEM } from './harita.js'; import { BIRIM, km } from './kuvvet.js';
 const AR = ['tank', 'arazi', 'topcu', 'heli', 'hss', 'fuze', 'ucak', 'siha', 'iha', 'gemi', 'denizalti', 'cikarma', 'ucakgemi'], K = 104, FW = 84, FH = 63, CB = 168, R = 57.5, OX = 84, OY = 90;
 const KIRPIK = new Set('ca fr gr ch az jp cz cn dk id fi kr es kg hu kktc sg pa cl bm'.split(' '));
 let arac, cb, bay, BL = [], OL = [], hazir = 0; const toplar = new Map(), al = u => new Promise((r, h) => { const i = new Image(); i.onload = () => r(i); i.onerror = h; i.src = u; });
@@ -48,6 +48,7 @@ export function birlikCiz(z, c, t) {
     let q = yer.get(b); if (!q || Math.abs(q[0] - b.x) > EN / 2 || z.anlik) yer.set(b, q = [b.x, b.y]); const dx = b.x - q[0], dy = b.y - q[1]; if (Math.abs(dx) + Math.abs(dy) > .004) { q[0] += dx * ks; q[1] += dy * ks; z.iste = 1; } else { q[0] = b.x; q[1] = b.y; }
     const [x, y] = z.ekran(q[0], q[1]); if (!b.yol && !b.em && b.s !== 'deniz' && v.s > 11) q.k = 1; else q.k = 0; if (x < -60 || y < -60 || x > z.G + 60 || y > z.Y + 60) continue; l.push({ b, x, y: q.k ? y + 34 : y, biz, dus });
   }
+  const S = z.menzil && z.birSec && o.bir(z.birSec); if (S) { const [x, y] = z.ekran(S.x, S.y), e = z.ekran(S.x + 1, S.y)[0] - x, d = km(S.x, S.y, S.x + 1, S.y), dy = km(S.x, S.y, S.x, S.y + 1), r = z.menzil / d * e, R = z.menzil / dy * e; c.beginPath(); c.ellipse(x, y, r, R, 0, 0, 7); c.fillStyle = '#F4C64E1C'; c.fill(); c.strokeStyle = '#F4C64E'; c.lineWidth = 2.5; c.setLineDash([8, 6]); c.stroke(); c.setLineDash([]); }
   // üst üste gelen birlikler tek kümede toplanır
   const s = v.s, B = s < 2 ? 30 : s < 5 ? 38 : s < 14 ? 46 : 54, ar = B * 1.02, kume = []; l.sort((a, b) => (b.biz - a.biz) || (b.dus - a.dus) || (b.b.id === z.birSec) - (a.b.id === z.birSec) || a.b.id - b.b.id);
   for (const q of l) { const k = kume.find(k => Math.abs(k.x - q.x) < ar && Math.abs(k.y - q.y) < ar * .8 && k.biz === q.biz && k.dus === q.dus && (q.biz || k.l[0].b.c === q.b.c) && (k.l[0].b.s === q.b.s || Math.hypot(k.x - q.x, k.y - q.y) < 9 && s < 4)); if (k) k.l.push(q); else kume.push({ x: q.x, y: q.y, biz: q.biz, dus: q.dus, l: [q] }); }
