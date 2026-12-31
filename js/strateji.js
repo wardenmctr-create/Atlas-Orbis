@@ -63,6 +63,16 @@ export const strateji = {
   // --- başarımlar
   basar(k) { if (this.ben < 0 || this.ek.bas.includes(k)) return; this.ek.bas.push(k); this.puan += 25; this.bildir('basarim', k); },
   basarBak() { const c = this.C[this.ben], b = k => this.basar(k), E = this.ek; if (!c?.parca) return; E.alan0 ??= c.alan; if (c.alan > E.alan0 * 1.25) b('fatih'); if (c.alan > 5e6 && E.alan0 < 5e6) b('cihan'); if (c.alan > 15e6 && E.alan0 < 15e6) b('sultan'); if (this.ticaretleri(this.ben).length >= 5) b('tuccar'); if (Object.values(c.ar || {}).filter(x => x === 1).length >= 6) b('bilim'); if (c.para > 100) b('zengin'); if (c.para < 0) b('iflas'); if (this.savasta(this.ben).length) E.savasG = this.gun; if (this.gun - (E.savasG || 0) >= 1095) b('baris'); if (this.C.filter(x => x.parca && x.i !== this.ben && this.muttefik(this.ben, x.i)).length >= 10 && E.dost0 === false) b('dost'); E.dost0 ??= this.C.filter(x => x.parca && this.muttefik(this.ben, x.i)).length >= 10; if (E.dost0) E.dost0 = this.C.filter(x => x.parca && this.muttefik(this.ben, x.i)).length >= 10; },
+  // --- başlangıç senaryoları
+  senaryo(k) {
+    const B = this.ben, A = this.C[B], h = this.h;
+    if (k === 'barut') { this.kitle = 3; for (const [i, v] of this.iliskiler) this.iliskiler.set(i, cl(v - 18, -100, 100)); for (const c of this.C) { if (!c.parca || c.usta >= 0) continue; for (const q of new Set([...this.komsuUlkeler(c.i).keys()].map(x => this.efendi(x)))) if (q > c.i && !this.muttefik(c.i, q)) this.iliskiEkle(c.i, q, -10 - this.sans() * 45); } this.taban = new Map(this.iliskiler); this.yaz('Dünya barut fıçısına döndü. Herkes komşusuna yan bakıyor, bir kıvılcım yeter.', 'kriz', [B]); }
+    if (k === 'sehir') {
+      const b = A.baskent >= 0 && this.sahip[A.baskent] === B ? A.baskent : this.hepsi(B).reduce((x, p) => h.nufus[p] > h.nufus[x] ? p : x), S = new Set(); for (const kd of [7, 5, 3]) { S.clear(); h.kumeyiAc(h.dugum(b, kd), kd, p => { if (this.sahip[p] === B) S.add(p); }); if (S.size < A.parca * .3) break; } const l = this.hepsi(B).filter(p => !S.has(p)); if (!l.length || !S.size) return false;
+      const ordu = A.ordu, kod = A.k, c = this.yeniUlke(`Eski ${A.ad}`, l, B, '#8C7A6B'); c.usta = -1; for (const p of l) this.asil[p] = c.i; c.ordu = ordu * .7; A.ordu = Math.max(6, ordu * .16); c.para = A.para * .7; A.para = Math.max(2, A.para * .6); A.rezerv = Math.max(12, A.rezerv * .15); c.rezerv = A.nufus / 1e6; for (const x of this.C) if (x.usta === B) x.usta = c.i; this.birlikler = this.birlikler.filter(q => q.c !== B && q.c !== c.i); this.BL = null; for (const [x, kk] of [[c, kod], [A, '']]) { const e = x.k; x.k = kk; this.birlikKurIlk(x); x.k = e; this.donanmaOlc(x); }
+      A.baskent = b; A.basNufus = A.nufus; A.basGSYH = A.gsyh; this.iliskiEkle(B, c.i, -60); this.taban.set(this.ik(B, c.i), -60); this.dirL = null; this.uyarla(); this.yaz(`Darbe! ${this.yerAdi([...S])} dışında her yer ${c.ad} yönetiminin eline geçti. Ülkeni geri al.`, 'savas', [B, c.i]);
+    } this.kirli = 1; return true;
+  },
   // --- komşuların istekleri
   istekYolla(tur, kimden, ek = {}) { this.teklifler.push({ tur, kimden, g: this.gun, ...ek }); this.bildir('teklif'); },
   komsuIstek() {
