@@ -12,6 +12,7 @@
   <input id="ulkeAra" type="search" placeholder="Ülke ara" autocomplete="off" aria-label="Ülke ara">
   <div id="ulkeListe"></div>
   <div id="secilen"></div>
+  <label class="gz">Gazete<select id="gazeteAra"><option value="0">Kapalı</option><option value="30">Her ay</option><option value="90">3 ayda bir</option><option value="180" selected>6 ayda bir</option><option value="365">Yılda bir</option></select></label>
   <div class="iki"><button id="devam" hidden>Devam et</button><button id="basla" class="ana" disabled>Oyunu başlat</button></div>
 </section>
 <header id="ust" hidden>
@@ -37,6 +38,7 @@
 </footer>
 <aside id="panel" hidden><div id="panelBas"><h2 id="panelAd"></h2><button id="panelKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" class="c"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="panelIc"></div></aside>
 <section id="mesaj" hidden aria-label="Atlas Messages"></section>
+<section id="gazete" hidden aria-label="Atlas Postası"></section>
 <dialog id="soru"></dialog>
 <script type="module" src="js/arayuz.js"></script>
 </body></html>
