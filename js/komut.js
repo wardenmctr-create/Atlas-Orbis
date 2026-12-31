@@ -48,11 +48,16 @@ let ornek = null, soz; const ornekAl = () => { if (ornek || !globalThis.claude?.
 const HATA = { not_granted: 'Claude izni verilmedi. İzin verirsen serbest emirler çalışır.', rate_limited: 'Claude kullanım sınırına takıldın, biraz sonra dene.' };
 export const anahtar = { al() { try { return localStorage.getItem('ao-anahtar') || ''; } catch { return ''; } }, yaz(v) { try { v ? localStorage.setItem('ao-anahtar', v) : localStorage.removeItem('ao-anahtar'); } catch {} } };
 export const zekaVar = async () => !!(await ornekAl()) || !!anahtar.al();
-export async function zeka(o, yazi) {
-  const s = await ornekAl(); if (s) { let r; try { r = await s.json(istem(o, yazi) + '\nYalnızca şu şemaya uyan JSON döndür: ' + JSON.stringify(SEMA), { cache: false }); } catch (e) { throw new Error(HATA[e?.code] || 'Claude yanıt vermedi, bir daha dene.'); } return etkiUygula(o, r); }
-  const k = anahtar.al(); if (!k) throw new Error(globalThis.claude ? 'Bu emri anlayamadım, Claude bağlantısı da kurulamadı. Biraz sonra yeniden dene.' : 'Bu emri anlayamadım. Serbest emirler için Ayarlar bölümünden yapay zekâyı aç.');
+/** Claude'a sorar, şemaya uyan nesne döner; hiçbir bağlantı yoksa null */
+export async function claudeSor(metin, sema) {
+  const s = await ornekAl(); if (s) { try { return await s.json(metin + '\nYalnızca şu şemaya uyan JSON döndür: ' + JSON.stringify(sema), { cache: false }); } catch (e) { throw new Error(HATA[e?.code] || 'Claude yanıt vermedi, bir daha dene.'); } }
+  const k = anahtar.al(); if (!k) return null;
   const { default: Anthropic } = await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.22.0/+esm'); const c = new Anthropic({ apiKey: k, dangerouslyAllowBrowser: true }); // anahtar oyuncunun kendisinindir ve yalnız bu cihazda durur
-  let r; try { r = await c.beta.messages.create({ model: 'claude-opus-5-6', max_tokens: 16000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: 'low', format: { type: 'json_schema', schema: SEMA } }, messages: [{ role: 'user', content: istem(o, yazi) }] }); }
+  let r; try { r = await c.beta.messages.create({ model: 'claude-opus-5-6', max_tokens: 16000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: 'low', format: { type: 'json_schema', schema: sema } }, messages: [{ role: 'user', content: metin }] }); }
   catch (e) { if (e instanceof Anthropic.AuthenticationError) throw new Error('API anahtarı geçersiz.'); if (e instanceof Anthropic.RateLimitError) throw new Error('Kullanım sınırına takıldın, biraz sonra dene.'); if (e instanceof Anthropic.APIConnectionError) throw new Error('İnternet bağlantısı yok.'); throw new Error('Yapay zekâ yanıt vermedi.'); }
-  if (r.stop_reason !== 'end_turn') throw new Error('Yapay zekâ bu emri yanıtlamadı.'); return etkiUygula(o, JSON.parse(r.content.filter(b => b.type === 'text').map(b => b.text).join('')));
+  if (r.stop_reason !== 'end_turn') throw new Error('Yapay zekâ yanıt vermedi.'); return JSON.parse(r.content.filter(b => b.type === 'text').map(b => b.text).join(''));
+}
+export async function zeka(o, yazi) {
+  const r = await claudeSor(istem(o, yazi), SEMA); if (!r) throw new Error(globalThis.claude ? 'Bu emri anlayamadım, Claude bağlantısı da kurulamadı. Biraz sonra yeniden dene.' : 'Bu emri anlayamadım. Serbest emirler için Ayarlar bölümünden yapay zekâyı aç.');
+  return etkiUygula(o, r);
 }
