@@ -43,6 +43,7 @@ input[type=range]{accent-color:var(--vurgu);padding:0;border:0;min-height:32px}
 #cizimBar span{flex:1}#secimBar .ozet{flex:1 1 100%;display:flex;gap:4px 14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 #haberler{position:fixed;z-index:5;left:8px;right:8px;top:calc(var(--ust) + 6px);display:grid;gap:6px;pointer-events:none;justify-items:center}
 #haberler div{background:#0A2A32E6;color:#fff;padding:7px 11px;border-radius:8px;font-size:15px;max-width:380px;border:1px solid #FFFFFF22}#haberler .savas,#haberler .kriz{background:#8E2215F0}#haberler .zafer{background:#17603BF0}
+#gelen{position:fixed;z-index:1;right:8px;top:calc(var(--ust) + 8px);max-width:min(300px,calc(100vw - 90px));display:flex;align-items:center;gap:8px;background:var(--kagit);box-shadow:0 1px 4px #0A2A3255;font-size:15px}body.gelenli #haberler{top:calc(var(--ust) + 60px)}#gelen span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gelen b{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--vurgu);color:#fff;font-size:14px;line-height:22px}
 #alt{position:fixed;left:0;right:0;bottom:0;background:var(--kagit);padding:8px 8px calc(4px + var(--ab));z-index:2}
 #komut{display:flex;gap:6px;max-width:640px;margin:0 auto 4px}#komut button{flex:none;width:48px;padding:0;display:grid;place-items:center}
 #ornekler{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:640px;margin:0 auto 8px}#ornekler button{flex:none;font-size:15px;font-weight:500}

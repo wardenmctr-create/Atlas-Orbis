@@ -64,7 +64,7 @@ export class Harita {
   }
   cizgi(P, a, lod) { if (lod > 1) this.onem(a); const b = this.B[a], s = this.S[a]; P.moveTo(this.x[b], this.y[b]); for (let i = b + 1; i < s; i++) if (lod < 2 || this.w[i] >= lod) P.lineTo(this.x[i], this.y[i]); }
   /** görünür dikdörtgendeki yaylar */
-  *gorunen(x0, y0, x1, y1) { const g = this.damga ||= new Uint32Array(0); if (g.length < this.nY) this.damga = new Uint32Array(this.L.length); const t = this.tur = (this.tur || 0) + 1; for (let gy = Math.floor(y0 / H); gy <= y1 / H; gy++) for (let gx = Math.max(0, Math.floor(x0 / H)); gx <= Math.min(GX, x1 / H); gx++) for (const a of this.izgara.get(gy * GX + gx) || []) if (this.damga[a] !== t) { this.damga[a] = t; yield a; } }
+  *gorunen(x0, y0, x1, y1, D) { if (!D) { if (!this.damga || this.damga.length < this.nY) this.damga = new Uint32Array(this.L.length); D = this.damga; } const t = this.tur = (this.tur || 0) + 1; for (let gy = Math.floor(y0 / H); gy <= y1 / H; gy++) for (let gx = Math.max(0, Math.floor(x0 / H)); gx <= Math.min(GX, x1 / H); gx++) for (const a of this.izgara.get(gy * GX + gx) || []) if (D[a] !== t) { D[a] = t; yield a; } }
 
   // ------------------------------------------------------------------ kesme
   yayEkle(l, r, xs, ys, d1, d2) { const a = this.nY++; for (const k of ['L', 'R', 'B', 'S', 'D1', 'D2']) this[k] = buyut(this[k], this.nY); for (const k of ['x', 'y', 'w']) this[k] = buyut(this[k], this.nP + xs.length); this.L[a] = l; this.R[a] = r; this.B[a] = this.nP; for (let i = 0; i < xs.length; i++) { this.x[this.nP] = xs[i]; this.y[this.nP] = ys[i]; this.w[this.nP++] = 0; } this.S[a] = this.nP; this.D1[a] = d1; this.D2[a] = d2; this.izgarayaKoy(a); return a; }
@@ -114,5 +114,7 @@ export class Katman {
   al(p) { return p < 0 ? -1 : this.v[p]; }
   yayGuncelle(a, eski) { const l = this.al(this.h.L[a]), r = this.al(this.h.R[a]); if (eski) for (const c of eski) if (c >= 0) { this.s.get(c)?.delete(a); this.yol.delete(c); } if (l !== r) for (const c of [l, r]) if (c >= 0) { let s = this.s.get(c); if (!s) this.s.set(c, s = new Set()); s.add(a); this.yol.delete(c); } }
   degis(ps, yaz) { const ys = new Set(), es = new Set(); for (const p of ps) { es.add(this.al(p)); for (const a of this.h.yaylar(p)) { ys.add(a); es.add(this.al(this.h.L[a])); es.add(this.al(this.h.R[a])); } } for (const p of ps) yaz(p); for (const a of ys) this.yayGuncelle(a, es); }
-  yuzey(c, lod) { let m = this.yol.get(c); if (!m) this.yol.set(c, m = []); if (!m[lod]) { const s = this.s.get(c); m[lod] = s && s.size ? this.h.yol(s, a => this.al(this.h.L[a]) === c ? 1 : -1, lod) : new Path2D(); if (!m.kutu) { const k = m.kutu = [1e9, 1e9, -1e9, -1e9], h = this.h; for (const a of s || []) for (let i = h.B[a]; i < h.S[a]; i++) { const x = h.x[i], y = h.y[i]; if (x < k[0]) k[0] = x; if (x > k[2]) k[2] = x; if (y < k[1]) k[1] = y; if (y > k[3]) k[3] = y; } } } return m[lod]; }
+  /** sınır kutusu (yol kurmadan) */
+  kutu(c) { let m = this.yol.get(c); if (!m) this.yol.set(c, m = []); if (!m.kutu) { const k = m.kutu = [1e9, 1e9, -1e9, -1e9], h = this.h; for (const a of this.s.get(c) || []) for (let i = h.B[a]; i < h.S[a]; i++) { const x = h.x[i], y = h.y[i]; if (x < k[0]) k[0] = x; if (x > k[2]) k[2] = x; if (y < k[1]) k[1] = y; if (y > k[3]) k[3] = y; } } return m.kutu; }
+  yuzey(c, lod) { let m = this.yol.get(c); if (!m) this.yol.set(c, m = []); if (!m[lod]) { const s = this.s.get(c); m[lod] = s && s.size ? this.h.yol(s, a => this.al(this.h.L[a]) === c ? 1 : -1, lod) : new Path2D(); } return m[lod]; }
 }
