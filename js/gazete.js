@@ -2,13 +2,13 @@
 import { claudeSor, zekaVar } from './komut.js';
 export const ARALIK = [[0, 'Kapalı'], [30, 'Her ay'], [90, '3 ayda bir'], [180, '6 ayda bir'], [365, 'Yılda bir']];
 const PUAN = { birlik: 60, zafer: 50, zeka: 45, savas: 40, baris: 30, kriz: 25, olay: 20, iliski: 5 };
-const bol = m => { const x = m.match(/^(.+?[.!?]"?)\s+(\S.*)$/s); return x && x[1].length > 12 ? [x[1], x[2]] : [m, '']; }, baslik = m => m.replace(/\.$/, '');
+const bol = m => { const x = m.match(/^(.+?(?<!\d)[.!?]"?)\s+(\S.*)$/s); return x && x[1].length > 12 ? [x[1], x[2]] : [m, '']; }, baslik = m => m.replace(/\.$/, '');
 /** a-b günleri arasındaki sayının içeriği */
 export function derle(o, a, b, tam = false) {
   const l = o.gunluk.filter(g => g.g >= a && g.g <= b && !/yönetimi sana devredildi/.test(g.metin)).map((g, i) => ({ g: g.g, tur: g.tur, metin: g.metin, i, p: (/ ile birleşti\./.test(g.metin) ? 25 : 0) + (PUAN[g.tur] || 10) + (g.kim.includes(o.ben) ? (g.tur === 'iliski' ? 8 : 50) : 0) + Math.log10(1 + Math.max(0, ...g.kim.map(k => o.C[k]?.gsyh || 0))) * 6 })), s = [...l].sort((x, y) => y.p - x.p || x.i - y.i);
   const q = o.olcum.filter(x => x[0] >= a - 31 && x[0] <= b), sayilar = q.length > 1 ? [q[0], q.at(-1)] : null;
   if (tam) { const Y = new Map(), sec = new Set(s.filter(x => x.tur !== 'iliski').map(x => x.i)); for (const x of l) if (sec.has(x.i)) { const y = o.tarih(x.g).getUTCFullYear(); (Y.get(y) || Y.set(y, []).get(y)).push(x); } for (const [y, v] of Y) if (v.length > 40) { const e = new Set([...v].sort((m, n) => n.p - m.p).slice(0, 40)); Y.set(y, v.filter(x => e.has(x))); } return { manset: s[0], yillar: [...Y], sayilar }; }
-  const manset = s[0], buyuk = s.slice(1, 6), diger = s.slice(6), il = diger.filter(x => x.tur === 'iliski').slice(0, 6), kisa = diger.filter(x => x.tur !== 'iliski').slice(0, 8); return { manset, buyuk, kisa, il, sayilar };
+  const manset = s[0], sir = (x, y) => x.i - y.i, buyuk = s.slice(1, 6).sort(sir), diger = s.slice(6), il = diger.filter(x => x.tur === 'iliski').slice(0, 6), kisa = diger.filter(x => x.tur !== 'iliski').slice(0, 8).sort(sir); return { manset, buyuk, kisa, il, sayilar };
 }
 const SEMA = { type: 'object', additionalProperties: false, required: ['manset', 'giris', 'haberler', 'kose'], properties: { manset: { type: 'string' }, giris: { type: 'string' }, haberler: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['baslik', 'metin'], properties: { baslik: { type: 'string' }, metin: { type: 'string' } } } }, kose: { type: 'string' } } };
 export async function yazdir(o, a, b) {

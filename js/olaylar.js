@@ -42,7 +42,7 @@ export const OLAYLAR = {
     ['Dışarıdan hazır al', 'Pahalı, hemen güçlenirsin', o => { par(o, -4); o.C[o.ben].teknik += .04; return 'Yeni araçlar birliklere dağıtıldı.'; }],
     ['Yerli proje başlat', 'Daha ucuz, daha küçük etki', o => { par(o, -2); o.C[o.ben].teknik += .02; buy(o, .5); return 'Yerli üretim hattı açıldı.'; }],
     ['Bütçe yok', 'Ordu küser', o => { ist(o, -3); return 'İstek geri çevrildi.'; }]] },
-  casus: { a: 2, k: o => { const u = buyuk(o, k => o.iliski(o.ben, k) < 15 && !o.muttefik(o.ben, k)); return u === null ? null : { u }; }, b: 'Casus yakalandı', y: (o, c) => `Başkentte ${ad(o, c.u)} hesabına çalışan bir ağ ortaya çıktı.`, s: [
+  casus: { a: 2, k: o => { const u = buyuk(o, k => o.iliski(o.ben, k) < 15 && !o.muttefik(o.ben, k)); return u === null ? null : { u }; }, b: 'Yabancı casus yakalandı', y: (o, c) => `Başkentte ${ad(o, c.u)} hesabına çalışan bir ağ ortaya çıktı.`, s: [
     ['Dünyaya duyur', 'İstikrar artar, ilişki sert düşer', (o, c) => { ilk(o, c.u, -22); ist(o, 4); return 'Diplomatlar sınır dışı edildi.'; }],
     ['Sessizce takas et', 'İlişki artar', (o, c) => { ilk(o, c.u, 9); return 'Takas gizlice yapıldı.'; }],
     ['Çift taraflı kullan', 'Yarı yarıya: teknoloji ya da kriz', (o, c) => { if (o.sans() < .5) { o.C[o.ben].teknik += .03; return 'Ağ sana çalışıyor, önemli planlar ele geçti.'; } ilk(o, c.u, -28); return 'Oyun ortaya çıktı, kriz büyüdü.'; }]] },
