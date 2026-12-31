@@ -4,6 +4,8 @@ export const EN = 4096;
 export const X = lon => (lon + 180) / 360 * EN;
 export const Y = lat => EN / 2 * .62 - EN / (2 * Math.PI) * 1.25 * Math.log(Math.tan(Math.PI / 4 + .4 * lat * Math.PI / 180));
 export const BOY = Y(-60);
+/** x'i haritanın içine sarar: dünya yatayda devamlıdır */
+export const sar = x => ((x % EN) + EN) % EN;
 const H = 8, GX = EN / H; // ızgara hücresi
 const buyut = (d, n) => { if (n <= d.length) return d; const y = new d.constructor(Math.ceil(n * 1.25)); y.set(d); return y; };
 
@@ -38,7 +40,10 @@ export class Harita {
   lonx(v) { return X(v / 1e3); }
   laty(v) { return Y(v / 1e3); }
   yaylar(p) { return this.pd.get(p) || (p < this.N0 ? this.py.subarray(this.pb[p], this.pb[p + 1]) : []); }
-  merkezle() { const n = this.n, k = new Float64Array(n), sx = new Float64Array(n), sy = new Float64Array(n); for (let a = 0; a < this.nY; a++) { const l = this.L[a], r = this.R[a]; if (r < 0) this.kiyi[l] = 1; for (let i = this.B[a] + 1; i < this.S[a]; i++) this.parcaTopla(l, r, i, k, sx, sy); } for (let i = 0; i < n; i++) { this.merkez[2 * i] = k[i] ? sx[i] / k[i] : 0; this.merkez[2 * i + 1] = k[i] ? sy[i] / k[i] : 0; } }
+  merkezle() { const n = this.n, k = new Float64Array(n), sx = new Float64Array(n), sy = new Float64Array(n); for (let a = 0; a < this.nY; a++) { const l = this.L[a], r = this.R[a]; if (r < 0) this.kiyi[l] = 1; for (let i = this.B[a] + 1; i < this.S[a]; i++) this.parcaTopla(l, r, i, k, sx, sy); } for (let i = 0; i < n; i++) { this.merkez[2 * i] = k[i] ? sx[i] / k[i] : 0; this.merkez[2 * i + 1] = k[i] ? sy[i] / k[i] : 0; } this.dikisMerkez(); }
+  /** 180. boylamda harita ikiye ayrılır ama aynı parça iki yanda sürer: bu parçaların ortasını birleştirerek bul */
+  dikis() { const S = [], g = new Set(); for (let gy = 0; gy <= BOY / H; gy++) for (const a of this.izgara.get(gy * GX) || []) { if (g.has(a)) continue; g.add(a); for (let i = this.B[a] + 1; i < this.S[a]; i++) if (this.x[i] <= 0 && this.x[i - 1] <= 0 && this.y[i] !== this.y[i - 1]) S.push([this.L[a], this.y[i - 1], this.y[i]]); } return S; }
+  dikisMerkez() { for (const p of new Set(this.dikis().map(q => q[0]))) { let k = 0, X = 0, Y = 0; for (const a of this.yaylar(p)) for (let i = this.B[a] + 1; i < this.S[a]; i++) { const x = (this.x[i] + this.x[i - 1]) / 2, u = Math.hypot(this.x[i] - this.x[i - 1], this.y[i] - this.y[i - 1]) + 1e-9; k += u; X += u * (x < EN / 2 ? x + EN : x); Y += u * (this.y[i] + this.y[i - 1]) / 2; } if (k) { this.merkez[2 * p] = sar(X / k); this.merkez[2 * p + 1] = Y / k; } } }
   parcaTopla(l, r, i, k, sx, sy) { // kenar uzunluğu ağırlıklı orta
     const x = (this.x[i] + this.x[i - 1]) / 2, y = (this.y[i] + this.y[i - 1]) / 2, u = Math.hypot(this.x[i] - this.x[i - 1], this.y[i] - this.y[i - 1]) + 1e-6; k[l] += u; sx[l] += x * u; sy[l] += y * u; if (r >= 0) { k[r] += u; sx[r] += x * u; sy[r] += y * u; } }
   komsular(p, f) { for (const a of this.yaylar(p)) { const o = this.L[a] === p ? this.R[a] : this.L[a]; if (o >= 0 && o !== p) f(o); } }
@@ -48,7 +53,8 @@ export class Harita {
     if (k >= 11) return f(id); if (k === 10) { const y = id - 1e7; for (let i = 0; i < this.n; i = i ? i + 1 : 1) if (this.yari[i] === y) f(i); return; }
     const u = this.ust[k]; for (let i = id; i < this.N0 && u[i] === id; i++) f(i); for (let i = this.N0; i < this.n; i++) if (u[this.kok[i]] === id) f(i); }
   /** noktanın parçası: sağa giden ışının ilk kestiği kenarın hangi yanındayız? */
-  bul(x, y) {
+  bul(x, y, ham) {
+    if (!ham) x = sar(x);
     const gy = Math.floor(y / H); let ex = 1e9, e = -1;
     for (let gx = Math.floor(x / H); gx < GX + 1; gx++) { for (const a of this.izgara.get(gy * GX + gx) || []) for (let i = this.B[a] + 1; i < this.S[a]; i++) { const y0 = this.y[i - 1], y1 = this.y[i]; if (y0 > y === y1 > y) continue; const q = this.x[i - 1] + (this.x[i] - this.x[i - 1]) * (y - y0) / (y1 - y0); if (q > x && q < ex) { ex = q; e = y1 > y0 ? this.R[a] : this.L[a]; } } if (ex < (gx + 1) * H) break; }
     return e;
@@ -62,7 +68,7 @@ export class Harita {
     for (const [s, l] of bas) while (l.length) { let u = nokta(l.pop(), 1); while (u !== s) { const o = bas.get(u); if (!o || !o.length) break; u = nokta(o.pop(), 0); } P.closePath(); }
     return P;
   }
-  cizgi(P, a, lod) { if (lod > 1) this.onem(a); const b = this.B[a], s = this.S[a]; P.moveTo(this.x[b], this.y[b]); for (let i = b + 1; i < s; i++) if (lod < 2 || this.w[i] >= lod) P.lineTo(this.x[i], this.y[i]); }
+  cizgi(P, a, lod) { if (lod > 1) this.onem(a); const b = this.B[a], s = this.S[a]; let q = this.x[b]; P.moveTo(q, this.y[b]); for (let i = b + 1; i < s; i++) if (lod < 2 || this.w[i] >= lod) { const x = this.x[i]; if (x === q && (x <= 0 || x >= EN)) P.moveTo(x, this.y[i]); else P.lineTo(x, this.y[i]); q = x; } } // harita dikişi çizilmez
   /** görünür dikdörtgendeki yaylar */
   *gorunen(x0, y0, x1, y1, D) { if (!D) { if (!this.damga || this.damga.length < this.nY) this.damga = new Uint32Array(this.L.length); D = this.damga; } const t = this.tur = (this.tur || 0) + 1; for (let gy = Math.floor(y0 / H); gy <= y1 / H; gy++) for (let gx = Math.max(0, Math.floor(x0 / H)); gx <= Math.min(GX, x1 / H); gx++) for (const a of this.izgara.get(gy * GX + gx) || []) if (D[a] !== t) { D[a] = t; yield a; } }
 
@@ -96,14 +102,14 @@ export class Harita {
     const nk = []; S.forEach(([x, y], k) => { nk.push([-1, x, y]); kesim[k].sort((p, q) => p[0] - q[0]).forEach(([, d, u, v]) => nk.push([d, u, v])); });
     const ilk = nk.findIndex(q => q[0] >= 0), par = []; if (ilk < 0) { const d = this.nD++; par.push([[d, ...S[0]], ...nk.slice(1), [d, ...S[0]]]); } else { let c = [nk[ilk]]; for (let i = 1; i <= nk.length; i++) { const q = nk[(ilk + i) % nk.length]; c.push(q); if (q[0] >= 0) { par.push(c); c = [q]; } } }
     const cift = new Map(), ekle = [];
-    for (const c of par) { let u = 0; for (let i = 1; i < c.length; i++) u += Math.hypot(c[i][1] - c[i - 1][1], c[i][2] - c[i - 1][2]); let t = u * .5, mx, my; for (let i = 1; i < c.length; i++) { const d = Math.hypot(c[i][1] - c[i - 1][1], c[i][2] - c[i - 1][2]); if (t <= d || i === c.length - 1) { const f = d ? Math.min(1, t / d) : 0; mx = c[i - 1][1] + (c[i][1] - c[i - 1][1]) * f; my = c[i - 1][2] + (c[i][2] - c[i - 1][2]) * f; break; } t -= d; } const p = this.bul(mx, my); if (p < 0 || sadece && !sadece.has(p)) continue; dokunan.add(p); ekle.push([p, c]); }
+    for (const c of par) { let u = 0; for (let i = 1; i < c.length; i++) u += Math.hypot(c[i][1] - c[i - 1][1], c[i][2] - c[i - 1][2]); let t = u * .5, mx, my; for (let i = 1; i < c.length; i++) { const d = Math.hypot(c[i][1] - c[i - 1][1], c[i][2] - c[i - 1][2]); if (t <= d || i === c.length - 1) { const f = d ? Math.min(1, t / d) : 0; mx = c[i - 1][1] + (c[i][1] - c[i - 1][1]) * f; my = c[i - 1][2] + (c[i][2] - c[i - 1][2]) * f; break; } t -= d; } const p = this.bul(mx, my, 1); if (p < 0 || sadece && !sadece.has(p)) continue; dokunan.add(p); ekle.push([p, c]); }
     const kesilen = new Set(ekle.map(e => e[0])), yeni = [];
     for (const p of kesilen) { const once = this.olcu(p), y = this.parcaEkle(p, 0, tur); cift.set(p, y); yeni.push([p, y]); cift.set(~p, once); }
     for (const p of kesilen) { const y = cift.get(p), kal = [], git = this.pd.get(y); for (const a of this.sahipListe(p)) { const i = this.B[a], m = this.S[a] - i > 2 ? i + 1 : -1; const mx = m < 0 ? (this.x[i] + this.x[i + 1]) / 2 : this.x[m], my = m < 0 ? (this.y[i] + this.y[i + 1]) / 2 : this.y[m]; if (ici(mx, my)) { if (this.L[a] === p) this.L[a] = y; else this.R[a] = y; git.push(a); } else kal.push(a); } this.pd.set(p, kal); }
     for (const [p, c] of ekle) { const y = cift.get(p), a = this.yayEkle(y, p, c.map(q => q[1]), c.map(q => q[2]), c[0][0], c[c.length - 1][0]); this.pd.get(y).push(a); this.pd.get(p).push(a); }
     for (const [p, y] of yeni) { const o = Math.min(1, Math.max(0, this.olcu(y) / (cift.get(~p) || 1))), A = this.alan[p], N = this.nufus[p]; this.alan[y] = A * o; this.alan[p] = A * (1 - o); this.nufus[y] = N * o; this.nufus[p] = N * (1 - o); for (const q of [p, y]) { let k = 0, sx = 0, sy = 0, d = 0; for (const a of this.yaylar(q)) { if (this.R[a] < 0) d = 1; for (let i = this.B[a] + 1; i < this.S[a]; i++) { const u = Math.hypot(this.x[i] - this.x[i - 1], this.y[i] - this.y[i - 1]) + 1e-9; k += u; sx += u * (this.x[i] + this.x[i - 1]) / 2; sy += u * (this.y[i] + this.y[i - 1]) / 2; } } this.kiyi[q] = d; if (k) { this.merkez[2 * q] = sx / k; this.merkez[2 * q + 1] = sy / k; } } }
     const ic = new Set(yeni.map(q => q[1])); for (const p of sadece || Array(this.n).keys()) if (!ic.has(p) && !cift.has(p) && ici(this.merkez[2 * p], this.merkez[2 * p + 1])) { const a = this.yaylar(p)[0]; if (a !== undefined && ici(this.x[this.B[a]], this.y[this.B[a]])) ic.add(p); }
-    return { ic: [...ic], yeni };
+    if (yeni.length) this.dikisMerkez(); return { ic: [...ic], yeni };
   }
   /** 10. ve 11. kademe: parçayı uzun ekseninin ortasından ikiye böl */
   ikiyeBol(p) { const h = this.halkalar(p).sort((a, b) => b.length - a.length).flat(); let n = h.length / 2, mx = 0, my = 0; for (let i = 0; i < h.length; i += 2) { mx += h[i] / n; my += h[i + 1] / n; } let a = 0, b = 0, c = 0; for (let i = 0; i < h.length; i += 2) { const x = h[i] - mx, y = h[i + 1] - my; a += x * x; b += x * y; c += y * y; } const t = .5 * Math.atan2(2 * b, a - c), ux = Math.cos(t), uy = Math.sin(t), U = 60; return this.kes([[mx - uy * U, my + ux * U], [mx + uy * U, my - ux * U], [mx + uy * U + ux * U, my - ux * U + uy * U], [mx - uy * U + ux * U, my + ux * U + uy * U]], new Set([p]), 1); }
