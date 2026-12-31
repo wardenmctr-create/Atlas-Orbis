@@ -1,5 +1,5 @@
 // Haritadaki 3D birlikler. Tek bir boş countryball vardır; bayrak, ülke ekrana ilk geldiğinde koddan giydirilir.
-import { EN, sar } from './harita.js'; import { BIRIM } from './kuvvet.js';
+import { EN, sar, Y as ENLEM } from './harita.js'; import { BIRIM } from './kuvvet.js';
 const AR = ['tank', 'arazi', 'topcu', 'heli', 'hss', 'fuze', 'ucak', 'siha', 'iha', 'gemi', 'denizalti', 'cikarma', 'ucakgemi'], K = 104, FW = 84, FH = 63, CB = 168, R = 57.5, OX = 84, OY = 90;
 const KIRPIK = new Set('ca fr gr ch az jp cz cn dk id fi kr es kg hu kktc sg pa cl bm'.split(' '));
 let arac, cb, bay, BL = [], OL = [], hazir = 0; const toplar = new Map(), al = u => new Promise((r, h) => { const i = new Image(); i.onload = () => r(i); i.onerror = h; i.src = u; });
@@ -25,6 +25,22 @@ export function yuz(b) { const v = b.kv; if (b.s === 'hava') return ['ucak', 'si
 export const sayisi = b => b.s === 'kara' ? (b.asker >= 10 ? Math.round(b.asker) : Math.max(.1, b.asker).toFixed(1).replace('.', ',')) + ' bin' : b.s === 'hava' ? String((b.kv.ucak || 0) + (b.kv.siha || 0) || b.kv.iha || 0) : String((b.kv.gemi || 0) + (b.kv.denizalti || 0) + (b.kv.cikarma || 0) + (b.kv.ucakgemi || 0));
 const yer = new WeakMap();
 /** z: Cizim. Her dünya kopyası için çağrılır; dokunma kutularını z.bk listesine yazar */
+// ------------------------------------------------ asker muhabbeti: ara sıra haritadaki bir top duruma göre laf atar
+const LAF = {
+  yol: ['Daha çok var mı?', 'Navigasyon "U dönüşü yapın" diyor.', 'Komutanım, mola?', 'Yanlış sapakta mıyız?', 'Yürü yürü bitmedi be.'], cephe: ['Biraz yardım fena olmazdı!', 'Bu işin sonu nereye?', 'Kask yok, moral var.', 'Siper alın! Bir de çay alın.', 'Geri adım yok!'],
+  bos: ['Çay demlendi mi?', 'Nöbet kimde?', 'Bugün de savaş çıkmadı.', 'Tavla atan var mı?', 'Yuvarlanıp gidiyoruz.', 'Düz dur derler, topum ben.', 'Maaşlar yattı mı?'], kis: ['Donduk komutanım!', 'Kartopu mu, ben mi?', 'Kaloriferi kim kıstı?'], yaz: ['Tankın üstünde yumurta pişer.', 'Gölge bulan haber versin.', 'Deniz molası yok mu?'],
+  hava: ['Kule, iniş izni?', 'Yukarısı çok sakin.', 'Kanat takmak serbest mi?'], deniz: ['Midem bulandı.', 'Balık tutan var mı?', 'Kara göründü! Yok, bulutmuş.', 'Can simidim nerede?'], fuze: ['Şu kırmızı düğme neydi?', 'Kimse bir şeye dokunmasın.'], yoksul: ['Maaş yine gecikti.', 'Mazot veresiye olur mu?'], isyan: ['Buranın halkı bize ters bakıyor.', 'Çay ısmarlayan yok, hayırdır?'],
+  dus: ['Bize mi bakıyorsun?', 'Buradan geçiş yok.', 'Yaklaşma, topum var! Kendim yani.', 'Bizi gözetleme, ayıp.']
+};
+let soz = null, sozAc = true; try { sozAc = localStorage.getItem('ao-soz') !== '0'; } catch {}
+export const sozAcik = () => sozAc, sozAyar = v => { sozAc = v; soz = null; try { localStorage.setItem('ao-soz', v ? '1' : '0'); } catch {} };
+function lafSec(o, b) {
+  const biz = o.efendi(b.c) === o.ben, K = [], ay = o.tarih(o.gun).getUTCMonth(), kuzey = b.y < ENLEM(0); if (!biz) return o.savas(b.c, o.ben) ? LAF.dus : LAF.bos; if (b.em) return LAF.cephe; if (b.s !== 'kara') return LAF[b.s]; if (b.yol) return LAF.yol;
+  K.push('bos', 'bos'); if (b.kv.fuze) K.push('fuze'); if (o.C[b.c].para < .5) K.push('yoksul', 'yoksul'); if (o.sahip[b.p] === b.c && o.kokeni(b.p) !== b.c) K.push('isyan', 'isyan'); if (b.y < ENLEM(36) || b.y > ENLEM(-30)) { const k = ay < 2 || ay > 10, y = ay > 4 && ay < 8; if (kuzey ? k : y) K.push('kis', 'kis'); else if (kuzey ? y : k) K.push('yaz', 'yaz'); } return LAF[K[Math.random() * K.length | 0]];
+}
+/** en çok 25 saniyede bir, ekranda görünen bir birlik konuşur */
+export function sozKur(z) { setInterval(() => { const o = z.o; if (!sozAc || document.hidden || !o || o.ben < 0 || z.v.s < 1.1 || !z.bk?.length) return; const l = z.bk.filter(k => k.x > 90 && k.x < z.G - 90 && k.y > 150 && k.y < z.Y - 190); if (!l.length) return; const b = o.bir(l[Math.random() * l.length | 0].ids[0]); if (!b) return; let L = lafSec(o, b).filter(m => m !== soz?.m); soz = { id: b.id, m: L[Math.random() * L.length | 0], ac: 1 }; z.iste = 1; setTimeout(() => { if (soz) soz.ac = 0; z.iste = 1; }, 4500); }, 25000); }
+function sozCiz(c, x, y, m) { c.font = '600 14px "Alegreya Sans",sans-serif'; const w = c.measureText(m).width + 18, X = x - w / 2; c.fillStyle = '#fff'; c.strokeStyle = '#12282E'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(X, y - 26, w, 25, 9); c.moveTo(x - 5, y - 1); c.lineTo(x - 2, y + 6); c.lineTo(x + 5, y - 1); c.fill(); c.beginPath(); c.roundRect(X, y - 26, w, 25, 9); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x - 5, y - 2); c.lineTo(x - 2, y + 6); c.lineTo(x + 5, y - 2); c.fill(); c.fillStyle = '#12282E'; c.fillText(m, x, y - 13); }
 export function birlikCiz(z, c, t) {
   const o = z.o, v = z.v; if (!hazir || !o.birlikler.length || z.sadeHarita) return; const ben = o.ben, D = ben >= 0 ? z.dusCache || new Set() : new Set(), l = []; const ks = .13;
   for (const b of o.birlikler) {
@@ -37,7 +53,7 @@ export function birlikCiz(z, c, t) {
   for (const q of l) { const k = kume.find(k => Math.abs(k.x - q.x) < ar && Math.abs(k.y - q.y) < ar * .8 && k.biz === q.biz && k.dus === q.dus && (q.biz || k.l[0].b.c === q.b.c) && (k.l[0].b.s === q.b.s || Math.hypot(k.x - q.x, k.y - q.y) < 9 && s < 4)); if (k) k.l.push(q); else kume.push({ x: q.x, y: q.y, biz: q.biz, dus: q.dus, l: [q] }); }
   // aynı şehirde duran farklı sınıflar yan yana dizilir
   for (let i = 0; i < kume.length; i++) for (let j = 0; j < i; j++) { const a = kume[j], b = kume[i]; if (Math.abs(a.x + (a.kx || 0) - b.x - (b.kx || 0)) < ar * .9 && Math.abs(a.y + (a.ky || 0) - b.y - (b.ky || 0)) < ar * .8) { b.kx = (a.kx || 0) + a.x - b.x + ar * 1.02 * (b.l[0].b.s === 'deniz' ? -1 : 1); b.ky = (a.ky || 0) * .5; } }
-  kume.sort((a, b) => a.y - b.y); c.textAlign = 'center'; c.textBaseline = 'middle';
+  kume.sort((a, b) => a.y - b.y); let sc = null; c.textAlign = 'center'; c.textBaseline = 'middle';
   for (const k of kume) {
     const { b } = k.l.find(q => q.b.id === z.birSec) || k.l[0], x = k.x + (k.kx || 0), y = k.y + (k.ky || 0), u = o.C[b.c], sec = k.l.some(q => q.b.id === z.birSec), Y = yuz(b), a = b.a ?? (b.s === 'kara' ? 5.8 : .4), yolda = b.yol || b.em; if (yolda && b.s !== 'kara') z.canli = true;
     c.globalAlpha = .28; c.fillStyle = '#04161B'; c.beginPath(); c.ellipse(x, y + B * .2, B * .62, B * .24, 0, 0, 7); c.fill(); c.globalAlpha = 1; if (sec) { c.strokeStyle = '#12282E'; c.lineWidth = 5; c.beginPath(); c.ellipse(x, y + B * .16, B * .78, B * .4, 0, 0, 7); c.stroke(); c.strokeStyle = '#F4C64E'; c.lineWidth = 3; c.stroke(); }
@@ -45,8 +61,9 @@ export function birlikCiz(z, c, t) {
     else if (b.s === 'hava') { const h = b.yol ? B * .5 : B * .16; if (Y[1] && s > 2) aracCiz(c, Y[1], x + B * .34, y - h - B * .2, B * .95, a); aracCiz(c, Y[0] || 'iha', x + B * .02, y - h, B * 1.25, a); topCiz(c, u, x - B * .36, y + B * .12, B * .42); }
     else { const s2 = b.yol ? Math.sin(t / 500 + b.id) * 1.2 : 0; if (b.yol) { c.strokeStyle = '#CFE9EC88'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - Math.cos(a) * B * .5, y + Math.sin(a) * B * .4); c.lineTo(x - Math.cos(a) * B * 1.15, y + Math.sin(a) * B * .9); c.stroke(); } if (Y[1] && s > 2) aracCiz(c, Y[1], x + B * .3, y - B * .34, B * .95, a); aracCiz(c, Y[0] || 'gemi', x, y + s2, B * 1.4, a); topCiz(c, u, x - B * .34, y + B * .1, B * .38); }
     if (s > 1.6 || k.biz && s > 1.1) { let n = sayisi(b); if (k.l.length > 1) { const T = k.l.filter(q => q.b.s === b.s); n = b.s === 'kara' ? sayisi({ s: 'kara', asker: T.reduce((t, q) => t + q.b.asker, 0) }) : String(T.reduce((t, q) => t + +sayisi(q.b), 0)); } c.font = '800 13px "Alegreya Sans",sans-serif'; const w = c.measureText(n).width + 10; c.fillStyle = k.biz ? '#D93A26' : k.dus ? '#12282E' : '#4F666C'; c.beginPath(); c.roundRect(x - w / 2, y + B * .36, w, 17, 4); c.fill(); c.fillStyle = '#fff'; c.fillText(n, x, y + B * .36 + 9.5); if (k.l.length > 1) { c.fillStyle = '#F4C64E'; c.beginPath(); c.arc(x + B * .62, y - B * .5, 9, 0, 7); c.fill(); c.fillStyle = '#12282E'; c.fillText(k.l.length, x + B * .62, y - B * .5 + .5); } }
-    z.bk.push({ x, y: y - B * .05, r: Math.max(24, B * .72), ids: k.l.map(q => q.b.id), biz: k.biz });
+    z.bk.push({ x, y: y - B * .05, r: Math.max(24, B * .72), ids: k.l.map(q => q.b.id), biz: k.biz }); if (soz?.ac && k.l.some(q => q.b.id === soz.id)) sc = [x, y - B * .62];
   }
+  if (sc) sozCiz(c, ...sc, soz.m);
 }
 /** seçili birliğin ve yoldaki birliklerimizin izi */
 export function yolCiz(z, c, t) { const o = z.o; if (z.v.s < .7) return; for (const b of o.birlikler) { if (!b.yol?.length || o.ben < 0) continue; const biz = o.efendi(b.c) === o.ben, sec = b.id === z.birSec; if (!biz && !sec) continue; c.beginPath(); const p = z.ekran(b.x, b.y); c.moveTo(...p); let X = b.x; for (const [x, y] of b.yol) { X = x + EN * Math.round((X - x) / EN); c.lineTo(...z.ekran(X, y)); } c.lineJoin = 'round'; c.strokeStyle = '#12282E'; c.lineWidth = sec ? 5 : 3.5; c.globalAlpha = sec ? .8 : .45; c.stroke(); c.strokeStyle = sec ? '#F4C64E' : '#fff'; c.lineWidth = sec ? 2.6 : 1.6; c.setLineDash([7, 6]); c.lineDashOffset = -t / 45; c.stroke(); c.setLineDash([]); c.globalAlpha = 1; const e = b.yol[b.yol.length - 1], q = z.ekran(X, e[1]); if (sec) { c.fillStyle = '#F4C64E'; c.beginPath(); c.arc(q[0], q[1], 6, 0, 7); c.fill(); c.strokeStyle = '#12282E'; c.lineWidth = 2; c.stroke(); } z.canli = true; } }
