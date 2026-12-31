@@ -35,6 +35,8 @@ export class Harita {
     const c = new Uint32Array(this.n + 1); for (let a = 0; a < this.nY; a++) { c[this.L[a] + 1]++; if (this.R[a] >= 0) c[this.R[a] + 1]++; }
     for (let i = 0; i < this.n; i++) c[i + 1] += c[i]; const q = c.slice(), y = new Uint32Array(c[this.n]); for (let a = 0; a < this.nY; a++) { y[q[this.L[a]]++] = a; if (this.R[a] >= 0) y[q[this.R[a]]++] = a; } this.pb = c; this.py = y; this.pd = new Map();
   }
+  lonx(v) { return X(v / 1e3); }
+  laty(v) { return Y(v / 1e3); }
   yaylar(p) { return this.pd.get(p) || (p < this.N0 ? this.py.subarray(this.pb[p], this.pb[p + 1]) : []); }
   merkezle() { const n = this.n, k = new Float64Array(n), sx = new Float64Array(n), sy = new Float64Array(n); for (let a = 0; a < this.nY; a++) { const l = this.L[a], r = this.R[a]; if (r < 0) this.kiyi[l] = 1; for (let i = this.B[a] + 1; i < this.S[a]; i++) this.parcaTopla(l, r, i, k, sx, sy); } for (let i = 0; i < n; i++) { this.merkez[2 * i] = k[i] ? sx[i] / k[i] : 0; this.merkez[2 * i + 1] = k[i] ? sy[i] / k[i] : 0; } }
   parcaTopla(l, r, i, k, sx, sy) { // kenar uzunluğu ağırlıklı orta
@@ -100,7 +102,7 @@ export class Harita {
     for (const p of kesilen) { const y = cift.get(p), kal = [], git = this.pd.get(y); for (const a of this.sahipListe(p)) { const i = this.B[a], m = this.S[a] - i > 2 ? i + 1 : -1; const mx = m < 0 ? (this.x[i] + this.x[i + 1]) / 2 : this.x[m], my = m < 0 ? (this.y[i] + this.y[i + 1]) / 2 : this.y[m]; if (ici(mx, my)) { if (this.L[a] === p) this.L[a] = y; else this.R[a] = y; git.push(a); } else kal.push(a); } this.pd.set(p, kal); }
     for (const [p, c] of ekle) { const y = cift.get(p), a = this.yayEkle(y, p, c.map(q => q[1]), c.map(q => q[2]), c[0][0], c[c.length - 1][0]); this.pd.get(y).push(a); this.pd.get(p).push(a); }
     for (const [p, y] of yeni) { const o = Math.min(1, Math.max(0, this.olcu(y) / (cift.get(~p) || 1))), A = this.alan[p], N = this.nufus[p]; this.alan[y] = A * o; this.alan[p] = A * (1 - o); this.nufus[y] = N * o; this.nufus[p] = N * (1 - o); for (const q of [p, y]) { let k = 0, sx = 0, sy = 0, d = 0; for (const a of this.yaylar(q)) { if (this.R[a] < 0) d = 1; for (let i = this.B[a] + 1; i < this.S[a]; i++) { const u = Math.hypot(this.x[i] - this.x[i - 1], this.y[i] - this.y[i - 1]) + 1e-9; k += u; sx += u * (this.x[i] + this.x[i - 1]) / 2; sy += u * (this.y[i] + this.y[i - 1]) / 2; } } this.kiyi[q] = d; if (k) { this.merkez[2 * q] = sx / k; this.merkez[2 * q + 1] = sy / k; } } }
-    const ic = new Set(yeni.map(q => q[1])); if (!sadece) for (let p = 0; p < this.n; p++) if (!ic.has(p) && !cift.has(p) && ici(this.merkez[2 * p], this.merkez[2 * p + 1])) { const a = this.yaylar(p)[0]; if (a !== undefined && ici(this.x[this.B[a]], this.y[this.B[a]])) ic.add(p); }
+    const ic = new Set(yeni.map(q => q[1])); for (const p of sadece || Array(this.n).keys()) if (!ic.has(p) && !cift.has(p) && ici(this.merkez[2 * p], this.merkez[2 * p + 1])) { const a = this.yaylar(p)[0]; if (a !== undefined && ici(this.x[this.B[a]], this.y[this.B[a]])) ic.add(p); }
     return { ic: [...ic], yeni };
   }
   /** 10. ve 11. kademe: parçayı uzun ekseninin ortasından ikiye böl */
@@ -112,5 +114,5 @@ export class Katman {
   al(p) { return p < 0 ? -1 : this.v[p]; }
   yayGuncelle(a, eski) { const l = this.al(this.h.L[a]), r = this.al(this.h.R[a]); if (eski) for (const c of eski) if (c >= 0) { this.s.get(c)?.delete(a); this.yol.delete(c); } if (l !== r) for (const c of [l, r]) if (c >= 0) { let s = this.s.get(c); if (!s) this.s.set(c, s = new Set()); s.add(a); this.yol.delete(c); } }
   degis(ps, yaz) { const ys = new Set(), es = new Set(); for (const p of ps) { es.add(this.al(p)); for (const a of this.h.yaylar(p)) { ys.add(a); es.add(this.al(this.h.L[a])); es.add(this.al(this.h.R[a])); } } for (const p of ps) yaz(p); for (const a of ys) this.yayGuncelle(a, es); }
-  yuzey(c, lod) { let m = this.yol.get(c); if (!m) this.yol.set(c, m = []); if (!m[lod]) { const s = this.s.get(c); m[lod] = s && s.size ? this.h.yol(s, a => this.al(this.h.L[a]) === c ? 1 : -1, lod) : new Path2D(); } return m[lod]; }
+  yuzey(c, lod) { let m = this.yol.get(c); if (!m) this.yol.set(c, m = []); if (!m[lod]) { const s = this.s.get(c); m[lod] = s && s.size ? this.h.yol(s, a => this.al(this.h.L[a]) === c ? 1 : -1, lod) : new Path2D(); if (!m.kutu) { const k = m.kutu = [1e9, 1e9, -1e9, -1e9], h = this.h; for (const a of s || []) for (let i = h.B[a]; i < h.S[a]; i++) { const x = h.x[i], y = h.y[i]; if (x < k[0]) k[0] = x; if (x > k[2]) k[2] = x; if (y < k[1]) k[1] = y; if (y > k[3]) k[3] = y; } } } return m[lod]; }
 }
