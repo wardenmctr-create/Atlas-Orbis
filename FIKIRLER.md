@@ -128,4 +128,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Nüfuz yarışı: kültür, muhalefet, darbe ve savaşsız himaye; büyük ülkeler de oynar, senin ülkende de
 - [x] Bot ülkeler yapıyı ihtiyaca göre kurar: kızgın komşuya kale, savaşta depo, kıyıya tersane
 - [x] Ezelî rakip: yıllık beş dallı yarış, iddia, kahve, laf atma ve ayak kaydırma
+- [x] Gelir gider dökümü, diplomasi listesinde süzgeç, düzenli ekonomi sekmeleri
 - [ ] Online (sunucu hesabı bekliyor)
