@@ -78,24 +78,24 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 
 ## Ülkelerle
 - [ ] Görüldü intikamı ve senet
-- [ ] Uydurma ülkenin hayatı ve Kebapistan isyanı
+- [x] Uydurma ülkenin hayatı ve Kebapistan isyanı
 - [ ] Grupta ağız dalaşı
 - [ ] Engellendin
 - [ ] Ülke durumları
 - [ ] Sesli mesaj
 - [ ] Sakar tercüman
 - [ ] Oturma planı
-- [ ] Blöf yığınağı
+- [x] Blöf yığınağı
 - [ ] Casus krokisi
 - [ ] Kırpılmış fotoğraf
-- [ ] Borcu sat
-- [ ] Boğaz kuyruğu
+- [x] Borcu sat
+- [x] Boğaz kuyruğu
 - [ ] Haritayı katla
 
 ## İçeride
 - [ ] Halk sohbeti
-- [ ] Saçma büyük proje
-- [ ] Koltuk değiştir
+- [x] Saçma büyük proje
+- [x] Koltuk değiştir
 - [ ] Ülkeni sırtla
 
 ## Arkadaşlarla
