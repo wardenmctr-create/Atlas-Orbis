@@ -130,4 +130,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Ezelî rakip: yıllık beş dallı yarış, iddia, kahve, laf atma ve ayak kaydırma
 - [x] Gelir gider dökümü, diplomasi listesinde süzgeç, düzenli ekonomi sekmeleri
 - [x] Harita modları: ilişkiler, güç, zenginlik, huzur, ordu, nüfuz
+- [x] Sırlar ve koz: casus sır bulur; şantaj, açıklama, geri verme; karşı taraf da sana zarf yollar
 - [ ] Online (sunucu hesabı bekliyor)
