@@ -1,0 +1,21 @@
+// Yapıların haritadaki küçük çizimleri: düz kod, resim dosyası yok
+const K = '#12282E';
+const ciz = {
+  kale(c) { c.fillStyle = '#B9A98C'; c.beginPath(); c.moveTo(-11, 9); c.lineTo(-11, -5); for (const x of [-11, -3, 5]) { c.lineTo(x, -9); c.lineTo(x + 3.4, -9); c.lineTo(x + 3.4, -5); c.lineTo(Math.min(11, x + 8), -5); } c.lineTo(11, -5); c.lineTo(11, 9); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#5B4A3A'; c.beginPath(); c.moveTo(-3, 9); c.lineTo(-3, 4); c.arc(0, 4, 3, Math.PI, 0); c.lineTo(3, 9); c.closePath(); c.fill(); },
+  fabrika(c, t) { c.fillStyle = '#8C5A47'; c.fillRect(6, -12, 4, 13); c.strokeRect(6, -12, 4, 13); c.fillStyle = '#C9826B'; c.beginPath(); c.moveTo(-12, 9); c.lineTo(-12, -2); c.lineTo(-6, -6); c.lineTo(-6, -2); c.lineTo(0, -6); c.lineTo(0, -2); c.lineTo(6, -6); c.lineTo(6, -2); c.lineTo(12, -2); c.lineTo(12, 9); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#F6D98A'; for (const x of [-9, -3, 3]) c.fillRect(x, 2, 3.4, 3); c.fillStyle = '#ffffffb0'; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(9 + i * 2.4, -15 - i * 3, 1.8 + i * .7, 0, 7); c.fill(); } },
+  tersane(c) { c.fillStyle = '#5E93A3'; c.fillRect(-12, 5, 24, 4.5); c.strokeRect(-12, 5, 24, 4.5); c.fillStyle = '#E8EDEC'; c.beginPath(); c.moveTo(-9, 0); c.lineTo(7, 0); c.lineTo(4, 5); c.lineTo(-7, 5); c.closePath(); c.fill(); c.stroke(); c.strokeStyle = '#D93A26'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(9, 5); c.lineTo(9, -11); c.lineTo(-5, -11); c.moveTo(-4, -11); c.lineTo(-4, -4); c.moveTo(9, -5); c.lineTo(3, -11); c.stroke(); },
+  havaussu(c) { c.fillStyle = '#6E7B80'; c.beginPath(); c.moveTo(-12, 8); c.lineTo(5, -10); c.lineTo(12, -10); c.lineTo(-3, 8); c.closePath(); c.fill(); c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = 1.3; c.setLineDash([3, 2.5]); c.beginPath(); c.moveTo(-7, 7); c.lineTo(8, -9); c.stroke(); c.setLineDash([]); c.fillStyle = '#F4C64E'; c.strokeStyle = K; c.lineWidth = 1; c.fillRect(3, 0, 6, 9); c.strokeRect(3, 0, 6, 9); c.fillStyle = '#9FD0DC'; c.fillRect(1.5, -3.5, 9, 4); c.strokeRect(1.5, -3.5, 9, 4); },
+  depo(c) { c.fillStyle = '#7F8F5E'; c.beginPath(); c.moveTo(-12, 9); c.lineTo(-12, -2); c.quadraticCurveTo(0, -14, 12, -2); c.lineTo(12, 9); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#D9B26A'; for (const [x, y] of [[-7, 3], [-.5, 3], [-3.7, -3]]) { c.fillRect(x, y, 6, 6); c.strokeRect(x, y, 6, 6); } },
+  universite(c) { c.fillStyle = '#F3EBD8'; c.fillRect(-10, -2, 20, 9); c.strokeRect(-10, -2, 20, 9); c.beginPath(); c.moveTo(-12, -2); c.lineTo(0, -10); c.lineTo(12, -2); c.closePath(); c.fillStyle = '#C8574A'; c.fill(); c.stroke(); c.fillStyle = '#9C8F78'; for (const x of [-7.5, -3, 1.5, 6]) c.fillRect(x, 0, 1.8, 7); c.fillStyle = '#D8CCB4'; c.fillRect(-12, 7, 24, 2.6); c.strokeRect(-12, 7, 24, 2.6); }
+};
+/** tek yapı: (x, y) ortası, b boyu (px) */
+export function yapiSimge(c, t, x, y, b, oran = 1) {
+  c.save(); c.translate(x, y); c.scale(b / 26, b / 26); c.lineJoin = 'round'; c.strokeStyle = K; c.lineWidth = 1.3; c.fillStyle = '#12282E30'; c.beginPath(); c.ellipse(0, 10, 14, 4, 0, 0, 7); c.fill(); if (oran < 1) c.globalAlpha = .55; ciz[t]?.(c);
+  if (oran < 1) { c.globalAlpha = 1; c.fillStyle = K; c.fillRect(-12, 12.5, 24, 4.5); c.fillStyle = '#F4C64E'; c.fillRect(-11, 13.5, 22 * Math.max(.04, oran), 2.5); } c.restore();
+}
+/** düğme ve listelerde kullanılacak resim */
+const hazir = {}; export const yapiResim = (t, b = 38) => { if (!hazir[t]) { const e = document.createElement('canvas'); e.width = e.height = 96; const c = e.getContext('2d'); yapiSimge(c, t, 48, 54, 78); hazir[t] = e.toDataURL(); } return `<img class="yapR" src="${hazir[t]}" width="${b}" height="${b}" alt="">`; };
+export function yapiCiz(z, c) {
+  const o = z.o, s = z.v.s, L = o.ek.yapi; if (!L?.length || s < 2.6) return; o.yapilar(); const b = Math.min(30, 11 + s * 1.1), say = new Map();
+  for (const y of L) { const biz = o.ben >= 0 && o.efendi(o.hakim[y.p]) === o.ben; if (!biz && (s < 7 || y.bit > o.gun)) continue; const n = say.get(y.p) || 0; say.set(y.p, n + 1); const [X, Y] = z.ekran(y.x, y.y); if (X < -40 || Y < -40 || X > z.G + 40 || Y > z.Y + 40) continue; yapiSimge(c, y.t, X + (n ? 1 : -1) * b * .95, Y + b * .35, b, y.bit > o.gun ? (o.gun - y.bas) / (y.bit - y.bas) : 1); }
+}
