@@ -77,23 +77,23 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Başka tarihler (1914)
 
 ## Ülkelerle
-- [ ] Görüldü intikamı ve senet
+- [x] Görüldü intikamı ve senet
 - [x] Uydurma ülkenin hayatı ve Kebapistan isyanı
-- [ ] Grupta ağız dalaşı
-- [ ] Engellendin
-- [ ] Ülke durumları
-- [ ] Sesli mesaj
-- [ ] Sakar tercüman
+- [x] Grupta ağız dalaşı
+- [x] Engellendin
+- [x] Ülke durumları
+- [x] Sesli mesaj
+- [x] Sakar tercüman
 - [ ] Oturma planı
 - [x] Blöf yığınağı
 - [ ] Casus krokisi
-- [ ] Kırpılmış fotoğraf
+- [x] Kırpılmış fotoğraf
 - [x] Borcu sat
 - [x] Boğaz kuyruğu
 - [ ] Haritayı katla
 
 ## İçeride
-- [ ] Halk sohbeti
+- [x] Halk sohbeti
 - [x] Saçma büyük proje
 - [x] Koltuk değiştir
 - [ ] Ülkeni sırtla

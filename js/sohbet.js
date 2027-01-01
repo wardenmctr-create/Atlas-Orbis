@@ -1,5 +1,5 @@
 // Atlas Messages'ın beyni: ülkeler mesajlara yapay zekâ ile (açıksa) ya da duruma bakan çevrimdışı akılla karşılık verir. Kimse cevap vermek zorunda değildir.
-import { sade, claudeSor } from './komut.js'; import { ulkeBul } from './emir.js'; import { PLAN, dosya, yapabilir, eylemYap, planKoy, unutma, ekli } from './beyin.js'; import { yanitla, ilkSoz } from './yerel.js';
+import { sade, claudeSor } from './komut.js'; import { ulkeBul } from './emir.js'; import { PLAN, dosya, yapabilir, eylemYap, planKoy, unutma, ekli } from './beyin.js'; import { yanitla, ilkSoz } from './yerel.js'; import { dalas, engelli, senetler } from './sosyal.js';
 export const EN_COK = 8;
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 export const bul = (o, id) => o.sohbet.l.find(s => s.id === id);
@@ -23,7 +23,7 @@ Bugünün tarihi: ${gun(o.gun)}
 ${dosya(o, o.ben, 1).replace(/\nKişiliği:.*/, '')}
 
 # ${U.length > 1 ? 'Canlandırdığın ülkeler' : 'Canlandırdığın ülke'}
-${U.map(i => `${dosya(o, i, kisa)}${bekleyen(i)}\nOyuncunun ülkesiyle birleşmesi: ${birlik(i)}\nŞu anda yapabilecekleri: ${yapabilir(o, i).join('; ')}`).join('\n\n')}
+${U.map(i => `${dosya(o, i, kisa)}${bekleyen(i)}${senetler(o, i).map(q => `\nOyuncuya imzaladığı senet (${gun(q.g)}): "${q.m}" Bozarsa bütün dünya öğrenir.`).join('')}\nOyuncunun ülkesiyle birleşmesi: ${birlik(i)}\nŞu anda yapabilecekleri: ${yapabilir(o, i).join('; ')}`).join('\n\n')}
 ${ic.length ? `\nKendi aralarındaki ilişki: ${ic.join(', ')}\n` : ''}
 # Dünyada son olanlar
 ${o.gunluk.slice(-14).map(g => `- ${gun(g.g)} ${g.metin}`).join('\n')}
@@ -58,17 +58,17 @@ const GEREKCE = [/ekonomi|zengin|gelir|maas|\bis\b|istihdam|fabrika|sanayi/, /ta
 const ikna = (s, m) => { const es = x => GEREKCE.flatMap((r, i) => r.test(x) ? [i] : []), once = new Set(s.m.filter(x => x.k < 0).slice(0, -1).flatMap(x => es(sade(x.m)))), yeni = es(m).filter(i => !once.has(i)); return yeni.length ? Math.min(9, .5 + 2.4 * yeni.length) : 0; };
 /** çevrimdışı akıl: kim konuşacak, ne diyecek */
 export function hazir(o, s, U, yazi) {
-  const m = sade(yazi), l = [], ad = i => ulkeBul(o, m).includes(i), iz = ikna(s, m); for (const i of [...U].sort((a, b) => ad(b) - ad(a) || Math.random() - .5)) { const v = o.iliski(o.ben, i), h = o.savas(o.ben, i) ? 2 : v > -30 ? 0 : 1; if (l.length >= 4 || U.length > 1 && !ad(i) && Math.random() > [.6, .45, .5][h] || U.length < 2 && m.length < 4 && Math.random() < .5) continue; const r = yanitla(o, s, i, yazi, iz); if (!r.m) continue; if (r.d) etki(o, i, r.d); if (r.b) o.birlikEkle(o.ben, i, r.b, 20); l.push([i, r.m]); } return l;
+  const m = sade(yazi), l = [], ad = i => ulkeBul(o, m).includes(i), iz = ikna(s, m); for (const i of [...U].sort((a, b) => ad(b) - ad(a) || Math.random() - .5)) { const v = o.iliski(o.ben, i), h = o.savas(o.ben, i) ? 2 : v > -30 ? 0 : 1; if (l.length >= 4 || U.length > 1 && !ad(i) && Math.random() > [.6, .45, .5][h] || U.length < 2 && m.length < 4 && Math.random() < .5) continue; const r = yanitla(o, s, i, yazi, iz); if (!r.m) continue; if (r.d) etki(o, i, r.d); if (r.b) o.birlikEkle(o.ben, i, r.b, 20); l.push([i, r.m]); } if (U.length > 1 && l.length < 4) l.push(...dalas(o, s, U)); return l;
 }
 /** oyuncunun son mesajına kim ne diyor: { l: [[ülke, metin]], hata } */
 export async function cevapla(o, s, yazi, yerel = 0) {
-  const U = s.uye.filter(i => o.C[i]?.parca && i !== o.ben); if (!U.length) return { l: [], hata: '' }; let r = null; if (!yerel) { try { r = await claudeSor(istem(o, s, U), SEMA); } catch (e) { return { l: [], hata: e.message }; } if (r?.duz && U.length < 2 && !/[{}]/.test(r.duz)) r = { cevaplar: [{ ulke: o.C[U[0]].k, mesaj: r.duz }] }; if (r && !Array.isArray(r.cevaplar)) return { l: [], hata: 'Claude yarım cevap verdi.' }; } if (!r) return { hata: '', l: hazir(o, s, U, yazi) };
+  const U = s.uye.filter(i => o.C[i]?.parca && i !== o.ben && !engelli(o, i)); if (!U.length) return { l: [], hata: '' }; let r = null; if (!yerel) { try { r = await claudeSor(istem(o, s, U), SEMA); } catch (e) { return { l: [], hata: e.message }; } if (r?.duz && U.length < 2 && !/[{}]/.test(r.duz)) r = { cevaplar: [{ ulke: o.C[U[0]].k, mesaj: r.duz }] }; if (r && !Array.isArray(r.cevaplar)) return { l: [], hata: 'Claude yarım cevap verdi.' }; } if (!r) return { hata: '', l: hazir(o, s, U, yazi) };
   const B = o.ben, D = k => Array.isArray(r[k]) ? r[k].filter(x => x && typeof x === 'object') : [], kod = k => { const i = o.ix.get(k); return U.includes(i) && o.var(i) ? i : -1; }, hed = k => o.ix.get(k) ?? -1;
   for (const x of D('iliskiler').slice(0, EN_COK)) { const i = kod(x.ulke); if (i >= 0) etki(o, i, x.deger); } for (const x of D('eylemler').slice(0, 6)) { const i = kod(x.ulke); if (i >= 0 && !eylemYap(o, i, x.tur, hed(x.hedef), x.miktar)) unutma(o, i, `Oyuncuya "${x.tur}" sözü verdik ama gerçekleşmedi; konu açılırsa bunu açıkça söyle.`); } if (r.dusunce) s.dus = String(r.dusunce).slice(0, 500); for (const x of D('birlesme').slice(0, EN_COK)) { const i = kod(x.ulke); if (i >= 0) o.birlikEkle(B, i, cl(+x.deger || 0, 0, 15), 20); }
   for (const x of D('hafiza').slice(0, EN_COK)) { const i = kod(x.ulke); if (i >= 0) unutma(o, i, x.not); } for (const x of D('planlar').slice(0, EN_COK)) { const i = kod(x.ulke); if (i >= 0) planKoy(o, i, x.tur, hed(x.hedef), x.neden, 1); }
   return { hata: '', l: D('cevaplar').slice(0, 5).map(x => [kod(x.ulke), String(x.mesaj ?? '').trim()]).filter(([i, m]) => i >= 0 && m) };
 }
 /** ülke kendiliğinden yazar (pencere açılmaz, yalnız sohbet düğmesinde sayı çıkar) */
-export function yazdir(o, i, m) { if (!o.var(i) || i === o.ben || !m) return; const s = ac(o, [i]); ekle(o, s, i, m); s.yeni++; o.ek.ilkG = o.gun; }
+export function yazdir(o, i, m) { if (!o.var(i) || i === o.ben || !m || engelli(o, i)) return; const s = ac(o, [i]); ekle(o, s, i, m); s.yeni++; o.ek.ilkG = o.gun; }
 /** 10 günde bir: oyuncuyu ilgilendiren yeni olaydan sonra ilgili ülke yazabilir */
 export function ilkBak(o) { const E = o.ek, g0 = E.ilkBak ?? o.gun; E.ilkBak = o.gun - 1; if (o.gun - (E.ilkG ?? -99) < 25) return false; for (const g of o.gunluk.filter(g => g.g > g0).reverse()) { const r = ilkSoz(o, g); if (r) { yazdir(o, ...r); return true; } } return false; }
