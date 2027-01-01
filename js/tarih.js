@@ -1,3 +1,4 @@
+import { sade, cag } from './komut.js'; import { ARASTIR } from './strateji.js'; import { BIRIM } from './kuvvet.js';
 // Çağlar: 1914 senaryosunun ülkeleri, orduları ve olay akışı. Sayılar yaklaşıktır; sınırlar veri/1914.json dosyasından gelir.
 // kod: ad, bayrak, bağlı olduğu ülke, nüfus (milyon), ekonomi (bugünkü milyar $ ölçeğinde), asker (bin), topçu, uçak, gemi, denizaltı
 const U = `RUS Rusya İmparatorluğu|ru||164|1850|1300|6500|240|50|25
@@ -97,16 +98,23 @@ const MIT = 'FRA RUS|FRA GBR|GBR RUS|RUS SRB|SRB MNE|DEU AUT|GBR JPN|GBR PRT|GBR
 const ILG = 'AUT SRB -82|DEU FRA -72|RUS TUR -58|GRC TUR -48|BGR SRB -60|BGR GRC -48|BGR ROU -42|BGR TUR -15|AUT RUS -52|DEU RUS -42|DEU GBR -38|AUT FRA -30|AUT GBR -12|ITA AUT -28|ITA TUR -38|ITA DEU 15|DEU TUR 46|AUT TUR 30|AUT BGR 32|DEU BGR 28|GBR TUR -12|FRA TUR -5|CHN JPN -35|RUS JPN -10|USA MEX -40|USA GBR 30|USA FRA 30|ROU AUT -8|ROU DEU 20|ROU RUS 8|ALB SRB -45|ALB GRC -35|ALB MNE -35|MNE AUT -45|MNE RUS 50|DEU BEL -12|DEU LUX 5|FRA BEL 45|FRA ITA 5|GBR ITA 15|TUR SAU -25|CHL PER -35|BOL CHL -30|KGZ CHN -35|MNG CHN -35|MNG RUS 40|IRN RUS -25|IRN TUR 0|ETH ITA -30|SWE DEU 30|SWE RUS -25|ESP FRA 15|ARG CHL -10|GRC GBR 30|GRC FRA 25'.split('|').map(s => { const [a, b, v] = s.split(' '); return [a, b, +v]; });
 /** saldırıya uğrayana koşma olasılığı */
 export const BAG14 = { SRB: { RUS: .97, MNE: .95, FRA: .35, GRC: .25 }, MNE: { SRB: .9, RUS: .6 }, RUS: { FRA: .95, GBR: .5, SRB: .9 }, FRA: { RUS: .95, GBR: .8, BEL: .15 }, GBR: { FRA: .8, RUS: .6, JPN: .6, PRT: .35 }, BEL: { GBR: .97, FRA: .9 }, AUT: { DEU: .97, TUR: .2, BGR: .25 }, DEU: { AUT: .95, TUR: .35, BGR: .2 }, TUR: { DEU: .7, AUT: .5 }, LUX: { FRA: .4 }, PRT: { GBR: .8 }, GRC: { GBR: .35, FRA: .35, SRB: .3 }, JPN: { GBR: .6 }, ROU: { RUS: .3 }, MEX: {}, CUB: { USA: .9 }, PAN: { USA: .95 } };
-export const KAPALI14 = ['komando', 'tank', 'heli', 'hss', 'fuze', 'siha', 'iha', 'ucakgemi'], OLAYSIZ14 = ['internet', 'robot', 'hayalet'];
 /** araştırmaların 1914'teki karşılığı: ad ve etki yazısı */
 export const AR14 = { zirh: ['Siper harbi', 'Kara birliklerin %6 daha güçlü savaşır.'], komuta: ['Telsizli karargâh'], motor: ['Makineli tüfekli uçak', 'Uçakların %20 daha etkili.'], suru: ['Zeplin filosu', 'Keşif ve bombardıman için hazırlık.'], kalkan: ['Uçaksavar topu', 'Daha çok düşman uçağı düşürürsün.'], govde: ['Dretnot zırhı'], otomasyon: ['Yürüyen bant'], enerji: ['Elektrikli fabrikalar'], tarim: ['Yapay gübre'], siber: ['Şifre odası'], uydu: ['Keşif balonları'] };
+const TAK14 = { TUR: ['osmanli', 'osmanli devleti'], AUT: ['avusturya macaristan', 'macaristan'], IND: ['hindistan'], THA: ['siyam'], ETH: ['habesistan'], IRN: ['kacar'], RUS: ['carlik'], DEU: ['almanlar'] }, TAKIL = { KGZ: ['tibet'], SAU: ['necid'] };
+const AR0 = JSON.stringify(ARASTIR), BR0 = Object.fromEntries(Object.entries(BIRIM).map(([k, b]) => [k, [b.ad, b.kisa]]));
+/** çağa göre araştırma ve araç adları; yeni oyun ve yüklenen kayıt için */
+export function cagKur(o) {
+  Object.assign(ARASTIR, JSON.parse(AR0)); for (const k in BR0) [BIRIM[k].ad, BIRIM[k].kisa] = BR0[k]; cag.not = ''; if (!o.cag) return;
+  for (const k in AR14) { ARASTIR[k][0] = AR14[k][0]; if (AR14[k][1]) ARASTIR[k][5] = AR14[k][1]; } BIRIM.ucak.ad = 'Çift kanatlı uçak'; BIRIM.ucak.kisa = 'uçak'; BIRIM.topcu.ad = 'Top'; BIRIM.gemi.ad = 'Zırhlı ve kruvazör';
+  cag.not = 'ÖNEMLİ: Bu oyun 1914 senaryosunda, Haziran 1914\'te başlıyor. Ülkeler o günün devletleridir (Osmanlı, Avusturya-Macaristan, Alman İmparatorluğu gibi). Bugünün teknolojisi, kurumları ve ülkeleri (NATO, AB, internet, nükleer silah, füze, SİHA) yoktur ve ağza alınmaz; haberler telgrafla, yolculuk trenle ve gemiyle olur. Para tutarları oyunun bugünkü dolar ölçeğindedir. Gerçek kişilerin adını kullanma.';
+}
 /** Oyun kurulurken çağrılır: sahipleri, nüfusu, ekonomiyi ve orduları 1914'e çevirir */
 export function caga(o, d) {
   const h = o.h, ix = o.ix, R = d.sahip; let p = 0; for (let i = 0; i < R.length; i += 2) for (let k = 0, c = ix.get(d.kod[R[i]]); k < R[i + 1]; k++) o.sahip[p++] = c; o.hakim.set(o.sahip); o.asil.set(o.sahip);
   const T = new Map(U.map(u => [ix.get(u[0]), u])), n = o.C.length, N = new Float64Array(n), E = new Float64Array(n); for (let q = 0; q < h.n; q++) { const c = o.sahip[q]; N[c] += h.nufus[q]; E[c] += o.eko[q]; }
   for (let q = 0; q < h.n; q++) { const c = o.sahip[q], t = T.get(c), y = h.nufus[q]; if (t) { const pay = N[c] ? y / N[c] : 0; h.nufus[q] = t[4] * 1e6 * pay; o.eko[q] = t[5] * (.75 * pay + .25 * (E[c] ? o.eko[q] / E[c] : pay)); } else { h.nufus[q] = y * .2; o.eko[q] = y * .2 / 1e6 * 4; } }
   const en = new Map(); for (const s of h.meta.sehirler) { const c = o.sahip[s[5]], e = en.get(c); if (!e || s[3] > e[3]) en.set(c, s); }
-  for (const c of o.C) { const t = T.get(c.i); if (t) { c.ad = t[1]; c.bayrak = t[2]; c.usta = t[3] ? ix.get(t[3]) : -1; c.t14 = t.slice(6); } else if (!HUR.has(c.k)) { const u = USTA[c.k] || 'GBR'; c.usta = ix.get(u); c.bayrak = T.get(c.usta)[2]; } if (c.i === c.usta) c.usta = -1; if (c.baskent < 0 || o.sahip[c.baskent] !== c.i) c.baskent = en.get(c.i)?.[5] ?? -1; }
+  for (const c of o.C) { const t = T.get(c.i); c.eski = 1; if (t) { if (!['KGZ', 'SAU', 'TZA', 'SEN', 'COG', 'IND'].includes(c.k)) c.tak = [sade(c.ad), ...(TAK14[c.k] || [])]; c.ad = t[1]; c.bayrak = t[2]; c.usta = t[3] ? ix.get(t[3]) : -1; if (TAKIL[c.k]) c.tak = TAKIL[c.k]; c.t14 = t.slice(6); } else if (!HUR.has(c.k)) { const u = USTA[c.k] || 'GBR'; c.usta = ix.get(u); c.bayrak = T.get(c.usta)[2]; } if (c.i === c.usta) c.usta = -1; if (c.baskent < 0 || o.sahip[c.baskent] !== c.i) c.baskent = en.get(c.i)?.[5] ?? -1; }
   for (const [k, ad] of [['TUR', 'İstanbul'], ['RUS', 'Saint Petersburg'], ['IND', 'Kalküta']]) { const s = h.meta.sehirler.filter(s => s[0] === ad || k === 'RUS' && /petersburg/i.test(s[0])).sort((a, b) => b[3] - a[3])[0]; if (s && o.sahip[s[5]] === ix.get(k)) o.C[ix.get(k)].baskent = s[5]; }
 }
 /** ordular ve ilişkiler: ozetle() sonrası */
@@ -126,5 +134,9 @@ export function cagGunu(o) {
   if (g === 42 && serbest(G) && !sv(G, D) && o.var(D) && (sv(D, B) || sv(D, F))) o.katil(G, sv(D, B) ? B : F, D);
   if (g === 56 && serbest(J) && sv(G, D) && !sv(J, D)) o.katil(J, G, D);
   if (g === 124 && sv(D, R) && o.var(T) && !sv(T, R)) { if (serbest(T)) o.katil(T, D, R); else if (T === o.ben && !o.savasta(T).length) { o.teklifler.push({ tur: 'cagri', kimden: D, savas: sv(D, R).id, g, ic: 0 }); o.bildir('teklif'); } }
-  if (g === 808) { o.cagAyar(); o.yaz('Cephede yeni bir silah görüldü: tank. Artık herkes üretebilir.', 'kriz', [G]); }
+  if (g === 60 || g === 126) for (const s of o.savaslar) if (s.g >= 30 && [A, D, F, R].some(x => o.taraf(x, s))) s.buyuk = 1;
+  if (g === 300 && serbest(i('ITA')) && sv(A, R) && !sv(i('ITA'), A)) { o.ittifakBoz(i('ITA'), A, 1); o.katil(i('ITA'), R, A); }
+  if (g === 470 && serbest(i('BGR')) && o.var(S) && sv(A, S)) o.katil(i('BGR'), A, S); if (g === 790 && serbest(i('ROU')) && sv(A, R)) o.katil(i('ROU'), R, A);
+  if (g === 1013 && serbest(i('USA')) && sv(D, F)) o.katil(i('USA'), F, D);
+  if (g === 808) { o.yaz('Cephede yeni bir silah görüldü: tank. Artık herkes üretebilir.', 'kriz', [G]); }
 }

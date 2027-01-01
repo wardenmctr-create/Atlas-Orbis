@@ -12,6 +12,9 @@ export function ayikla(t) {
   let yig = [], dize = 0, son = null; for (let i = a; i < t.length; i++) { const h = t[i]; if (dize) { if (h === '\\') i++; else if (h === '"') dize = 0; continue; } if (h === '"') dize = 1; else if (h === '{') yig.push('}'); else if (h === '[') yig.push(']'); else if (h === '}' || h === ']') { yig.pop(); son = [i, [...yig]]; if (!yig.length) break; } }
   if (son) try { return JSON.parse(t.slice(a, son[0] + 1) + son[1].reverse().join('')); } catch {} return null;
 }
+/** senaryonun çağı; Claude'a giden her isteğin başına eklenir */
+export const cag = { not: '' };
+export const takma = c => c.tak ? [...c.tak, ...(TAKMA[c.k] || [])] : TAKMA[c.k] || [];
 /** son hatanın kodu Ayarlar'da görünür, sorun böyle bulunur */
 export const sonHata = { m: '' };
 const KALICI = new Set(['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed', 'rate_limited', 'session_expired', 'cancelled']);
@@ -24,6 +27,7 @@ async function sayfadan(s, metin) {
 export async function dene() { const t = performance.now(); try { const s = await ornekAl(25000); if (s) await sayfadan(s, 'Yalnızca "hazırım" yaz.'); else if (!anahtar.al()) return globalThis.claude ? 'Claude bu sayfaya yanıt vermiyor. Sayfayı yenileyip yeniden dene.' : 'Claude bağlı değil.'; else await claudeSor('cevap alanına hazırım yaz.', { type: 'object', additionalProperties: false, required: ['cevap'], properties: { cevap: { type: 'string' } } }); return `Çalışıyor, ${((performance.now() - t) / 1000).toFixed(1)} saniyede cevap geldi.`; } catch (e) { return e.message + (sonHata.m ? ` Ayrıntı: ${sonHata.m}` : ''); } }
 /** Claude'a sorar, şemaya uyan nesne döner; hiçbir bağlantı yoksa null. JSON yerine düz yazı gelirse { duz } */
 export async function claudeSor(metin, sema, derin = 1) {
+  if (cag.not) metin = cag.not + '\n\n' + metin;
   const s = await ornekAl(25000); if (s) { const t = await sayfadan(s, metin + '\nYalnızca şu şemaya uyan JSON döndür, başka hiçbir şey yazma: ' + JSON.stringify(sema)), r = ayikla(t); if (r && typeof r === 'object') return r; sonHata.m = 'bozuk cevap: ' + t.slice(0, 200); return { duz: t.trim() }; }
   const k = anahtar.al(); if (!k) return null;
   const { default: Anthropic } = await import('https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.22.0/+esm'); const c = new Anthropic({ apiKey: k, dangerouslyAllowBrowser: true }); // anahtar oyuncunun kendisinindir ve yalnız bu cihazda durur
