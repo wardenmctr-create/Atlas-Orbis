@@ -1,7 +1,7 @@
 // Avcı hesabı: bir ülke saldırmadan önce kazancı, bedeli ve riski tartar. Bilgisayar ülkeleri buna göre karar verir.
 const NUK = new Set('USA RUS CHN GBR FRA IND PAK ISR PRK'.split(' '));
 const cl = (v, a, b) => v < a ? a : v > b ? b : v;
-export const nukleer = c => NUK.has(c.k);
+export const nukleer = c => NUK.has(c.k) || !!c.nuk;
 const guc = c => c.ordu * c.teknik * (.55 + c.istikrar / 200);
 /** döner: {puan, oran, sans, kayip, soru:[{s, c, p}]} puan > 0 ise saldırmak mantıklı. soru: her sorunun cevabı ve puana etkisi */
 export function riskHesabi(o, a, b) {

@@ -1,10 +1,9 @@
 // Oyun kuralları. Birim adım = 1 gün. Çizim ve arayüzden bağımsızdır; olaylar `bildir` ile dışarı verilir.
 import { iliskiGunu, birlikDurum, birlikGorus, birlikEkle } from './iliski.js'; import { Katman } from './harita.js';
 import { kuvvet, km } from './kuvvet.js';
-import { strateji } from './strateji.js';
+import { strateji } from './strateji.js'; import { girisim, NATO } from './girisim.js';
 import { riskHesabi, savasHesabi, nukleer } from './risk.js';
 import { olaySec, hedefBak, OLAYLAR } from './olaylar.js';
-const NATO = 'USA CAN GBR FRA DEU ITA ESP PRT BEL NLD LUX NOR DNK ISL TUR GRC POL CZE HUN SVK SVN HRV ALB MNE MKD ROU BGR EST LVA LTU FIN SWE'.split(' ');
 const KGA = 'RUS BLR KAZ KGZ TJK'.split(' ');
 const EK = [['TUR', 'AZE'], ['USA', 'JPN'], ['USA', 'KOR'], ['USA', 'PHL'], ['USA', 'AUS'], ['PRK', 'CHN'], ['TUR', 'CYN'], ['PAK', 'CHN'], ['GBR', 'IRL'], ['AUS', 'NZL']];
 const GERGIN = [['IND', 'PAK', -70], ['ARM', 'AZE', -65], ['PRK', 'KOR', -80], ['RUS', 'UKR', -85], ['ISR', 'IRN', -85], ['CHN', 'TWN', -65], ['GRC', 'TUR', -20], ['CYP', 'CYN', -45], ['SRB', 'KOS', -60], ['DZA', 'MAR', -50], ['ETH', 'ERI', -45], ['USA', 'IRN', -65], ['USA', 'PRK', -70], ['IND', 'CHN', -35], ['VEN', 'GUY', -45], ['ISR', 'PSX', -80], ['USA', 'RUS', -55], ['GBR', 'RUS', -50], ['FRA', 'RUS', -42], ['DEU', 'RUS', -42], ['POL', 'RUS', -60], ['LTU', 'RUS', -55], ['LVA', 'RUS', -55], ['EST', 'RUS', -55], ['ROU', 'RUS', -42], ['UKR', 'BLR', -50], ['POL', 'BLR', -50], ['USA', 'BLR', -40], ['USA', 'CHN', -38], ['JPN', 'CHN', -30]];
@@ -48,7 +47,7 @@ export class Oyun {
   var(c) { return this.C[c] && this.C[c].parca > 0; }
   efendi(c) { const u = this.C[c].usta; return u >= 0 && this.var(u) ? u : c; }
   /** ikisi de NATO'da ya da ikisi de KGAÖ'de */
-  blokMu(a, b) { return [NATO, KGA].some(l => l.includes(this.C[a].k) && l.includes(this.C[b].k)); }
+  blokMu(a, b) { return this.natoda(this.C[a]) && this.natoda(this.C[b]) || KGA.includes(this.C[a].k) && KGA.includes(this.C[b].k); }
   egim(a, b) { if (!this.egilim) return 0; const k = this.ik(this.efendi(a), this.efendi(b)); return Math.round(this.iliski(a, b) - (this.egilim.get(k) ?? 0)); }
   birlikDurum(a, b) { return birlikDurum(this, a, b); }
   birlikGorus(a, b) { return birlikGorus(this, a, b); }
@@ -65,11 +64,11 @@ export class Oyun {
   savasta(c) { c = this.efendi(c); return this.savaslar.filter(s => s.A.includes(c) || s.B.includes(c)); }
   dusmanlar(c) { c = this.efendi(c); const r = new Set(); for (const s of this.savaslar) { const t = this.taraf(c, s); if (t) for (const d of s[t === 'A' ? 'B' : 'A']) { r.add(d); for (const b of this.bagli(d)) r.add(b.i); } } return r; }
   savasAc(a, b, sebep = '') {
-    a = this.efendi(a); b = this.efendi(b); if (a === b || this.savas(a, b) || !this.var(a) || !this.var(b)) return null; const ic = this.muttefik(a, b) ? (NATO.includes(this.C[a].k) && NATO.includes(this.C[b].k) ? 'NATO' : KGA.includes(this.C[a].k) && KGA.includes(this.C[b].k) ? 'KGAÖ' : 'ittifak') : ''; if (ic) this.ittifakBoz(a, b, 1);
+    a = this.efendi(a); b = this.efendi(b); if (a === b || this.savas(a, b) || !this.var(a) || !this.var(b)) return null; const ic = this.muttefik(a, b) ? (this.natoda(this.C[a]) && this.natoda(this.C[b]) ? 'NATO' : KGA.includes(this.C[a].k) && KGA.includes(this.C[b].k) ? 'KGAÖ' : 'ittifak') : ''; if (ic) this.ittifakBoz(a, b, 1);
     if (this.kalan('b', a, b)) { this.C[a].istikrar -= 15; for (const c of this.C) if (c.parca && c.usta < 0 && c.i !== a) this.iliskiEkle(a, c.i, -14); this.yaz(`${this.C[a].ad} ateşkesi bozdu, bütün dünya sırt çevirdi.`, 'kriz', [a, b]); }
     const s = { id: this.no++, A: [a], B: [b], g: this.gun, kayipA: 0, kayipB: 0, teklif: 0 }; this.savaslar.push(s); this.iliskiEkle(a, b, -90); this.C[a].istikrar -= this.iliski(a, b) < -70 ? 3 : 7;
     this.yaz(`${this.C[a].ad}, ${sebep ? sebep + ' ' : ''}${this.C[b].ad} ülkesine savaş ilan etti.`, 'savas', [a, b]);
-    const gelen = [], madde5 = !ic && NATO.includes(this.C[b].k) && !NATO.includes(this.C[a].k); s.ic = ic; s.saldirgan = a; s.kurban = b;
+    const gelen = [], madde5 = !ic && this.natoda(this.C[b]) && !this.natoda(this.C[a]); s.ic = ic; s.saldirgan = a; s.kurban = b;
     for (const c of this.C) { const p = this.savasaGirer(a, b, c.i, ic); if (!p) continue;
       if (c.i === this.ben) { this.teklifler.push({ tur: 'cagri', kimden: b, savas: s.id, g: this.gun, ic: ic || this.muttefik(a, c.i) ? 1 : 0 }); this.bildir('teklif'); }
       else if (this.sans() < p * this.katilma(c, a, madde5)) { if (this.muttefik(a, c.i)) this.ittifakBoz(c.i, a, 1); s.B.push(c.i); this.iliskiEkle(a, c.i, -60); gelen.push(c); } }
@@ -81,7 +80,7 @@ export class Oyun {
   adlar(l) { return l.slice(0, 3).map(c => c.ad).join(', ') + (l.length > 3 ? ` ve ${l.length - 3} ülke daha` : ''); }
   bag(b, c) { return BAG[this.C[b].k]?.[this.C[c].k] || 0; }
   /** a, b'ye saldırırsa c'nin savaşa girme olasılığı. Aynı ittifakın içinde yalnız çok yakın dostlar savaşı göze alır */
-  savasaGirer(a, b, c, ic = this.muttefik(a, b)) { const C = this.C[c]; if (!C.parca || C.usta >= 0 || c === a || c === b) return 0; const w = this.bag(b, c), mt = this.muttefik(b, c), nato = NATO.includes(this.C[b].k) && NATO.includes(C.k); let p = ic || this.muttefik(a, c) ? w : mt ? Math.max(w, nato ? .8 : KGA.includes(this.C[b].k) && KGA.includes(C.k) ? .15 : .6) : w; if (c !== this.ben) { if (this.savasta(c).length) p *= .3; if (this.C[a].k === 'USA') p *= .4; } return p; }
+  savasaGirer(a, b, c, ic = this.muttefik(a, b)) { const C = this.C[c]; if (!C.parca || C.usta >= 0 || c === a || c === b) return 0; const w = this.bag(b, c), mt = this.muttefik(b, c), nato = this.natoda(this.C[b]) && this.natoda(C); let p = ic || this.muttefik(a, c) ? w : mt ? Math.max(w, nato ? .8 : KGA.includes(this.C[b].k) && KGA.includes(C.k) ? .15 : .6) : w; if (c !== this.ben) { if (this.savasta(c).length) p *= .3; if (this.C[a].k === 'USA') p *= .4; } return p; }
   /** savaş dışı bir ülkenin saldırgana tepkisi: 20 üstü kınar, 30 üstü yardım eder, 38 üstü ambargo koyar */
   tepki(a, b, c) { const C = this.C[c], ab = AB.includes(C.k) && AB.includes(this.C[b].k); return this.iliski(b, c) * .6 - this.iliski(a, c) * .5 + (ab ? 25 : 0) + (BLOK.some(l => l.includes(C.k) && l.includes(this.C[b].k) && !l.includes(this.C[a].k)) ? 24 : 0) + (this.muttefik(b, c) ? 18 : 0) + this.bag(b, c) * 20 - cl(this.C[a].gsyh / (C.gsyh + .1) * 4, 0, 12); }
   tepkililer(a, b, esik, s) { return this.C.filter(c => c.parca && c.usta < 0 && c.i !== a && c.i !== b && c.i !== this.ben && !(s && this.taraf(c.i, s)) && this.tepki(a, b, c.i) > esik).sort((x, y) => y.gsyh - x.gsyh); }
@@ -195,7 +194,7 @@ export class Oyun {
       if (c.para < 0) { c.istikrar -= .08; c.ordu *= .9995; if (c.para < -c.gsyh * .05) c.para = -c.gsyh * .05; } const he = 72 + (c.ar?.tarim === 1 ? 5 : 0) - (c.vergi - 25) * 1.1 - Math.max(0, c.vergi - 38) * .9 - (this.savasta(c.i).length ? 8 : 0) - amb * 40; c.istikrar = cl(c.istikrar + (he - c.istikrar) * (he < c.istikrar ? .009 : .005), 2, 100); }
     if (this.gun % 30 === 0) { for (let p = 0; p < this.h.n; p++) { const c = this.C[this.hakim[p]]; const b = 1 + (.0018 + (c.istikrar - 60) * .00004 - (c.vergi - 25) * .00012 - Math.max(0, c.vergi - 38) * .0002 + c.buyume + (c.ar?.otomasyon === 1 ? .0009 : 0)) * (this.hakim[p] === this.sahip[p] ? 1 : -1); this.eko[p] *= b; this.buy[p] *= b; this.h.nufus[p] *= 1.0006; } for (const c of this.C) c.buyume *= .97; this.ozetle(); for (const [k, v] of this.iliskiler) { const taban = this.taban.get(k) ?? (this.ittifak.has(k) ? 55 : 0); if (!this.savaslar.length || Math.abs(v - taban) > 1) this.iliskiler.set(k, v + (taban - v) * .004); } }
     iliskiGunu(this); if (this.gun % 30 === 0 && this.ben >= 0) { const c = this.C[this.ben]; this.olcum.push([this.gun, +c.gsyh.toFixed(1), Math.round(c.alan), +c.ordu.toFixed(1), Math.round(c.istikrar)]); }
-    this.stratejiGunu(); this.akil(); if (this.ben >= 0 && this.var(this.ben)) { if (this.gun % 15 === 0 || !this.hedefler.length) hedefBak(this); if (this.gun >= this.olayGun && !this.olay) { const e = olaySec(this); this.olayGun = this.gun + (this.savasta(this.ben).length ? 150 : 95) + this.sans() * 30 | 0; if (e) { this.olay = e; e.g = this.gun; this.sonOlaylar.push(e.id); if (this.sonOlaylar.length > 9) this.sonOlaylar.shift(); this.bildir('olay'); } } }
+    this.stratejiGunu(); this.girisimGunu(); this.akil(); if (this.ben >= 0 && this.var(this.ben)) { if (this.gun % 15 === 0 || !this.hedefler.length) hedefBak(this); if (this.gun >= this.olayGun && !this.olay) { const e = olaySec(this); this.olayGun = this.gun + (this.savasta(this.ben).length ? 150 : 95) + this.sans() * 30 | 0; if (e) { this.olay = e; e.g = this.gun; this.sonOlaylar.push(e.id); if (this.sonOlaylar.length > 9) this.sonOlaylar.shift(); this.bildir('olay'); } } }
     this.bildir('gun');
   }
   butce(c, amb = 0) { const g = c.gsyh * (c.vergi / 100) * .16 / 365 * (.5 + c.istikrar / 140) * (1 - Math.min(.45, amb)); c.gelir = g * 30; c.gider = (c.ordu * .0016 * c.teknik + c.kota * .0005 + Math.max(0, c.ek || 0) * .004) * (this.savasta(c.i).length ? 1.5 : 1) * (this.ar(c.i, 'enerji') ? .9 : 1); if (c.i === this.ben) c.gelir += this.ekGelir(c.i); return g; }
@@ -207,7 +206,7 @@ export class Oyun {
     for (const c of this.C) { if (!c.parca || c.i === this.ben || c.usta >= 0 || (this.gun + c.i) % 15) continue; const S = this.savasta(c.i);
       const hedefOrdu = Math.pow(c.basNufus / 1e6, .62) * 8 * (GUC[c.k] || 1) * (S.length ? 2 : 1) * (this.ek.eski === c.i ? .3 : 1); if (c.ordu + c.kota < hedefOrdu && c.para > c.gsyh * .003) this.topla(c.i, Math.min(hedefOrdu - c.ordu - c.kota, c.ordu * .15 + 1) * (this.gun - (c.darbe ?? -99) < 12 ? .35 : 1)); if (!S.length && c.para > c.gsyh * .02) this.yatirim(c.i, c.para - c.gsyh * .015);
       this.birlikAkli(c); if (S.length) { this.savasAkli(c, S); continue; }
-      if (this.gun > 40 && this.sans() < .045 * this.kitle) { const k = [...this.komsuUlkeler(c.i).keys()].filter(o => this.efendi(o) !== c.i && !this.muttefik(c.i, o) && this.iliski(c.i, o) < 10 && !this.kalan('b', c.i, this.efendi(o))); if (k.length) { const o = this.kitle > 2 && k.some(x => this.efendi(x) === this.ben) && this.sans() < .3 ? this.ben : this.efendi(k.sort((x, y) => this.iliski(c.i, x) - this.iliski(c.i, y))[this.sans() < .6 ? 0 : this.sans() * k.length | 0]), sakin = AB.includes(c.k) || NATO.includes(c.k) || c.gsyh / (c.nufus / 1e6 || 1) > 20, r = riskHesabi(this, c.i, o); if (this.kitle < 2 && sakin && this.iliski(c.i, o) > -45) continue;
+      if (this.gun > 40 && this.sans() < .045 * this.kitle) { const k = [...this.komsuUlkeler(c.i).keys()].filter(o => this.efendi(o) !== c.i && !this.muttefik(c.i, o) && this.iliski(c.i, o) < 10 && !this.kalan('b', c.i, this.efendi(o))); if (k.length) { const o = this.kitle > 2 && k.some(x => this.efendi(x) === this.ben) && this.sans() < .3 ? this.ben : this.efendi(k.sort((x, y) => this.iliski(c.i, x) - this.iliski(c.i, y))[this.sans() < .6 ? 0 : this.sans() * k.length | 0]), sakin = AB.includes(c.k) || this.natoda(c) || c.gsyh / (c.nufus / 1e6 || 1) > 20, r = riskHesabi(this, c.i, o); if (this.kitle < 2 && sakin && this.iliski(c.i, o) > -45) continue;
         if (r.puan + (this.kitle - 1) * 18 > 0 && this.iliski(c.i, o) < (this.kitle > 2 ? 0 : -45) && this.sans() < .35 + r.puan / 120) { const en = r.soru.filter(x => x.p > 0).sort((x, y) => y.p - x.p)[0]; this.savasAc(c.i, o, en ? ({ 'Gücüm yeter mi?': 'gücüne güvenerek', 'Hedef zayıf mı?': 'iç karışıklığı fırsat bilerek', 'Hedef meşgul mü?': 'başka cephede olmasından yararlanarak', 'Aramız nasıl?': 'eski düşmanlığı gerekçe göstererek' })[en.s] || '' : ''); } else if (this.iliski(c.i, o) > -45 || this.sans() < .3) this.iliskiEkle(c.i, o, -7); } }
       else if (this.sans() < .05) { const k = [...this.komsuUlkeler(c.i).keys()]; if (k.length) { const o = this.efendi(k[this.sans() * k.length | 0]); if (o === c.i) continue; this.iliskiEkle(c.i, o, 6); if (o !== this.ben && this.iliski(c.i, o) > 62 && !this.muttefik(c.i, o) && this.sans() < .15) this.ittifakKur(c.i, this.efendi(o)); else if (o === this.ben && this.iliski(c.i, o) > 45 && !this.muttefik(c.i, o) && !this.teklifler.some(t => t.kimden === c.i)) { this.teklifler.push({ tur: 'ittifak', kimden: c.i, g: this.gun }); this.bildir('teklif'); } } } }
   }
@@ -234,4 +233,4 @@ export class Oyun {
     if (k.buy) ac(k.buy, this.buy); else { const g = k.C.map(c => c.gsyh); this.ozetle(); this.C.forEach((c, i) => g[i] = c.gsyh > 0 && g[i] > 0 ? g[i] / c.gsyh : 1); for (let p = 0; p < this.h.n; p++) this.buy[p] = g[this.hakim[p]]; } // eski kayıtlarda büyüme ülke toplamından çıkarılır
     for (let p = 0; p < this.h.n; p++) this.eko[p] *= this.buy[p]; this.ozetle(); if (!k.birlikler) { const E = this.emirler; this.emirler = []; this.birlikleriKur(); for (const e of E) { const [y] = this.taarruz(e.c, [...e.hedef], e.asker, e.ad); if (y) { y.n0 = e.n0; y.alan = e.alan; y.kayip = e.kayip; } } } this.ekKur(k.ek); if (k.asil) ac(k.asil, this.asil); else this.asil.set(this.sahip); this.dirL = null; this.BL = null; this.surum++; this.ablukalar = new Map(k.abluka || []); this.tohum(k.tohum ?? k.gun * 7919 + 13); }
 }
-Object.assign(Oyun.prototype, kuvvet, strateji);
+Object.assign(Oyun.prototype, kuvvet, strateji, girisim);

@@ -36,5 +36,5 @@ export function mesajKur({ oyun, bayrak, es, haber, ust, kaydet, uygun }) {
   E.addEventListener('input', e => { const i = e.target; if (i.id === 'mAra') { ara = i.value; document.getElementById('mKisi').innerHTML = kisiListe(oyun()); } else if (i.id === 'mAd') taslak.set('ad', i.value); else if (i.id === 'mYaz') { taslak.set(acik, i.value); i.style.height = ''; i.style.height = Math.min(120, i.scrollHeight + 3) + 'px'; } });
   E.addEventListener('submit', e => { e.preventDefault(); gonder(document.getElementById('mYaz').value.trim()); });
   E.addEventListener('keydown', e => { if (e.target.id === 'mYaz' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); gonder(e.target.value.trim()); } else if (e.key === 'Escape') don(); });
-  D.onclick = () => git('liste'); return { don, rozet, acik: () => !!gor, yaz: i => git('sohbet', sohbetAc(oyun(), [i]).id) };
+  D.onclick = () => git('liste'); return { don, rozet, acik: () => !!gor, yaz: i => git('sohbet', sohbetAc(oyun(), [i]).id), gonder: (i, m) => { git('sohbet', sohbetAc(oyun(), [i]).id); gonder(m); } };
 }

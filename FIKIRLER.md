@@ -9,11 +9,12 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [ ] Savaş ilanından önce verilen yürüme emri unutuluyor
 - [ ] "%97 kazanma" yanında "çok riskli" yazıyor
 - [ ] İşgal altındayken neşeli olaylar geliyor
-- [ ] "Bütün Suriye'yi işgal et" savaş içinde çalışmıyor
+- [x] "Bütün Suriye'yi işgal et" savaş içinde çalışmıyor
 - [ ] Barut fıçısında "Dünya barış içinde" yazıyor
 - [ ] Barış masasında tazminat istenemiyor
 - [ ] Teslim sorusu 90 günde bir aynen tekrarlıyor
-- [ ] Yazılı emirler: ticaret, casus, vergiyi düşür, heyet; anlaşılmayan yazı kutuda kalıyor
+- [x] Yazılı emirler baştan yazıldı: oyunun bütün hamleleri, projeler, not defteri
+- [x] Birlikler boğazı gemisiz geçemiyordu
 - [ ] Çok yüksek vergide isyan ve darbe olmuyor
 - [ ] Tek parçaya düşene "km² genişlet" hedefi veriliyor
 - [ ] Öğretici şerit savaşta takılı kalıyor
