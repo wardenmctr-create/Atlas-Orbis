@@ -131,4 +131,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Gelir gider dökümü, diplomasi listesinde süzgeç, düzenli ekonomi sekmeleri
 - [x] Harita modları: ilişkiler, güç, zenginlik, huzur, ordu, nüfuz
 - [x] Sırlar ve koz: casus sır bulur; şantaj, açıklama, geri verme; karşı taraf da sana zarf yollar
+- [x] Komutan kadrosu: atama, madalya, emeklilik, ünlenen komutan, esir düşme ve kurtarma
 - [ ] Online (sunucu hesabı bekliyor)

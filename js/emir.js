@@ -105,6 +105,7 @@ function coz1(o, ham, son) {
   if (var_(/dunya\w* (ele gecir|fethet|isgal|al\b|hakim)/)) return bir('dunya');
   const TR = TUR.filter(x => x[1].test(m)), ureti = var_(/\b(uret|insa|satin al|siparis|imal)/) || TR.length && var_(/\b(yap|kur|al|ekle|istiyorum|lazim|artir)(alim|elim|in|im)?\b/);
   if (U1.length && var_(/santaj|\bsirr?i|\bsirlar|\bkoz/)) { if (var_(/\b(bul|ara|ogren)|casus/)) return hep('casus', { k: 'sir' }); const k = var_(/acikla|ifsa|duyur|yay/) ? 'acikla' : var_(/geri ver/) ? 'geri' : var_(/ticaret/) ? 'ticaret' : var_(/nufuz|adam/) ? 'nufuz' : var_(/cekil|baris|savas/) ? 'cekil' : 'para'; return hep('koz', { k }); }
+  if (!U.length && var_(/komutan\w*|pasa(lar|yi|ya|nin)\b|general\w*/) && var_(/degistir|ata\b|madalya|emekli|kadro|goster|liste|kim/)) return bir('kadro', {});
   if (!U.length && var_(/harita/) && var_(/goster|gore|boya|mod|normal|eski/)) { const k = var_(/iliski|seven|dost/) ? 'iliski' : var_(/zengin|fakir|gelir|para/) ? 'zengin' : var_(/huzur|istikrar/) ? 'huzur' : var_(/ordu|asker/) ? 'ordu' : var_(/nufuz/) ? 'nufuz' : var_(/guc/) ? 'guc' : var_(/normal|eski|ulkeler|siyasi/) ? 'siyasi' : ''; if (k) return bir('mod', { k }); }
   if (!U.length && var_(/\brakib|\brakip/)) { const d = var_(/ekonomi|para/) ? 'eko' : var_(/ordu|asker/) ? 'ordu' : var_(/huzur|istikrar/) ? 'huzur' : var_(/dost/) ? 'dost' : var_(/nufuz/) ? 'nufuz' : ''; if (var_(/iddia|meydan oku|yaris/)) return bir('rakip', { k: d || 'eko' }); if (var_(/kahve|gorus|baris|konus|davet|cagir/)) return bir('rakip', { k: 'kahve' }); }
   if (U1.length && !var_(/\biste|savas ac|savas ilan/)) { const nk = var_(/himaye/) ? 'himaye' : var_(/darbe|(yonetim|hukumet|lider|rejim)\w* (degistir|devir|dusur)/) ? 'darbe' : var_(/muhalefet|nufuz|parti\w* (para|destek)/) ? 'parti' : var_(/kultur|\bburs|okul ac|dizi (yolla|ihrac|gonder)|dizileri/) ? 'kultur' : ''; if (nk) return hep('nufuz', { k: nk }); }
@@ -254,6 +255,7 @@ export function uygula(o, Y, is) {
     case 'tasari': return r2(Y('kngOner', is.k, u ?? (is.k === 'sergi' ? B : -1)));
     case 'kriz': return r2(Y(is.f, is.v));
     case 'koz': { const s = o.sirlari(o.efendi(u)).sort((a, b) => o.sirSans(b, is.k) - o.sirSans(a, is.k))[0]; return s ? r2(Y('sirKullan', s.id, is.k)) : { ok: 0, m: `${ad} hakkında elinde bir sır yok. Önce "${ad} ülkesinin sırrını bul" de.` }; }
+    case 'kadro': return { ok: 1, kadro: 1, m: 'Komutan kadrosu açıldı.' };
     case 'mod': return { ok: 1, mod: is.k, m: is.k === 'siyasi' ? 'Harita eski renklerine döndü.' : 'Harita yeniden boyandı.' };
     case 'rakip': return r2(is.k === 'kahve' ? Y('rkKahve') : Y('rkIddia', is.k));
     case 'nufuz': return r2(Y('nfzHamle', u, is.k));
