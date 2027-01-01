@@ -18,7 +18,7 @@ export const dunya = {
   /** oyuncu için savaş biterken bilanço kartı hazırlar */
   savasKarti(s, son = '') {
     const B = this.ben, t = this.taraf(B, s); if (B < 0 || !t) return; const d = s[t === 'A' ? 'B' : 'A'][0] ?? (B === s.saldirgan ? s.kurban : s.saldirgan), sur = this.gun - s.g, C = this.C[B], fark = Math.round(C.alan - (s.alan0 ?? C.alan)), ad = this.savasAdi(s), l = this.birlikleri(B, 'kara').map(b => b.ad);
-    const k = { ad: sur < 15 && !s.koal ? `${Math.max(1, sur)} Gün Savaşı` : ad, sur, d, dad: this.C[d]?.ad || '', kayip: t === 'A' ? s.kayipA : s.kayipB, dk: t === 'A' ? s.kayipB : s.kayipA, fark, sonuc: son || (fark > 50 ? 'zafer' : fark < -50 || !C.parca ? 'yenilgi' : 'berabere'), uyari: s.uyari, g: this.gun, biz: s.saldirgan === B, ben: C.ad, er: `Er ${ER[(s.id * 7 + sur) % ER.length]}`, soz: SON[(s.id * 3 + sur) % SON.length], birlik: l[s.id % (l.length || 1)] || '' };
+    const k = { ad: sur < 15 && !s.koal ? `${Math.max(1, sur)} Gün Savaşı` : ad, sur, d, dad: this.C[d]?.ad || '', kayip: t === 'A' ? s.kayipA : s.kayipB, dk: t === 'A' ? s.kayipB : s.kayipA, fark, sonuc: son || (fark > 50 || s.zaf && fark > -50 ? 'zafer' : fark < -50 || !C.parca ? 'yenilgi' : 'berabere'), uyari: s.uyari, g: this.gun, biz: s.saldirgan === B, ben: C.ad, er: `Er ${ER[(s.id * 7 + sur) % ER.length]}`, soz: SON[(s.id * 3 + sur) % SON.length], birlik: l[s.id % (l.length || 1)] || '' };
     (this.ek.savaslar ||= []).push(k); if (this.ek.savaslar.length > 40) this.ek.savaslar.shift(); this.bildir('kart', k);
   },
   /** zaferden sonra seçilen tek ödül */

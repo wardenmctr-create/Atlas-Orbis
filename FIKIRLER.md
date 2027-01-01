@@ -117,4 +117,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Aynı olayın farklı anlatımları ve döneme uygun ülke sohbeti
 - [x] Barış masasında şartlar: bağlılık, silahsızlanma, ittifaktan çıkma, ticaret imtiyazı (emirle de)
 - [x] Haritada yapılar: kale, fabrika, tersane, hava üssü, ikmal deposu, üniversite
+- [x] Ülkenin yolu: Fatih, Tüccar, Elçi, Bilgin, Kalkan; dörder basamak, kalıcı ödül
 - [ ] Online (sunucu hesabı bekliyor)
