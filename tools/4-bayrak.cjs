@@ -1,0 +1,17 @@
+// Bayraklar: node 4-bayrak.cjs <bayrak arşivi .json> <atlasVeri>. Kodu görselinden hafif olanlar tek SVG dosyasında çizim kodu, armalılar webp içinde görsel olarak durur.
+// Kaynak: hampusborgos/country-flags (kamu malı), resmî oran ve renkler; "h-" ile başlayan tarihî bayraklar Atlas Studio'dan. Her hücre 4:3'e gerilir, gerçek oran o[i][0] ile geri verilir.
+const fs = require('fs'), zlib = require('zlib'), { chromium } = require('playwright'), K = __dirname + '/../veri/', [,, ARS, D] = process.argv, ESIK = 1500, GW = 96, GH = 72, C = 16;
+(async () => {
+  const J = JSON.parse(fs.readFileSync(K + 'bayraklar.json')), T = JSON.parse(fs.readFileSync(D + '/flags.json')), M = JSON.parse(fs.readFileSync(ARS)), o = new Map(J.b.map((k, i) => [k, J.o[i]])), sira = [...J.b].sort();
+  const al = k => { let s = M[`ulke/${k}.svg`] || M[Object.keys(M).find(q => q.endsWith(`/${k}.svg`))] || T[k]; if (!s) throw Error('bayrak yok: ' + k); for (const [a, b] of [['#051440', '#0055A4'], ['#EC1920', '#EF4135']]) s = s.replace(new RegExp(a, 'gi'), b); return s.replace(/<\?xml[^>]*>|<!DOCTYPE[^>]*>|<!--[\s\S]*?-->/g, '').trim(); };
+  const F = Object.fromEntries(sira.map(k => [k, al(k)])), kod = sira.filter(k => !/base64|<style/.test(F[k]) && zlib.deflateRawSync(F[k]).length < ESIK), res = sira.filter(k => !kod.includes(k)); let no = 0;
+  const ic = kod.map((k, i) => {
+    const kok = /<svg[^>]*>/.exec(F[k])[0], vb = /viewBox="([^"]*)"/.exec(kok)[1], oz = [...kok.matchAll(/\s((?:fill|stroke|style|clip)[\w-]*)="([^"]*)"/g)].map(m => ` ${m[1]}="${m[2]}"`).join(''); let s = F[k].slice(F[k].indexOf(kok) + kok.length).replace(/<\/svg>\s*$/, '').replace(/>\s+</g, '><');
+    for (const id of new Set([...s.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]))) { const y = 'q' + (no++).toString(36) + '_'; s = s.split(`id="${id}"`).join(`id="${y}"`).split(`url(#${id})`).join(`url(#${y})`).split(`href="#${id}"`).join(`href="#${y}"`); }
+    return `<svg x="${i % C * GW}" y="${(i / C | 0) * GH}" width="${GW}" height="${GH}" viewBox="${vb}" preserveAspectRatio="none"${oz}>${s}</svg>`; });
+  fs.writeFileSync(K + 'bayraklar.svg', `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${GW * C}" height="${GH * Math.ceil(kod.length / C)}">${ic.join('')}</svg>`);
+  const b = await chromium.launch(), p = await b.newPage(); await p.setContent('<canvas></canvas>');
+  const r = await p.evaluate(async ({ s, W, H, C }) => { const c = document.querySelector('canvas'), x = c.getContext('2d'); c.width = W * C; c.height = H * Math.ceil(s.length / C); x.imageSmoothingQuality = 'high'; for (let i = 0; i < s.length; i++) { const q = new Image(); q.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s[i].replace(/<svg[^>]*>/, m => m.replace(/\s(width|height|preserveAspectRatio)="[^"]*"/g, '').replace('<svg', `<svg width="${W * 8}" height="${H * 8}" preserveAspectRatio="none"`))); await q.decode(); x.drawImage(q, i % C * W, (i / C | 0) * H, W, H); } return c.toDataURL('image/webp', .86); }, { s: res.map(k => F[k]), W: GW, H: GH, C });
+  fs.writeFileSync(K + 'bayraklar.webp', Buffer.from(r.split(',')[1], 'base64')); fs.writeFileSync(K + 'bayraklar.json', JSON.stringify({ n: kod.length, b: [...kod, ...res], o: [...kod, ...res].map(k => o.get(k)) }));
+  const svg = fs.readFileSync(K + 'bayraklar.svg'); console.log('kod', kod.length, 'görsel', res.length, res.join(' '), '| svg', svg.length, 'sıkışık', zlib.gzipSync(svg).length, 'webp', fs.statSync(K + 'bayraklar.webp').size); await b.close();
+})();

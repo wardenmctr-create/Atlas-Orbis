@@ -20,7 +20,7 @@ progress{width:min(260px,70vw);height:6px;accent-color:var(--vurgu)}
 #ulkeListe{overflow-y:auto;min-height:60px;border-block:1px solid var(--cizgi)}
 .satir{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:0;background:none;padding:8px 4px;border-bottom:1px solid var(--cizgi);font-weight:500}
 .satir:last-child{border:0}.satir b{flex:1;font-weight:700}.satir small,.not{color:var(--ikincil);font-size:14px}
-.bayrak{flex:none;width:32px;height:24px;border-radius:3px;background-size:512px auto;box-shadow:0 0 0 1px #0002}
+.bayrak{flex:none;width:36px;height:24px;background:center/100% 100% no-repeat}
 .iki{display:flex;gap:8px;flex-wrap:wrap}.iki>*{flex:1}#panelIc .iki>*{flex:1 1 126px}
 #ust{position:fixed;top:0;left:0;right:0;display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:calc(4px + var(--ub)) 6px 5px;background:var(--koyu);color:#fff;z-index:2}
 #ust button{background:none;color:inherit}
@@ -71,7 +71,7 @@ details{border-top:1px solid var(--cizgi);padding-top:6px}summary{min-height:44p
 #mesaj header{display:flex;align-items:center;gap:4px;min-height:calc(58px + var(--ub));padding:var(--ub) 6px 0;background:var(--koyu);color:#fff}#mesaj header button{flex:none;background:none;padding:10px}#mesaj h2{flex:1;font-size:23px;font-weight:800;padding-left:10px}
 #mesaj header .kim{flex:1;display:flex;align-items:center;gap:10px;padding:4px 0;text-align:left}#mesaj header small{color:#A9C3C8}
 #mesaj .kisi span,#mesaj .kim span{flex:1;line-height:1.2}#mesaj .kisi span b,#mesaj .kisi small,#mesaj .kim b,#mesaj .kim small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mesaj .kisi span b,#mesaj .kim b{font-size:18px}#mesaj small{font-size:15px;font-weight:500;color:var(--ikincil)}
-.yuz{flex:none;position:relative;width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--zemin)}#mesaj .kim .yuz{width:40px;height:40px}.yuz .bayrak{transform:scale(1.95);box-shadow:none;border-radius:0}.yuz.grup{background:var(--deniz);color:#fff}
+.yuz{flex:none;position:relative;width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--zemin)}#mesaj .kim .yuz{width:40px;height:40px}.yuz .bayrak{width:100%;height:100%;background-size:auto calc(106%*var(--b,1))}.yuz.grup{background:var(--deniz);color:#fff}
 #mesaj .govde{flex:1;overflow-y:auto;overscroll-behavior:contain}#mesaj .kisi{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:8px 16px;border-radius:0;background:none;text-align:left}#mesaj .kisi:active{background:var(--zemin)}#mesaj .kisi.secili{background:#DCEDEA}#mesaj .kisi.secili .yuz::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:#1C7A4BD9;color:#fff;font:800 24px/1 sans-serif}
 #mesaj .kisi em{align-self:stretch;display:grid;gap:4px;justify-items:end;align-content:center;font-style:normal;font-size:14px;font-weight:500;color:var(--ikincil)}#mesaj .kisi em b{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--vurgu);color:#fff;font-size:14px;line-height:22px;text-align:center}
 #mesaj .ara{display:grid;gap:8px;padding:10px 16px 6px}#mesaj .ara .kisi{margin:0 -16px;width:auto}#mesaj .ne{padding:6px 16px;font-size:14px;color:var(--ikincil);text-align:center}#mesaj .arti{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:6px 16px calc(14px + var(--ab))}
