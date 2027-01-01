@@ -1,4 +1,5 @@
 // Avcı hesabı: bir ülke saldırmadan önce kazancı, bedeli ve riski tartar. Bilgisayar ülkeleri buna göre karar verir.
+import { KAYNAK } from './kaynak.js';
 const NUK = new Set('USA RUS CHN GBR FRA IND PAK ISR PRK'.split(' '));
 const cl = (v, a, b) => v < a ? a : v > b ? b : v;
 export const nukleer = c => !c.eski && NUK.has(c.k) || !!c.nuk;
@@ -18,6 +19,7 @@ export function riskHesabi(o, a, b) {
   if (ay > 0 && ay < 12) ekle('Param yeter mi?', `hazinem ${Math.max(0, Math.round(ay))} ay dayanır`, -(12 - ay) * 1.6);
   // 4. Ben ne durumdayım?
   if (A.istikrar < 60) ekle('Ne durumdayım?', `istikrarım %${Math.round(A.istikrar)}`, -(60 - A.istikrar) * .7); if (baska) ekle('Başka cephem var mı?', 'zaten savaştayım', -28);
+  if (A.kyk) { const k = Object.keys(A.kyk).find(k => o.yataklar().some(y => y.k === k && o.ytSahip(y) === b && y.v > .008)); if (k) ekle('Kaynağa muhtaç mıyım?', `${KAYNAK[k][0].toLocaleLowerCase('tr')} bende yok, onda var`, 8 + (1 - A.kyk[k]) * 40); }
   let arka = 0; for (const k of new Set([...kom.keys()].map(x => o.efendi(x)))) if (k !== a && k !== b && o.iliski(a, k) < -35 && !o.savas(a, k)) arka += guc(o.C[k]) / (G + 1); if (arka > .15) ekle('Arkamdan vuran olur mu?', 'düşman komşularım bekliyor', -Math.min(22, arka * 14));
   // 5. Hedef ne durumda?
   if (B.istikrar < 50) ekle('Hedef zayıf mı?', `istikrarı %${Math.round(B.istikrar)}`, (50 - B.istikrar) * .5); if (o.savasta(b).length) ekle('Hedef meşgul mü?', 'başka bir savaşta', 10);

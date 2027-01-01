@@ -4,7 +4,7 @@ const tr = (v, k = 0) => v.toLocaleString('tr', { maximumFractionDigits: k }), s
 const buyukSehir = (o, i) => o.sehirler(i)[0]?.[0] || o.C[i].ad;
 /** savaş ilanının gerekçesi; "A, <gerekçe> B'ye savaş ilan etti" cümlesine girer */
 export function gerekce(o, a, b, k) {
-  const A = o.C[a], B = o.C[b], yk = Object.keys(A.kyk || {}).sort((x, y) => A.kyk[x] - A.kyk[y])[0], yt = yk && o.yataklar().filter(y => y.k === yk && o.ytSahip(y) === b).sort((x, y) => y.v - x.v)[0]; if (yt && o.sans() < .6) return `${ekli(yt.ad, 'de')}ki ${yk === 'petrol' ? 'petrol kuyularına' : yk === 'tahil' ? 'tahıl ambarlarına' : 'madenlere'} gözünü dikip`;
+  const A = o.C[a], B = o.C[b], yk = Object.keys(A.kyk || {}).sort((x, y) => A.kyk[x] - A.kyk[y])[0], yt = yk && o.yataklar().filter(y => y.k === yk && o.ytSahip(y) === b).sort((x, y) => y.v - x.v)[0]; if (yt && (k === 'kaynak' || o.sans() < .6)) return `${ekli(yt.ad, 'de')}ki ${yk === 'petrol' ? 'petrol kuyularına' : yk === 'tahil' ? 'tahıl ambarlarına' : 'madenlere'} gözünü dikip`;
   const kin = o.kinleri(b, a)[0], komsu = o.komsuUlkeler(a).has(b), cephe = o.savasta(b).flatMap(s => o.taraf(b, s) === 'A' ? s.B : s.A).find(x => x !== a), i = ekli(B.ad, 'in'), yil = o.tarih().getUTCFullYear();
   if (k === 'guc') return sira(o, 'g1', ['gücüne güvenerek', `${tr(A.ordu / (B.ordu + .1), 1)} kat büyük ordusunu sınıra dizip`, 'karşısında kimsenin duramayacağını söyleyip', komsu && 'sınırdaki birliklerine "ileri" emrini verip', 'uzun süredir hazırladığı planı çekmeceden çıkarıp']);
   if (k === 'zayif') return sira(o, 'g2', ['iç karışıklığı fırsat bilerek', `"${B.ad} artık kendini yönetemiyor" diyerek`, 'karşı tarafın boşalan kasasına ve yorgun ordusuna bakıp', 'sokaklardaki kargaşayı gerekçe göstererek']);
