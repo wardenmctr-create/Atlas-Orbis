@@ -129,7 +129,7 @@ export function cagGunu(o) {
   if (g === 25 && o.var(A) && o.var(S)) o.yaz('Viyana, Belgrad\'a 48 saatlik ültimatom verdi.', 'kriz', [A, S]);
   if (g === 30 && serbest(A) && o.var(S) && !sv(A, S)) o.savasAc(A, S, 'Saraybosna suikastını gerekçe göstererek');
   // saldıranın müttefiki de savaşa katılır
-  if (g === 35 && sv(A, R) && !sv(D, R)) boy(D, A, R); if (g === 38 && serbest(D) && sv(D, R) && !sv(D, F) && o.var(F)) o.savasAc(D, F, 'seferberliği gerekçe göstererek');
+  if (g === 35) { const k = sv(A, R) ? R : sv(A, F) ? F : S; if (sv(A, k) && !sv(D, k)) boy(D, A, k); } if (g === 38 && serbest(D) && sv(D, R) && !sv(D, F) && o.var(F)) o.savasAc(D, F, 'seferberliği gerekçe göstererek');
   if (g === 40 && serbest(D) && sv(D, F) && o.var(B) && !sv(D, B) && B !== o.ben) o.savasAc(D, B, 'Paris yolunu açmak için');
   if (g === 42 && !sv(G, D) && o.var(D) && (sv(D, B) || sv(D, F))) boy(G, sv(D, B) ? B : F, D);
   if (g === 56 && sv(G, D) && !sv(J, D)) boy(J, G, D);
