@@ -97,25 +97,67 @@ export const OLAYLAR = {
     ['Payı artır', 'Para gider, istikrar artar', o => { par(o, -2); ist(o, 3); return 'Pay artırıldı.'; }],
     ['Vali gönder', 'İstikrar düşer, para gelir', o => { par(o, 2); ist(o, -5); return 'Yeni vali göreve başladı.'; }],
     ['Bağımsızlık ver', 'Ülke ayrılır, dost kalır', (o, c) => { o.bagimsiz(c.u); ist(o, 2); return `${ad(o, c.u)} artık bağımsız.`; }]] },
+  mektup: { a: 4, sv: 1, k: bas, b: 'Cepheden mektup', y: () => '"Anne, burada her şey yolunda. Çorap gönder. Bir de çay. Çorap acil değil." Mektup bütün ülkede okunuyor.', s: [
+    ['Çay ve çorap seferberliği', 'Az para, istikrar artar', o => { par(o, -.8); ist(o, 5); return 'Cepheye üç vagon çay gitti. Çoraplar yolda kayboldu.'; }],
+    ['Mektubu gazeteye bas', 'İstikrar biraz artar', o => { ist(o, 3); return 'Ülke bir gün boyunca aynı mektubu konuştu.'; }],
+    ['Sansürle', 'İstikrar düşer', o => { ist(o, -4); return 'Mektuptan geriye yalnız "çay" kelimesi kaldı.'; }]] },
+  gonullu: { a: 3, sv: 1, k: bas, b: 'Gönüllüler kapıda', y: () => 'Şubelerin önünde sıra var. Aralarında 74 yaşında bir balıkçı da bekliyor.', s: [
+    ['Hepsini al', 'Ordu büyür, ekonomi zarar görür', o => { const c = o.C[o.ben], n = Math.min(c.rezerv * .1, c.ordu * .06 + 1); c.rezerv -= n; c.ordu += n; buy(o, -.5); return 'Gönüllüler eğitime alındı. Balıkçı aşçıbaşı oldu.'; }],
+    ['Fabrikalara yönlendir', 'Ekonomi artar', o => { buy(o, .7); return 'Vardiyalar doldu, üretim arttı.'; }],
+    ['Evlerine gönder', 'Bir şey değişmez', o => { ist(o, 1); return 'Balıkçı gitmedi, kapıda çay satıyor.'; }]] },
+  karaborsa: { a: 3, sv: 1, k: bas, b: 'Karaborsa', y: () => 'Şeker tezgâh altına indi. Bir kilosu bir bisiklet ediyor.', s: [
+    ['Karneye bağla', 'İstikrar artar, ekonomi küçülür', o => { ist(o, 4); buy(o, -.6); return 'Karne dağıtıldı. Herkes eşit derecede mutsuz.'; }],
+    ['Depoları bas', 'Yarı yarıya', o => { if (o.sans() < .5) { par(o, 1.5); ist(o, 3); return 'Depodan altı ton şeker, bir de kayıp belediye başkanı çıktı.'; } ist(o, -4); return 'Yanlış depo basıldı. İçeride doğum günü varmış.'; }],
+    ['Görmezden gel', 'İstikrar düşer', o => { ist(o, -5); return 'Bisiklet kalmadı.'; }]] },
+  siginak: { a: 3, sv: 1, k: o => isgalPay(o) > .03 ? {} : null, b: 'Sığınaklar doluyor', y: () => 'Cepheye yakın şehirlerde halk yeraltına indi. Battaniye ve umut eksik.', s: [
+    ['Trenlerle taşı', 'Pahalı, istikrar artar', o => { par(o, -2.5); ist(o, 7); return 'Siviller güvenli bölgelere taşındı.'; }],
+    ['Moral konseri ver', 'Ucuz, istikrar biraz artar', o => { par(o, -.3); ist(o, 3); return 'Sığınakta verilen konser radyodan yayıldı.'; }],
+    ['Direnin de', 'Yarı yarıya', o => { if (o.sans() < .5) { ist(o, 6); return 'Konuşma ayakta alkışlandı.'; } ist(o, -6); return '"Sen de gel" diye bağırdılar.'; }]] },
 };
 OLAYLAR.ultimatom = { a: 0, k: () => null, b: 'Uluslararası ültimatom', y: (o, c) => `${c.blok}, ${ad(o, c.u)} saldırısını durdurmanı istiyor. Durmazsan ${c.n} ülke ambargo koymaya hazırlanıyor.`, s: [
   ['Ateşkesi kabul et', 'Savaş biter, işgal ettiğin yerler geri verilir', (o, c) => { const s = o.savaslar.find(x => x.id === c.s); if (s) o.baris(s, o.ben, c.u, []); return 'Ateşkes imzalandı, birlikler geri çekildi.'; }],
   ['Görüşmeleri uzat', 'Ambargo 20 gün gecikir', (o, c) => { const s = o.savaslar.find(x => x.id === c.s); if (s) s.ertele = 20; return 'Diplomatlar zaman kazandı.'; }],
   ['Reddet', 'İçeride destek artar, ambargo gelir', o => { ist(o, 4); return 'Ültimatom reddedildi.'; }]] };
-export function olaySec(o) { const l = []; for (const [id, e] of Object.entries(OLAYLAR)) { if (o.sonOlaylar.includes(id)) continue; const c = e.k(o); if (c) l.push([id, c, e.a]); } let t = l.reduce((s, x) => s + x[2], 0) * o.sans(); for (const [id, c, a] of l) if ((t -= a) <= 0) return { id, c }; return null; }
+const NESELI = new Set('kedi yemek internet harita robot oyunlar hayalet ticaret okul tatbikat boru maden'.split(' '));
+/** topraklarının ne kadarı düşman elinde (0..1) */
+export const isgalPay = (o, c = o.ben) => { let a = 0, t = 0; for (let p = 0; p < o.h.n; p++) if (o.sahip[p] === c) { t += o.h.nufus[p]; if (o.efendi(o.hakim[p]) !== o.efendi(c)) a += o.h.nufus[p]; } return t ? a / t : 0; };
+export function olaySec(o) { const l = [], sv = o.savasta(o.ben).length, is = sv ? isgalPay(o) : 0; for (const [id, e] of Object.entries(OLAYLAR)) { if (o.sonOlaylar.includes(id) || sv && NESELI.has(id) || (e.sv && !sv) || (is > .15 && !e.sv)) continue; const c = e.k(o); if (c) l.push([id, c, e.a]); } let t = l.reduce((s, x) => s + x[2], 0) * o.sans(); for (const [id, c, a] of l) if ((t -= a) <= 0) return { id, c }; return null; }
 // ------------------------------------------------------------ hedefler
+const benimAlan = o => { let a = 0; for (let p = 0; p < o.h.n; p++) if (o.sahip[p] === o.ben && o.hakim[p] === o.ben) a += o.h.alan[p]; return a; };
 const muttefikSay = o => o.C.filter(c => c.parca && c.usta < 0 && c.i !== o.ben && o.muttefik(o.ben, c.i)).length;
 export function hedefBasla(o) { if (!o.hedefler.length) o.hedefler = ['eko', 'toprak', 'dost'].map(t => hedefKur(o, t)); }
 export function hedefKur(o, tur, kat = 1) {
   const c = o.C[o.ben], h = { tur, kat, son: o.gun + 365 * 3, bas: 0, ist: 0 };
   if (tur === 'eko') { h.bas = c.gsyh; h.ist = c.gsyh * (1.1 + .02 * kat); h.metin = `Ekonomiyi %${10 + 2 * kat} büyüt`; }
   else if (tur === 'dost') { h.bas = muttefikSay(o); h.ist = h.bas + (kat > 1 ? 2 : 1); h.metin = `${h.ist - h.bas} yeni müttefik kazan`; }
+  else if (tur === 'geri' || isgalPay(o) > .12) { h.tur = 'geri'; h.bas = benimAlan(o); h.ist = c.alan * .97; h.metin = 'İşgal edilen topraklarını geri al'; }
+  else if (c.parca < 4) { h.tur = 'huzur'; h.bas = Math.min(c.istikrar, 60); h.ist = Math.min(90, Math.max(70, c.istikrar + 8)); h.metin = `Küçük ama ayakta: istikrarı %${Math.round(h.ist)} yap`; }
   else { const k = [...new Set([...o.komsuUlkeler(o.ben).keys()].map(x => o.efendi(x)))].filter(x => x !== o.ben && o.var(x) && !o.muttefik(o.ben, x)).map(x => o.C[x]).filter(x => x.ordu < c.ordu * 1.3).sort((a, b) => o.iliski(o.ben, a.i) - o.iliski(o.ben, b.i) || b.ordu - a.ordu)[0]; h.bas = c.alan;
     if (k) { h.u = k.i; const a = Math.max(200, Math.round(Math.min(k.alan * .15, c.alan * .1) / 100) * 100); h.ist = c.alan + a; h.metin = `Topraklarını ${a.toLocaleString('tr')} km² genişlet (gözün ${k.ad} üzerinde)`; } else { h.tur = 'huzur'; h.bas = c.istikrar; h.ist = Math.min(90, Math.max(78, c.istikrar + 8)); h.metin = `İstikrarı %${Math.round(h.ist)} yap`; } }
   return h;
 }
-export const hedefDeger = (o, h) => { const c = o.C[o.ben]; return h.tur === 'eko' ? c.gsyh : h.tur === 'dost' ? muttefikSay(o) : h.tur === 'huzur' ? c.istikrar : c.alan; };
+export const hedefDeger = (o, h) => { const c = o.C[o.ben]; return h.tur === 'eko' ? c.gsyh : h.tur === 'dost' ? muttefikSay(o) : h.tur === 'huzur' ? c.istikrar : h.tur === 'geri' ? benimAlan(o) : c.alan; };
+OLAYLAR.koalisyon = { a: 0, k: () => null, b: 'Seni durdurma grubu', y: (o, c) => `${o.adlar(c.l.map(i => o.C[i]))} senin büyümenden korkup birleşti. İki ay içinde geri adım atmazsan birlikte saldıracaklar.`, s: [
+  ['Son aldığını geri ver', 'Grup dağılır, son savaşta aldığın yerler gider', o => { const k = (o.ek.kin || []).filter(k => k.a === o.ben && o.var(k.b)).pop(); o.ek.koal = null; o.ek.teh = .3; if (k) { const l = []; for (let p = 0; p < o.h.n; p++) if (o.sahip[p] === o.ben && o.kokeni(p) === k.b) l.push(p); if (l.length && l.length < o.C[o.ben].parca * .6) { o.ilhak(l, k.b); o.ek.kin = o.ek.kin.filter(x => x !== k); ilk(o, k.b, 25); } } ist(o, -6); return 'Topraklar geri verildi, grup dağıldı.'; }],
+  ['Aralarını boz', 'Yarı yarıya: en güçlüsü vazgeçer', (o, c) => { par(o, -2); if (o.sans() < .55 && o.ek.koal) { const g = o.ek.koal.u.shift(); ilk(o, g, 15); return `${ad(o, g)} gruptan ayrıldı: "Biz sadece yemeğe gelmiştik."`; } return 'Mektubun gruba iletilmiş, hep birlikte güldüler.'; }],
+  ['Gelsinler', 'İstikrar artar, savaş yaklaşır', o => { ist(o, 7); return 'Halk arkanda. Sınıra birlik yığ, iki ayın var.'; }]] };
+OLAYLAR.dayatma = { a: 0, k: () => null, b: 'Karşı tarafın dayatması', y: (o, c) => `${ad(o, c.u)} sınır olayı için ${c.v.toLocaleString('tr')} milyar $ ve özür istiyor. Ordusu seninkinin ${c.g.toLocaleString('tr')} katı gücünde.`, s: [
+  ['Öde ve özür dile', 'Para gider, halk kızar', (o, c) => { o.C[o.ben].para -= c.v; o.C[c.u].para += c.v; ilk(o, c.u, 18); ist(o, -6); return 'Ödendi. Basın buna "barış" dedi, kahvehane başka bir şey dedi.'; }],
+  ['Pazarlığa otur', 'Yarı yarıya', (o, c) => { if (o.sans() < .55) { o.C[o.ben].para -= c.v * .3; ilk(o, c.u, 10); return 'Üçte birine anlaşıldı, özür yerine baklava gitti.'; } ilk(o, c.u, -8); return 'Masa devrildi, baklava da.'; }],
+  ['Reddet', 'Savaş çıkabilir, istikrar artar', (o, c) => { ist(o, 6); ilk(o, c.u, -15); if (o.sans() < .25 + .25 * Math.min(1.5, c.g) && !o.savas(o.ben, c.u)) { o.savasAc(c.u, o.ben, 'dayatması reddedilince'); return `${ad(o, c.u)} savaş ilan etti.`; } return 'Blöf yapıyorlarmış, geri adım attılar.'; }]] };
+OLAYLAR.firsat = { a: 0, k: () => null, b: 'Rakip geri adım attı', y: (o, c) => `${ad(o, c.u)} senden çekiniyor, sınır olayı için elçi yolladı. Nasıl karşılarsın?`, s: [
+  ['Tazminat al', 'Para gelir, ilişki düşer', (o, c) => { const u = Math.min(mil(o, 3), o.C[c.u].gsyh * .01); o.C[c.u].para -= u; o.C[o.ben].para += u; ilk(o, c.u, -10); return 'Ödediler, makbuz istediler.'; }],
+  ['Elini sık', 'İlişki artar', (o, c) => { ilk(o, c.u, 20); return 'Sınırda ortak piknik yapıldı.'; }],
+  ['Elçiyi kapıda beklet', 'İstikrar artar, ilişki sert düşer', (o, c) => { ist(o, 4); ilk(o, c.u, -18); return 'Elçi dört saat bekledi, çay bile verilmedi.'; }]] };
+OLAYLAR.kusatma = { a: 0, sv: 1, k: () => null, b: 'Son kale', y: (o, c) => `${ad(o, c.u)} birlikleri başkentin kapısında.`, s: [
+  ['Kuşatmayı yar', 'Ordunun %8\'i gider, düşman geriler', (o, c) => { const C = o.C[o.ben], e = o.emirler.find(x => x.id === c.e); C.ordu *= .92; if (e) { const D = o.C[e.c]; for (const b of o.birlikleri(e.c, 'kara')) if (b.em === e.id) b.asker *= .7; D.ordu = Math.max(0, D.ordu - e.asker * .3); e.dur = o.gun + 20; } ist(o, 6); return 'Gece yarısı çıkış yapıldı, kuşatma yarıldı. Yirmi gün kazandık.'; }],
+  ['Köprüleri uçur', 'Düşman 45 gün durur, ekonomi zarar görür', (o, c) => { const e = o.emirler.find(x => x.id === c.e); if (e) e.dur = o.gun + 45; buy(o, -1.5); return 'Köprüler gitti. Düşman nehre bakıp duruyor.'; }],
+  ['Şehri boşalt', 'Başkent taşınır, istikrar düşer', o => { const C = o.C[o.ben], s = o.sehirler(o.ben).filter(s => o.hakim[s[5]] === o.ben && s[5] !== C.baskent).sort((a, b) => b[3] - a[3])[0]; ist(o, -6); if (!s) return 'Gidecek başka şehir yok, herkes geri döndü.'; C.baskent = s[5]; o.surum++; return `Hükümet ${s[0]} şehrine taşındı. Arşiv yolda ıslandı.`; }]] };
+OLAYLAR.anahtar = { a: 0, sv: 1, k: () => null, b: 'Kapıdaki anahtar', y: (o, c) => `${c.ad} belediye başkanı beyaz bayrakla geldi: "Yağma olmayacağına söz verin, şehrin anahtarı sizin."`, s: [
+  ['Söz ver, anahtarı al', 'Şehir savaşmadan teslim olur', (o, c) => { if (!o.savas(o.ben, c.u)) return 'Savaş bitti, başkan evine döndü.'; o.sehirDevret(c.p, o.ben); ist(o, 2); return `${c.ad} kapılarını açtı. Anahtar hiçbir kapıya uymuyor ama olsun.`; }],
+  ['Şartsız teslim iste', 'Yarı yarıya', (o, c) => { if (o.sans() < .5 && o.savas(o.ben, c.u)) { o.sehirDevret(c.p, o.ben); ilk(o, c.u, -8); par(o, 1); return `${c.ad} şartsız teslim oldu.`; } return 'Başkan kapıyı içeriden kilitledi.'; }],
+  ['Geri gönder', 'Dünya takdir eder', (o, c) => { for (const u of [buyuk(o), buyuk(o)]) if (u !== null) ilk(o, u, 5); return 'Başkan sağ salim döndü, hikâyesi gazetelere çıktı.'; }]] };
 export function hedefBak(o) {
   hedefBasla(o);
-  o.hedefler = o.hedefler.map(h => { const v = hedefDeger(o, h), t = h.tur === 'huzur' ? 'toprak' : h.tur; if (v >= h.ist) { par(o, 10); ist(o, 6); o.puan += 100 * h.kat; o.yaz(`Hedef tamamlandı: ${h.metin}. Hazineye ${mil(o, 10).toFixed(1)} milyar $ ve istikrar geldi.`, 'zafer', [o.ben]); return hedefKur(o, t, h.kat + 1); } if (o.gun > h.son) { ist(o, -3); o.yaz(`Hedefin süresi doldu: ${h.metin}.`, 'kriz', [o.ben]); return hedefKur(o, t, h.kat); } return h; });
+  o.hedefler = o.hedefler.map(h => { const v = hedefDeger(o, h), t = h.tur === 'huzur' || h.tur === 'geri' || h.tur === 'rovans' ? 'toprak' : h.tur; if (h.tur === 'toprak' && isgalPay(o) > .12) return hedefKur(o, 'geri', h.kat); if (h.tur === 'geri' && isgalPay(o) < .01 && !o.savasta(o.ben).length && v < h.ist * .99) return hedefKur(o, 'toprak', h.kat); if (v >= h.ist && (h.tur !== 'rovans' || h.u === undefined || !o.kinleri || o.kinleri(o.ben, h.u).some(k => k.g > h.son - 365 * 6))) { par(o, 10); ist(o, 6); o.puan += 100 * h.kat; o.yaz(`Hedef tamamlandı: ${h.metin}. Hazineye ${mil(o, 10).toFixed(1)} milyar $ ve istikrar geldi.`, 'zafer', [o.ben]); return hedefKur(o, t, h.kat + 1); } if (o.gun > h.son) { ist(o, -3); o.yaz(`Hedefin süresi doldu: ${h.metin}.`, 'kriz', [o.ben]); return hedefKur(o, t, h.kat); } return h; });
 }

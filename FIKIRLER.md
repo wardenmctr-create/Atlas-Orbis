@@ -2,58 +2,58 @@
 Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl uygulandığını söyler.
 
 ## Hatalar
-- [ ] "Size mal satalım" hakaret sayılıyor
-- [ ] Sohbette saçma sapan yazılarla ülke birleştirilebiliyor
-- [ ] Ambargo büyümeyi yavaşlatmıyor
-- [ ] Bilgisayarda mesaj yazarken boşluk tuşu zamanı oynatıyor
-- [ ] Savaş ilanından önce verilen yürüme emri unutuluyor
-- [ ] "%97 kazanma" yanında "çok riskli" yazıyor
-- [ ] İşgal altındayken neşeli olaylar geliyor
+- [x] "Size mal satalım" hakaret sayılıyor
+- [x] Sohbette saçma sapan yazılarla ülke birleştirilebiliyor
+- [x] Ambargo büyümeyi yavaşlatmıyor
+- [x] Bilgisayarda mesaj yazarken boşluk tuşu zamanı oynatıyor
+- [x] Savaş ilanından önce verilen yürüme emri unutuluyor
+- [x] "%97 kazanma" yanında "çok riskli" yazıyor
+- [x] İşgal altındayken neşeli olaylar geliyor
 - [x] "Bütün Suriye'yi işgal et" savaş içinde çalışmıyor
-- [ ] Barut fıçısında "Dünya barış içinde" yazıyor
-- [ ] Barış masasında tazminat istenemiyor
-- [ ] Teslim sorusu 90 günde bir aynen tekrarlıyor
+- [x] Barut fıçısında "Dünya barış içinde" yazıyor
+- [x] Barış masasında tazminat istenemiyor
+- [x] Teslim sorusu 90 günde bir aynen tekrarlıyor
 - [x] Yazılı emirler baştan yazıldı: oyunun bütün hamleleri, projeler, not defteri
 - [x] Birlikler boğazı gemisiz geçemiyordu
-- [ ] Çok yüksek vergide isyan ve darbe olmuyor
-- [ ] Tek parçaya düşene "km² genişlet" hedefi veriliyor
-- [ ] Öğretici şerit savaşta takılı kalıyor
-- [ ] Güçsüz saldırgana da ültimatom geliyor
-- [ ] Hazır cevaplar hemen tekrar ediyor
-- [ ] Boştaki asker ordudan büyük görünüyor
-- [ ] Ordu panelindeki araç kutuları düğme sanılıyor
-- [ ] Düşmana "İttifak teklif et" çıkıyor
-- [ ] Ticaret geliri ilk gün tam geliyor
-- [ ] Bağlı ülkeye dokununca Ekonomi açılıyor
-- [ ] Gizli kalan özellikler (ülke kur, boğaz, ticaret, birleşme) zor bulunuyor
-- [ ] Filolar karaya taşıyor, birlikler ülke adını kapatıyor
+- [x] Çok yüksek vergide isyan ve darbe olmuyor
+- [x] Tek parçaya düşene "km² genişlet" hedefi veriliyor
+- [x] Öğretici şerit savaşta takılı kalıyor
+- [x] Güçsüz saldırgana da ültimatom geliyor
+- [x] Hazır cevaplar hemen tekrar ediyor
+- [x] Boştaki asker ordudan büyük görünüyor
+- [x] Ordu panelindeki araç kutuları düğme sanılıyor
+- [x] Düşmana "İttifak teklif et" çıkıyor
+- [x] Ticaret geliri ilk gün tam geliyor
+- [x] Bağlı ülkeye dokununca Ekonomi açılıyor
+- [x] Gizli kalan özellikler (ülke kur, boğaz, ticaret, birleşme) zor bulunuyor
+- [x] Filolar karaya taşıyor, birlikler ülke adını kapatıyor
 
 ## Savaşın sonu
-- [ ] Savaşın adı
-- [ ] Bayrak anı (başkent düşünce)
-- [ ] Zafer ve yenilgi sahnesi: gün, kayıp, askerin son sözü
-- [ ] Rezillik kartı (paylaşılan resim)
-- [ ] "Vazgeç demiştim" diyen kurmay
-- [ ] İntikam düğmesi ve gerçek geri dönüş yolu
-- [ ] Sürgün hükümeti: sabotaj, yardım isteme, pazarlık
-- [ ] Ganimet seç
-- [ ] Son üç gün
-- [ ] Son kale: kuşatmayı yar, şehri boşalt, köprüyü uçur
-- [ ] Kapıdaki anahtar: şartlı teslim olan şehir
-- [ ] Savaşın filmi: oyun içi hızlı gösterim ve Atlas Studio dosyası
+- [x] Savaşın adı
+- [x] Bayrak anı (başkent düşünce)
+- [x] Zafer ve yenilgi sahnesi: gün, kayıp, askerin son sözü
+- [x] Rezillik kartı (paylaşılan resim)
+- [x] "Vazgeç demiştim" diyen kurmay
+- [x] İntikam düğmesi ve gerçek geri dönüş yolu
+- [x] Sürgün hükümeti: sabotaj, yardım isteme, pazarlık
+- [x] Ganimet seç
+- [x] Son üç gün
+- [x] Son kale: kuşatmayı yar, şehri boşalt, köprüyü uçur
+- [x] Kapıdaki anahtar: şartlı teslim olan şehir
+- [x] Savaşın filmi: oyun içi hızlı gösterim ve Atlas Studio dosyası
 
 ## Dünya
-- [ ] Bilgisayar boş araziye değil başkente yürür
-- [ ] Seni Durdurma Grubu: tehdit göstergesi, koalisyon, sızan grup sohbeti
-- [ ] Pahalı ordu ve enflasyon
-- [ ] Kin defteri ve intikam ortaklıkları
-- [ ] Gücüne göre kriz yönetmeni
-- [ ] Haber süzgeci
-- [ ] Adı ve huyu olan generaller
-- [ ] Mevsim ve ikmal
-- [ ] Gözler yalan söylemez (saldıracak toplar hedefe bakar)
-- [ ] Topun hâli (bandaj, altın zincir, delik çorap)
-- [ ] Askere takma ad ve ölüm ilanı
+- [x] Bilgisayar boş araziye değil başkente yürür
+- [x] Seni Durdurma Grubu: tehdit göstergesi, koalisyon, sızan grup sohbeti
+- [x] Pahalı ordu ve enflasyon
+- [x] Kin defteri ve intikam ortaklıkları
+- [x] Gücüne göre kriz yönetmeni
+- [x] Haber süzgeci
+- [x] Adı ve huyu olan generaller
+- [x] Mevsim ve ikmal
+- [x] Gözler yalan söylemez (saldıracak toplar hedefe bakar)
+- [x] Topun hâli (bandaj, altın zincir, delik çorap)
+- [x] Askere takma ad ve ölüm ilanı
 
 ## Haritaya çiz
 - [ ] Savaş planı: ok çiz, savaşla birlikte hepsi başlasın
