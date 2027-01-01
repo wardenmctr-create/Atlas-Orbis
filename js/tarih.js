@@ -124,19 +124,19 @@ export function cagOrdu(o) {
 }
 /** 1914 yazının akışı; oyuncunun ülkesi kendi kararını verir */
 export function cagGunu(o) {
-  const g = o.gun, i = k => o.ix.get(k), A = i('AUT'), S = i('SRB'), D = i('DEU'), F = i('FRA'), R = i('RUS'), B = i('BEL'), G = i('GBR'), T = i('TUR'), J = i('JPN'), sv = (a, b) => o.savas(a, b), serbest = a => a !== o.ben && o.var(a) && o.C[a].usta < 0;
+  const g = o.gun, i = k => o.ix.get(k), A = i('AUT'), S = i('SRB'), D = i('DEU'), F = i('FRA'), R = i('RUS'), B = i('BEL'), G = i('GBR'), T = i('TUR'), J = i('JPN'), sv = (a, b) => o.savas(a, b), serbest = a => a !== o.ben && o.var(a) && o.C[a].usta < 0, boy = (a, y, k) => { if (!o.var(a) || o.C[a].usta >= 0) return; if (a !== o.ben) { if (k !== undefined && o.muttefik(a, k)) o.ittifakBoz(a, k, 1); return o.katil(a, y, k); } const s = o.savas(y, k); if (!s || o.taraf(a, s) || o.savasta(a).length || o.teklifler.some(t => t.savas === s.id)) return; o.teklifler.push({ tur: 'cagri', kimden: y, savas: s.id, g, ic: o.muttefik(a, k) ? 1 : 0 }); o.bildir('teklif'); };
   if (g === 1) o.yaz('Saraybosna\'da Avusturya-Macaristan veliahtı suikastla öldürüldü. Viyana, Sırbistan\'ı suçluyor.', 'kriz', [A, S]);
   if (g === 25 && o.var(A) && o.var(S)) o.yaz('Viyana, Belgrad\'a 48 saatlik ültimatom verdi.', 'kriz', [A, S]);
   if (g === 30 && serbest(A) && o.var(S) && !sv(A, S)) o.savasAc(A, S, 'Saraybosna suikastını gerekçe göstererek');
   // saldıranın müttefiki de savaşa katılır
-  if (g === 35 && serbest(D) && sv(A, R) && !sv(D, R)) o.katil(D, A, R); if (g === 38 && serbest(D) && sv(D, R) && !sv(D, F) && o.var(F)) o.savasAc(D, F, 'seferberliği gerekçe göstererek');
+  if (g === 35 && sv(A, R) && !sv(D, R)) boy(D, A, R); if (g === 38 && serbest(D) && sv(D, R) && !sv(D, F) && o.var(F)) o.savasAc(D, F, 'seferberliği gerekçe göstererek');
   if (g === 40 && serbest(D) && sv(D, F) && o.var(B) && !sv(D, B) && B !== o.ben) o.savasAc(D, B, 'Paris yolunu açmak için');
-  if (g === 42 && serbest(G) && !sv(G, D) && o.var(D) && (sv(D, B) || sv(D, F))) o.katil(G, sv(D, B) ? B : F, D);
-  if (g === 56 && serbest(J) && sv(G, D) && !sv(J, D)) o.katil(J, G, D);
-  if (g === 124 && sv(D, R) && o.var(T) && !sv(T, R)) { if (serbest(T)) o.katil(T, D, R); else if (T === o.ben && !o.savasta(T).length) { o.teklifler.push({ tur: 'cagri', kimden: D, savas: sv(D, R).id, g, ic: 0 }); o.bildir('teklif'); } }
+  if (g === 42 && !sv(G, D) && o.var(D) && (sv(D, B) || sv(D, F))) boy(G, sv(D, B) ? B : F, D);
+  if (g === 56 && sv(G, D) && !sv(J, D)) boy(J, G, D);
+  if (g === 124 && sv(D, R) && !sv(T, R)) boy(T, D, R);
   if (g === 60 || g === 126) for (const s of o.savaslar) if (s.g >= 30 && [A, D, F, R].some(x => o.taraf(x, s))) s.buyuk = 1;
-  if (g === 300 && serbest(i('ITA')) && sv(A, R) && !sv(i('ITA'), A)) { o.ittifakBoz(i('ITA'), A, 1); o.katil(i('ITA'), R, A); }
-  if (g === 470 && serbest(i('BGR')) && o.var(S) && sv(A, S)) o.katil(i('BGR'), A, S); if (g === 790 && serbest(i('ROU')) && sv(A, R)) o.katil(i('ROU'), R, A);
-  if (g === 1013 && serbest(i('USA')) && sv(D, F)) o.katil(i('USA'), F, D);
+  if (g === 300 && sv(A, R) && !sv(i('ITA'), A)) boy(i('ITA'), R, A);
+  if (g === 470 && o.var(S) && sv(A, S)) boy(i('BGR'), A, S); if (g === 790 && sv(A, R)) boy(i('ROU'), R, A);
+  if (g === 1013 && sv(D, F)) boy(i('USA'), F, D);
   if (g === 808) { o.yaz('Cephede yeni bir silah görüldü: tank. Artık herkes üretebilir.', 'kriz', [G]); }
 }
