@@ -1,5 +1,6 @@
 // Sesler dosyadan gelmez, o an üretilir.
 let c = null, son = {}; const oku = () => { try { return localStorage.getItem('ao-ses') !== '0'; } catch { return true; } }; let acik = oku();
+export const baglam = () => c;
 export const sesAcik = () => acik, sesAyar = v => { acik = v; try { localStorage.setItem('ao-ses', v ? '1' : '0'); } catch {} if (v) ses('zil'); };
 addEventListener('pointerdown', () => { try { c ||= new (globalThis.AudioContext || webkitAudioContext)(); if (c.state === 'suspended') c.resume(); } catch {} });
 document.addEventListener('visibilitychange', () => { if (document.hidden) c?.suspend(); });

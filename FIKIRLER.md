@@ -134,4 +134,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Komutan kadrosu: atama, madalya, emeklilik, ünlenen komutan, esir düşme ve kurtarma
 - [x] Dünya gerginliği: iki blok, blok krizleri, yumuşama konferansı, kırmızı telefon, dünya savaşı ve haritada bloklar
 - [x] Söz defteri: sohbette ya da düğmeyle verilen sözler, günü gelince denetim, güvenilirlik puanı
+- [x] Dosyasız müzik: barış, gerginlik, savaş ve 1815 valsi, o an bestelenir
 - [ ] Online (sunucu hesabı bekliyor)
