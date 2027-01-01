@@ -126,4 +126,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Vekâlet savaşı: başkasının savaşına silah, para, gönüllü yollama; yakalanma, ültimatom, zafer payı; büyük ülkeler aynısını sana yapar
 - [x] Almanak: dünya güç sıralaması, yükseliş çizgisi, yıl yıl olaylar, Claude ile ülkenin hikâyesi
 - [x] Nüfuz yarışı: kültür, muhalefet, darbe ve savaşsız himaye; büyük ülkeler de oynar, senin ülkende de
+- [x] Bot ülkeler yapıyı ihtiyaca göre kurar: kızgın komşuya kale, savaşta depo, kıyıya tersane
 - [ ] Online (sunucu hesabı bekliyor)

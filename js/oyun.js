@@ -2,7 +2,7 @@
 import { iliskiGunu, birlikDurum, birlikGorus, birlikEkle } from './iliski.js'; import { Katman } from './harita.js';
 import { kuvvet, km } from './kuvvet.js';
 import { strateji } from './strateji.js'; import { girisim, NATO } from './girisim.js'; import { dunya as dunyaKat } from './dunya.js'; import { ciz as cizKat } from './ciz.js'; import { kurmay, TAKTIK } from './kurmay.js';
-import { riskHesabi, savasHesabi, nukleer } from './risk.js'; import { planIs, plan, unutma, dogal, ekli } from './beyin.js';
+import { riskHesabi, savasHesabi, nukleer } from './risk.js'; import { planIs, plan, unutma, dogal, ekli, anlasma } from './beyin.js';
 import { caga, cagOrdu, cagGunu, cagKur, cagi, CAG0 } from './tarih.js'; import { kararBak } from './karar.js'; import { yerles38 } from './cag38.js'; import { fikirler } from './fikir.js'; import { masa } from './masa.js'; import { vasal, HARAC } from './vasal.js'; import { antlasma } from './antlasma.js'; import { yapi } from './yapi.js'; import { yol } from './yol.js'; import { gerekce, tepki } from './kose.js'; import { siyaset } from './siyaset.js'; import { kongre } from './kongre.js'; import { kaynak } from './kaynak.js'; import { kriz } from './kriz.js'; import { vekalet } from './vekalet.js'; import { almanak } from './almanak.js'; import { nufuz } from './nufuz.js'; import { ikiMi, ikiTeklif } from './ikili.js'; import { olaySec, hedefBak, olayi } from './olaylar.js';
 const KGA = 'RUS BLR KAZ KGZ TJK'.split(' ');
 const EK = [['TUR', 'AZE'], ['USA', 'JPN'], ['USA', 'KOR'], ['USA', 'PHL'], ['USA', 'AUS'], ['PRK', 'CHN'], ['TUR', 'CYN'], ['PAK', 'CHN'], ['GBR', 'IRL'], ['AUS', 'NZL']];
@@ -59,7 +59,7 @@ export class Oyun {
   iliski(a, b) { a = this.efendi(a); b = this.efendi(b); return a === b ? 100 : this.iliskiler.get(this.ik(a, b)) ?? (this.muttefik(a, b) ? 55 : 0); }
   iliskiEkle(a, b, d) { a = this.efendi(a); b = this.efendi(b); if (a !== b) this.iliskiler.set(this.ik(a, b), cl(this.iliski(a, b) + d, -100, 100)); }
   muttefik(a, b) { return this.ittifak.has(this.ik(this.efendi(a), this.efendi(b))); }
-  ittifakKur(a, b, sessiz) { if (a === undefined || b === undefined) return; if (!sessiz) { a = this.efendi(a); b = this.efendi(b); } if (a === b || this.ittifak.has(this.ik(a, b))) return; const v = Math.max(55, this.iliskiler.get(this.ik(a, b)) ?? 0); this.ittifak.add(this.ik(a, b)); if (a !== b) this.iliskiler.set(this.ik(a, b), v); if (!sessiz) this.yaz(`${this.C[a].ad} ile ${this.C[b].ad} ittifak kurdu.`, 'baris', [a, b]); }
+  ittifakKur(a, b, sessiz) { if (a === undefined || b === undefined) return; if (!sessiz) { a = this.efendi(a); b = this.efendi(b); } if (a === b || this.ittifak.has(this.ik(a, b))) return; const v = Math.max(55, this.iliskiler.get(this.ik(a, b)) ?? 0); this.ittifak.add(this.ik(a, b)); if (a !== b) this.iliskiler.set(this.ik(a, b), v); if (!sessiz) this.yaz(anlasma(this, a, b, 'ittifak'), 'baris', [a, b]); }
   ittifakBoz(a, b, sessiz) { if (this.ittifak.delete(this.ik(a, b))) { this.iliskiEkle(a, b, -45); if (!sessiz) this.yaz(`${this.C[a].ad}, ${this.C[b].ad} ile ittifakını bozdu.`, 'kriz', [a, b]); } }
   taraf(c, s) { c = this.efendi(c); return s.A.includes(c) ? 'A' : s.B.includes(c) ? 'B' : null; }
   savas(a, b) { a = this.efendi(a); b = this.efendi(b); return this.savaslar.find(s => s.A.includes(a) && s.B.includes(b) || s.A.includes(b) && s.B.includes(a)); }

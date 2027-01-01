@@ -30,8 +30,13 @@ export const yapi = {
       if (this.efendi(h) !== this.efendi(y.k)) { const eski = y.k; y.k = h; const yik = y.bit > this.gun || this.sans() < .4; if (yik) L.splice(L.indexOf(y), 1); if (eski === this.ben || h === this.ben) this.yaz(`${this.yerYakin(y.x, y.y)} ${eski === this.ben ? 'düştü' : 'alındı'}, oradaki ${yapiAd(y.t, this.cag).toLocaleLowerCase('tr')} ${yik ? 'yıkıldı' : eski === this.ben ? 'düşmana kaldı' : 'artık senin'}.`, 'cephe', [eski, h]); }
     }
   },
-  /** yapay zekâ: savaştaysa kale ve depo, barıştaysa fabrika; dünyada en çok 70 yapı */
+  /** yapay zekâ: ihtiyaca göre kurar; düşmana yakın şehre kale, orduya depo, hazineye fabrika. Dünyada en çok 160 yapı */
   yapiAkil() {
-    if ((this.ek.yapi?.length || 0) > 70) return; for (const C of this.C) { if (!C.parca || C.i === this.ben || C.oyuncu || C.usta >= 0 || C.nufus < 4e6 || this.sans() > .012) continue; if (this.yapilar(C.i).length > 4) continue; const S = this.sehirler(C.i).slice(0, 8), sv = this.savasta(C.i).length, t = sv ? 'kale' : ['fabrika', 'fabrika', 'universite', 'tersane', 'kale'][this.sans() * 5 | 0], s = t === 'tersane' ? S.find(q => this.h.kiyi[q[5]]) : t === 'kale' && !sv ? S[0] : S[this.sans() * S.length | 0]; if (s && C.para > this.yapiBedel(C.i, t) * 2) this.yapiKur(C.i, t, s[5]); }
+    if ((this.ek.yapi?.length || 0) > 160) return; const sa = {}; for (const y of this.yapilar()) { const q = sa[this.hakim[y.p]] ||= { n: 0 }; q.n++; q[y.t] = (q[y.t] || 0) + 1; }
+    for (const C of this.C) {
+      if (!C.parca || C.i === this.ben || C.oyuncu || C.usta >= 0 || C.nufus < 3e6 || this.sans() > .035) continue; const q = sa[C.i] || { n: 0 }, en = Math.min(9, 2 + Math.round(Math.sqrt(C.nufus / 1e7))); if (q.n >= en) continue; const S = this.sehirler(C.i).slice(0, 10); if (!S.length) continue; const sv = this.savasta(C.i).length, N = [...new Set([...this.komsuUlkeler(C.i).keys()].map(x => this.efendi(x)))].filter(x => x !== C.i), D = N.map(x => [x, this.savas(C.i, x) ? -200 : this.iliski(C.i, x)]).sort((a, b) => a[1] - b[1])[0];
+      const ihtiyac = { fabrika: 2.4 - (q.fabrika || 0) * .6, universite: 1.2 - (q.universite || 0), tersane: C.donanma > 0 && !q.tersane ? 1.3 : 0, havaussu: q.havaussu || this.cag && this.tarih().getUTCFullYear() < 1910 ? 0 : 1.5, kale: D && D[1] < -20 ? 3.2 - (q.kale || 0) * 1.2 : q.kale ? 0 : .5, depo: sv && !q.depo ? 2 : 0 }; if (sv) ihtiyac.fabrika *= .3; let t = '', m = 0; for (const k in ihtiyac) { const v = ihtiyac[k] * (.4 + this.sans()); if (v > m) { m = v; t = k; } } if (!t || C.para < this.yapiBedel(C.i, t) * 2) continue;
+      let L = t === 'tersane' ? S.filter(x => this.h.kiyi[x[5]]) : S, s; if ((t === 'kale' || t === 'depo') && D && this.C[D[0]].baskent >= 0) { const h = this.h.merkez, b = this.C[D[0]].baskent, u = x => km(this.h.lonx(x[1]), this.h.laty(x[2]), h[2 * b], h[2 * b + 1]); L = [...L].sort((x, y) => u(x) - u(y)); s = L[q.kale && L[1] ? 1 : 0]; } else s = L[this.sans() * L.length | 0]; if (s) this.yapiKur(C.i, t, s[5]);
+    }
   }
 };
