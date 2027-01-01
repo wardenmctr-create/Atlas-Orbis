@@ -123,4 +123,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Dünya kongresi: iki yılda bir oylama, tasarı verme, üyeleri ikna etme; büyüyen oyuncuya karşı kararlar
 - [x] Doğal kaynaklar: haritada gerçek yerlerinde petrol, tahıl ve demir; dünya fiyatı, kıtlık, depo, üretimi kısma
 - [x] Dünya krizleri: ülkeden ülkeye yayılan salgın (karantina, sınır, aşı yarışı) ve zincirleme ekonomik buhran; 1817 kolerası ve 1918 gribi kendi tarihinde
+- [x] Vekâlet savaşı: başkasının savaşına silah, para, gönüllü yollama; yakalanma, ültimatom, zafer payı; büyük ülkeler aynısını sana yapar
 - [ ] Online (sunucu hesabı bekliyor)
