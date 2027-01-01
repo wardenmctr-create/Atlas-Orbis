@@ -113,4 +113,6 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] 1914 ve 1938 için ülkeye özel tarihî kararlar
 - [x] Sebebi ve etkisi olan dünya haberleri
 - [x] 1815 senaryosu: yüz gün, dönemin bayrakları, topu, yelkenlisi ve şapkaları
+- [x] Bağlı ülkeler: sadakat, haraç, asker isteme, hediye, ayrılma talebi ve isyan
+- [x] Aynı olayın farklı anlatımları ve döneme uygun ülke sohbeti
 - [ ] Online (sunucu hesabı bekliyor)
