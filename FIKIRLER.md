@@ -56,16 +56,16 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Askere takma ad ve ölüm ilanı
 
 ## Haritaya çiz
-- [ ] Savaş planı: ok çiz, savaşla birlikte hepsi başlasın
-- [ ] Savunma hattı, kanal, demiryolu
-- [ ] Kırmızı çizgi
-- [ ] Hayal haritası
-- [ ] Onların haritası
-- [ ] Ateşkes çizgisi çizen arabulucu
-- [ ] Yara izi
-- [ ] Sınırı sil
-- [ ] Basılı tut hızlı menü
-- [ ] "Ne oldu?" düğmesi
+- [x] Savaş planı: ok çiz, savaşla birlikte hepsi başlasın
+- [x] Savunma hattı, kanal, demiryolu
+- [x] Kırmızı çizgi
+- [x] Hayal haritası
+- [x] Onların haritası
+- [x] Ateşkes çizgisi çizen arabulucu
+- [x] Yara izi
+- [x] Sınırı sil
+- [x] Basılı tut hızlı menü
+- [x] "Ne oldu?" düğmesi
 
 ## Ülkelerle
 - [ ] Görüldü intikamı ve senet

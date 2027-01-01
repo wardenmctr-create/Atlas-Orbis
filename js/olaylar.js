@@ -10,6 +10,10 @@ const buyuk = (o, f = () => true) => sec(o, o.C.filter(c => c.parca && c.usta < 
 const ad = (o, u) => o.C[u].ad;
 const bas = o => ({});
 export const OLAYLAR = {
+  kirmizi: { b: 'Kırmızı çizgi aşıldı', k: () => null, y: (o, c) => `${o.C[c.a].ad}, koruyacağını söylediğin ${o.C[c.b].ad} ülkesine girdi. ${c.n > 1 ? `Bu ${c.n}. çizgin, herkes patlamış mısır alıyor.` : 'Bütün dünya sana bakıyor.'}`, s: [
+    ['Sözünü tut', 'Saldırgana savaş açarsın, sözün dünyada ağır basar', (o, c) => { o.ek.guven = Math.min(1, o.guven() + .25); const s = o.savas(c.a, c.b); if (s && !o.taraf(o.ben, s)) { s[o.taraf(c.b, s)].push(o.ben); if (o.muttefik(o.ben, c.a)) o.ittifakBoz(o.ben, c.a, 1); o.iliskiEkle(o.ben, c.a, -70); o.iliskiEkle(o.ben, c.b, 25); } return `${o.C[o.ben].ad} sözünü tuttu, ${o.C[c.b].ad} için savaşa girdi.`; }],
+    ['Silah yolla', 'Savaşa girmeden yardım edersin, güvenin biraz azalır', (o, c) => { const u = Math.min(Math.max(0, o.C[o.ben].para) * .15, o.C[o.ben].gsyh * .003); o.C[o.ben].para -= u; o.C[c.b].para += u; o.C[c.b].ordu *= 1.06; o.ek.guven = o.guven() * .8; o.iliskiEkle(o.ben, c.b, 8); o.iliskiEkle(o.ben, c.a, -15); return 'Silahlar yola çıktı. Çizgi pembeye döndü.'; }],
+    ['Yeni bir çizgi çiz', 'Bir adım geriye. Sözünün değeri yarıya iner', (o, c) => { o.ek.kacan = c.n; o.ek.guven = o.guven() * .5; o.iliskiEkle(o.ben, c.b, -25); o.basar('pembe'); return ['"Bu sefer gerçekten kırmızı" dendi.', 'Yeni çizgi biraz daha koyu kırmızı seçildi.', 'Kırtasiye kırmızı kalem göndermeyi bıraktı.'][Math.min(2, c.n - 1)]; }]] },
   kedi: { a: 1, k: bas, b: 'Meclise kedi girdi', y: () => 'Bir sokak kedisi bütçe görüşmesinde kürsüye yattı. Ülke bütçeyi unuttu, kediyi konuşuyor.', s: [
     ['Resmî kedi ilan et', 'Halk bayılır', o => { ist(o, 4); par(o, -.2); return 'Kediye makam minderi verildi. Anketlerde birinci.'; }],
     ['Bütçeyi hızla geçir', 'Ekonomi büyür, fark eden kızar', o => { buy(o, 1.2); ist(o, -3); return 'Herkes kediye bakarken bütçe onaylandı.'; }],
