@@ -66,6 +66,7 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Sınırı sil
 - [x] Basılı tut hızlı menü
 - [x] "Ne oldu?" düğmesi
+- [x] Danışman: üç karakter, sebepli tavsiye, soru sorma
 
 ## Ülkelerle
 - [ ] Görüldü intikamı ve senet
