@@ -39,7 +39,18 @@ export function gonulHedef(o, k) {
 export const GONUL = { asker: [1.6, 'Maaşlara zam', 'Kışlalarda o akşam pilavın yanında et vardı.'], tuccar: [1.4, 'Teşvik ver', 'Çarşıda kepenkler erken açıldı.'], halk: [1.8, 'Yardım dağıt', 'Kömür ve un arabaları mahallelere girdi.'], aydin: [1, 'Burs dağıt', 'Kütüphaneler gece de açık kalacak.'] };
 export const oyTahmin = o => Object.keys(GRUP).reduce((t, k) => t + GRUP[k][1] * (o.ek.siy?.g[k] ?? 52), 0);
 const ver = (o, k, n) => { const g = o.ek.siy.g; g[k] = cl(g[k] + n, 0, 100); };
+/** iç kararlar: ad, ne olur, bekleme günü, GSYH'nin binde kaçı gelir, yedek askere katsayı, istikrar, grupların gönlü, büyüme, haber */
+export const KARAR = {
+  bedelli: ['Bedelli askerlik', 'Para gelir, yedek asker %18 azalır', 400, 4, .82, 0, { halk: 3, asker: -6 }, 0, 'Bedelli kuyruğu sabah altıda başladı. Komutanlar kışlada boş ranza sayıyor.'],
+  uzat: ['Askerliği uzat', 'Yedek asker %15 artar, halk kızar', 300, 0, 1.15, -2, { halk: -9, aydin: -4, asker: 4 }, 0, 'Askerlik süresi uzadı. Tezkere bekleyenler takvimi duvardan indirdi.'],
+  kisalt: ['Askerliği kısalt', 'Halk sevinir, yedek asker %15 azalır', 300, 0, .85, 1, { halk: 8, asker: -5 }, 0, 'Askerlik kısaldı. Otogarlar davul zurna sesinden geçilmiyor.'],
+  devlet: ['Devletleştir', 'Kasaya para girer, tüccarlar küser, büyüme yavaşlar', 720, 6, 1, -1, { tuccar: -16, halk: 4 }, -.0008, 'Büyük işletmeler devlete geçti. Tabelalar değişti, müdürler de.'],
+  ozel: ['Özelleştir', 'Kasaya para girer, tüccarlar sevinir, işçiler kızar', 720, 7, 1, -1, { tuccar: 9, halk: -10 }, .0002, 'Devlet işletmeleri satıldı. İşçiler fabrika kapısında toplandı.'],
+  secim: ['Erken seçim', 'Güven oylaması 45 gün sonra yapılır', 500, -.5, 1, 0, {}, 0, 'Erken seçim kararı çıktı. Meydanlara kürsü kuruluyor.']
+};
 export const siyaset = {
+  kararEngel(k) { const q = KARAR[k], y = this.ek.siy, c = B(this); if (!q || !y) return 'Zamanı başlatınca olur.'; const g = (y.kr?.[k] ?? -9999) + q[2] - this.gun; if (g > 0) return `${g} gün beklemelisin.`; if (k === 'secim') { if (!this.sandik()) return 'Bu yönetim biçiminde sandık yok.'; if (y.oy - this.gun < 120) return 'Oylamaya zaten az kaldı.'; } if (k === 'uzat' && (y.kr?.kisalt ?? -9999) + 300 > this.gun || k === 'kisalt' && (y.kr?.uzat ?? -9999) + 300 > this.gun) return 'Süre daha yeni değişti.'; if (k === 'ozel' && (y.kr?.devlet ?? -9999) + 720 > this.gun || k === 'devlet' && (y.kr?.ozel ?? -9999) + 720 > this.gun) return 'İşletmeler daha yeni el değiştirdi.'; return q[3] < 0 && c.para < -q[3] * c.gsyh / 1000 ? `${para(-q[3] * c.gsyh / 1000)} gerekiyor.` : ''; },
+  icKarar(k) { const e = this.kararEngel(k); if (e) return [false, e]; const q = KARAR[k], y = this.ek.siy, c = B(this), u = q[3] * c.gsyh / 1000; c.para += u; c.rezerv *= q[4]; c.istikrar = cl(c.istikrar + q[5], 3, 100); for (const g in q[6]) ver(this, g, q[6][g]); c.buyume += q[7]; (y.kr ||= {})[k] = this.gun; if (k === 'secim') y.oy = this.gun + 45; this.yaz(q[8], 'olay', [this.ben]); return [true, `${q[8]}${u > 0 ? ` Kasaya ${para(u)} girdi.` : ''}`]; },
   siyKur() { const g = {}; this.ek.siy = { g, v: {}, son: {}, oy: this.gun + 730 }; for (const k in GRUP) g[k] = gonulHedef(this, k).v * .5 + 27; },
   gonulBedel(k) { return B(this).gsyh * GONUL[k][0] / 1000; },
   gonulAl(k) { const y = this.ek.siy, c = B(this); if (!y || !GONUL[k]) return [false, 'Henüz olmaz.']; const kl = (y.v[k] ?? -999) + 120 - this.gun; if (kl > 0) return [false, `${grupAd(this, k)} daha yeni sevindi, ${kl} gün bekle.`]; const b = this.gonulBedel(k); if (c.para < b) return [false, `${para(b)} gerekiyor.`]; c.para -= b; y.v[k] = this.gun; ver(this, k, 13); return [true, GONUL[k][2]]; },
