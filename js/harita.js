@@ -46,7 +46,7 @@ export class Harita {
   dikisMerkez() { for (const p of new Set(this.dikis().map(q => q[0]))) { let k = 0, X = 0, Y = 0; for (const a of this.yaylar(p)) for (let i = this.B[a] + 1; i < this.S[a]; i++) { const x = (this.x[i] + this.x[i - 1]) / 2, u = Math.hypot(this.x[i] - this.x[i - 1], this.y[i] - this.y[i - 1]) + 1e-9; k += u; X += u * (x < EN / 2 ? x + EN : x); Y += u * (this.y[i] + this.y[i - 1]) / 2; } if (k) { this.merkez[2 * p] = sar(X / k); this.merkez[2 * p + 1] = Y / k; } } }
   parcaTopla(l, r, i, k, sx, sy) { // kenar uzunluğu ağırlıklı orta
     const x = (this.x[i] + this.x[i - 1]) / 2, y = (this.y[i] + this.y[i - 1]) / 2, u = Math.hypot(this.x[i] - this.x[i - 1], this.y[i] - this.y[i - 1]) + 1e-6; k[l] += u; sx[l] += x * u; sy[l] += y * u; if (r >= 0) { k[r] += u; sx[r] += x * u; sy[r] += y * u; } }
-  komsular(p, f) { for (const a of this.yaylar(p)) { const o = this.L[a] === p ? this.R[a] : this.L[a]; if (o >= 0 && o !== p) f(o); } }
+  komsular(p, f) { for (const a of this.yaylar(p)) { const o = this.L[a] === p ? this.R[a] : this.L[a]; if (o >= 0 && o !== p) f(o); } if (this.kat) { const k = this.kat.get(p); if (k) for (const q of k) f(q); } }
   /** bir parçanın verilen kademedeki kümesi */
   dugum(p, k) { return k >= 11 ? p : k === 10 ? 1e7 + this.yari[p] : this.ust[k][this.kok[p]]; }
   kumeyiAc(id, k, f) { // kümedeki bütün parçalar

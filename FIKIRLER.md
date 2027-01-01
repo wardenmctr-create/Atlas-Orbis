@@ -84,19 +84,19 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Ülke durumları
 - [x] Sesli mesaj
 - [x] Sakar tercüman
-- [ ] Oturma planı
+- [x] Oturma planı
 - [x] Blöf yığınağı
-- [ ] Casus krokisi
+- [x] Casus krokisi
 - [x] Kırpılmış fotoğraf
 - [x] Borcu sat
 - [x] Boğaz kuyruğu
-- [ ] Haritayı katla
+- [x] Haritayı katla
 
 ## İçeride
 - [x] Halk sohbeti
 - [x] Saçma büyük proje
 - [x] Koltuk değiştir
-- [ ] Ülkeni sırtla
+- [x] Ülkeni sırtla
 
 ## Arkadaşlarla
 - [ ] Günün senaryosu ve puan kodu
