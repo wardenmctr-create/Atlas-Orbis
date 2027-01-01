@@ -140,4 +140,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Emirde 30 yeni anlatım: ikmal kesme, üzerinden geçme, Türk devletleri, teslim çağrısı, garnizon, modernleşme
 - [x] Ülke sana neden böyle bakıyor: sebepler listesi ve emirle "Almanya bize neden kızgın?"
 - [x] Harf hatalı ülke adını tanıma, 40 yeni gündelik emir ve soru
+- [x] Kurmaylar küçük hedefe ordunun hepsini yollamaz; savaş kartında kazanılan ve kaybedilen yer renkli
 - [ ] Online (sunucu hesabı bekliyor)
