@@ -127,4 +127,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Almanak: dünya güç sıralaması, yükseliş çizgisi, yıl yıl olaylar, Claude ile ülkenin hikâyesi
 - [x] Nüfuz yarışı: kültür, muhalefet, darbe ve savaşsız himaye; büyük ülkeler de oynar, senin ülkende de
 - [x] Bot ülkeler yapıyı ihtiyaca göre kurar: kızgın komşuya kale, savaşta depo, kıyıya tersane
+- [x] Ezelî rakip: yıllık beş dallı yarış, iddia, kahve, laf atma ve ayak kaydırma
 - [ ] Online (sunucu hesabı bekliyor)
