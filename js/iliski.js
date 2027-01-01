@@ -1,10 +1,6 @@
 // Yaşayan diplomasi: ilişkiler olaylarla sürekli değişir, kalıcı izler bırakır; ikna edilen ülke referandumla birleşebilir.
+import { sebepli } from './sebep.js';
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), tr = (v, k = 0) => v.toLocaleString('tr', { maximumFractionDigits: k });
-const IYI14 = ['{a} ile {b} yeni bir ticaret anlaşması imzaladı.', '{a} ile {b} arasında telgraf hattı açıldı.', '{a}, {b} ülkesine buğday gemisi yolladı.', '{a} ile {b} ortak demiryolu hattı döşüyor.', '{a} donanması {b} limanını dostça ziyaret etti.', '{a} ile {b} hanedanları arasında düğün hazırlığı var.', '{a} ile {b} eski bir sınır anlaşmazlığını çözdü.'];
-const IYI = ['{a} ile {b} yeni bir ticaret anlaşması imzaladı.', '{a} ile {b} vize şartını kaldırdı.', '{a}, {b} ülkesine afet yardımı gönderdi.', '{a} ile {b} ortak enerji hattı kuruyor.', '{a} ile {b} ortak tatbikat yaptı.', '{a} ile {b} arasında üst düzey ziyaret yapıldı.', '{a} ile {b} üniversiteler arası değişim başlattı.', '{a}, {b} ile eski bir anlaşmazlığı çözdü.'];
-const KOTU14 = ['{a}, {b} mallarına ek vergi koydu.', '{a} ile {b} arasında casusluk krizi çıktı.', '{a}, {b} elçisini saraya çağırdı.', '{a}, {b} gemilerine limanlarını kapattı.', '{a} gazeteleri {b} için ağır yazdı.'];
-const KOTU = ['{a}, {b} mallarına ek vergi koydu.', '{a} ile {b} arasında casusluk krizi çıktı.', '{a}, {b} büyükelçisini bakanlığa çağırdı.', '{a}, {b} uçaklarına hava sahasını kapattı.', '{a}, {b} ülkesini iç işlerine karışmakla suçladı.'];
-const KOMSU = ['{a} ile {b} sınırında gerginlik yaşandı.', '{a} ile {b} su paylaşımında anlaşamadı.', '{a} ile {b} balıkçılık yüzünden papaz oldu.', '{a}, {b} sınır kapılarını bir haftalığına kapattı.'];
 export function iliskiGunu(o) {
   if (o.gun % 30 === 0) { o.egilim = new Map(o.iliskiler);
     for (const [k, v] of o.iliskiler) { const t = o.taban.get(k) ?? (o.ittifak.has(k) ? 55 : 0); if (o.taban.has(k) || Math.abs(v - t) > 6) o.taban.set(k, t + (v - t) * .08); } // uzun süren yakınlık ya da kin kalıcılaşır
@@ -19,8 +15,8 @@ function olay(o, ana) { if (o.ek.gundem?.length && o.sans() < .22 && gundem(o)) 
   const K = new Set([...o.komsuUlkeler(a.i).keys()].map(i => o.efendi(i))); for (const [k, v] of o.iliskiler) if (Math.abs(v) > 15) { const p = k / 4096 | 0, q = k % 4096; if (p === a.i) K.add(q); else if (q === a.i) K.add(p); }
   const l = [...K].filter(i => i !== a.i && o.var(i) && o.C[i].usta < 0 && !o.savas(a.i, i)); if (!l.length) return; const b = o.C[l[o.sans() * l.length | 0]], v = o.iliski(a.i, b.i), Da = o.dusmanlar(a.i), Db = o.dusmanlar(b.i);
   let e = v / 100 * .35 + (o.blokMu(a.i, b.i) ? .35 : 0) - (o.kitle - 1) * .12; for (const d of Da) if (Db.has(d)) e += .6; for (const d of Da) if (o.iliski(b.i, d) > 40) e -= .5; if (o.ambargo.has(a.i * 4096 + b.i) || o.ambargo.has(b.i * 4096 + a.i)) e -= .4;
-  const iyi = e + (o.sans() - .5) * 2 > 0, M = iyi ? o.cag ? IYI14 : IYI : o.sans() < .4 && [...o.komsuUlkeler(a.i).keys()].some(x => o.efendi(x) === b.i) ? KOMSU  : o.cag ? KOTU14 : KOTU, d = (4 + o.sans() * 9) * (iyi ? 1 : o.blokMu(a.i, b.i) ? -.5 : -1); o.iliskiEkle(a.i, b.i, d);
-  if (a.i === o.ben || b.i === o.ben || o.sans() < .4) { const [p, q] = !iyi && a.i === o.ben ? [b, a] : [a, b]; o.yaz(M[o.sans() * M.length | 0].replace('{a}', p.ad).replace('{b}', q.ad), 'iliski', [a.i, b.i]); } // kötü işi oyuncu yapmış gibi yazılmaz
+  const iyi = e + (o.sans() - .5) * 2 > 0, d = (4 + o.sans() * 9) * (iyi ? 1 : o.blokMu(a.i, b.i) ? -.5 : -1); o.iliskiEkle(a.i, b.i, d);
+  if (a.i === o.ben || b.i === o.ben || o.sans() < .4) { const [p, q] = !iyi && a.i === o.ben ? [b, a] : [a, b]; o.yaz(sebepli(o, p, q, iyi), 'iliski', [a.i, b.i]); } // kötü işi oyuncu yapmış gibi yazılmaz
   const y = o.iliski(a.i, b.i); if (o.muttefik(a.i, b.i)) { if (y < -15 && !o.blokMu(a.i, b.i) && a.i !== o.ben && b.i !== o.ben) o.ittifakBoz(a.i, b.i); } else if (y > 78 && a.i !== o.ben && b.i !== o.ben && o.sans() < .25) o.ittifakKur(a.i, b.i);
 }
 // ------------------------------------------------ birleşme

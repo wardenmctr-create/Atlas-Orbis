@@ -1,14 +1,14 @@
 // 1938 senaryosu: Kasım 1938'de başlar. Sayılar yaklaşıktır; sınırlar veri/1938.json dosyasından gelir.
 // kod: ad, bayrak, bağlı olduğu ülke, nüfus (milyon), ekonomi (bugünkü milyar $ ölçeğinde), asker (bin), topçu, uçak, gemi, denizaltı, tank
 export const TABLO38 = `RUS Sovyetler Birliği|h-ussr||168|3240|1700|12000|5500|60|120|9000
-DEU Almanya|h-german-empire||79|3000|1000|7500|3200|45|55|2900
+DEU Almanya|h-german-empire||79|3000|1300|7500|3200|45|55|2900
 FRA Fransa|fr||42|1500|720|8000|1400|130|75|2400
 GBR Birleşik Krallık|gb||47.5|2380|400|2600|2000|270|56|900
 ITA İtalya Krallığı|h-italy-kingdom||43|1145|520|5200|1900|125|95|900
 JPN Japon İmparatorluğu|jp||71|1410|1050|3600|2400|170|58|1100
 USA Amerika Birleşik Devletleri|us||130|6400|190|1800|2100|250|88|350
-CHN Çin Cumhuriyeti|h-roc-1912||460|2100|1900|900|180|6|0|60
-POL Polonya|pl||34.8|610|290|2900|430|8|5|600
+CHN Çin Cumhuriyeti|h-roc-1912||460|2100|1300|700|180|6|0|60
+POL Polonya|pl||34.8|610|250|2900|430|8|5|600
 CZE Çekoslovakya|cz||10|230|130|1500|550|0|0|300
 HUN Macaristan Krallığı|hu||10|195|95|500|150|0|0|90
 ROU Romanya Krallığı|ro||19.8|190|190|1300|380|6|1|130
@@ -115,12 +115,16 @@ export const TAK38 = { RUS: ['rusya', 'sscb', 'sovyetler', 'sovyet'], GBR: ['ing
 export const NOT38 = 'ÖNEMLİ: Bu oyun 1938 senaryosunda, Kasım 1938\'de başlıyor. Ülkeler o günün devletleridir (Sovyetler Birliği, Yugoslavya, Çekoslovakya, Britanya Hindistanı gibi). Bugünün teknolojisi, kurumları ve ülkeleri (NATO, AB, BM, internet, nükleer silah, güdümlü füze, SİHA, helikopter) yoktur ve ağza alınmaz; haberler radyoyla ve telgrafla yayılır. Para tutarları oyunun bugünkü dolar ölçeğindedir. Gerçek kişilerin adını kullanma, hiçbir ideolojiyi övme.';
 const SIFIR = Date.UTC(1938, 10, 14), gn = t => { const [g, a, y] = t.split('.').map(Number); return Math.round((Date.UTC(y, a - 1, g) - SIFIR) / 864e5); };
 const ISGAL = ['Hebei', 'Pekin', 'Tientsin', 'Şantung', 'Şansi', 'Jiangsu', 'Şanghay', 'Anhui'];
+/** orduların eğitimi ve düzeni: kişi başı gelirden çıkan sayıyı düzeltir */
+const NIT = { DEU: 1.3, JPN: 1.15, FIN: 1.4, GBR: 1.05, USA: 1, FRA: .88, RUS: .88, ITA: .78, POL: .85, CHN: .8, ROU: .85, GRC: 1.15, CHE: 1.2 };
 /** süren savaş: Japonya, Çin'in doğusunu tutuyor */
 export function bas38(o) {
-  const J = o.ix.get('JPN'), C = o.ix.get('CHN'), h = o.h, il = new Set(h.meta.iller.flatMap((a, i) => ISGAL.includes(a) ? [i] : []));
+  const J = o.ix.get('JPN'), C = o.ix.get('CHN'), h = o.h, il = new Set(h.meta.iller.flatMap((a, i) => ISGAL.includes(a) ? [i] : [])); for (const k in NIT) o.C[o.ix.get(k)].teknik *= NIT[k];
   for (let p = 0; p < h.n; p++) if (o.sahip[p] === C && il.has(h.meta.il[p])) { o.hakim[p] = J; o.isgal[p] = J; }
   o.savaslar.push({ id: o.no++, A: [J], B: [C], g: 0, kayipA: 60, kayipB: 160, teklif: 0, ic: '', saldirgan: J, kurban: C, buyuk: 1, bas: { [J]: o.C[J].ordu, [C]: o.C[C].ordu } });
 }
+/** Japon ordusunun büyük kısmı Çin'deki cephede başlar */
+export function yerles38(o) { const J = o.ix.get('JPN'), m = o.h.merkez, S = o.h.meta.sehirler.filter(s => o.isgal[s[5]] === J).sort((a, b) => b[3] - a[3]), l = S.length ? o.dagit(S, Math.min(5, S.length)) : [], B = o.birlikleri(J, 'kara'); B.slice(0, Math.round(B.length * .6)).forEach((b, i) => { const p = l[i % l.length]; if (p === undefined) return; b.p = p; b.x = m[2 * p] + (i % 3 - 1) * 1.5; b.y = m[2 * p + 1] + (i / 3 | 0); }); }
 const G = Object.fromEntries(Object.entries({ bas: '15.11.1938', prag: '15.3.1939', garanti: '31.3.1939', ispanya: '1.4.1939', tiran: '7.4.1939', halhin: '11.5.1939', hatay: '23.7.1939', pakt: '23.8.1939', polonya: '1.9.1939', bati: '3.9.1939', dogu: '17.9.1939', ankara: '19.10.1939', kis: '30.11.1939', kisSon: '13.3.1940', kuzey: '9.4.1940', alcak: '10.5.1940', roma: '10.6.1940', baltik: '15.6.1940', uclu: '27.9.1940', atina: '28.10.1940', balkan: '6.4.1941', barbaros: '22.6.1941', pasifik: '7.12.1941' }).map(([k, v]) => [gn(v), k]));
 const hatayL = o => { const S = o.ix.get('SYR'), F = o.ix.get('FRA'), H = o.h.meta.iller.indexOf('Hatay'), l = []; if (o.efendi(S) !== F) return l; for (let p = 0; p < o.h.n; p++) if (o.sahip[p] === S && o.h.meta.il[p] === H && o.efendi(o.hakim[p]) === F) l.push(p); return l; };
 /** n 0: katılma tanınır, 1: geri çevrilir */
