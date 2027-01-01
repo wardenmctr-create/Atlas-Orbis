@@ -115,4 +115,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] 1815 senaryosu: yüz gün, dönemin bayrakları, topu, yelkenlisi ve şapkaları
 - [x] Bağlı ülkeler: sadakat, haraç, asker isteme, hediye, ayrılma talebi ve isyan
 - [x] Aynı olayın farklı anlatımları ve döneme uygun ülke sohbeti
+- [x] Barış masasında şartlar: bağlılık, silahsızlanma, ittifaktan çıkma, ticaret imtiyazı (emirle de)
 - [ ] Online (sunucu hesabı bekliyor)
