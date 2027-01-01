@@ -13,7 +13,7 @@ export function ayikla(t) {
   if (son) try { return JSON.parse(t.slice(a, son[0] + 1) + son[1].reverse().join('')); } catch {} return null;
 }
 /** senaryonun çağı; Claude'a giden her isteğin başına eklenir */
-export const cag = { not: '' };
+export const cag = { not: '', yil: 0 };
 export const takma = c => c.tak ? [...c.tak, ...(TAKMA[c.k] || [])] : TAKMA[c.k] || [];
 /** son hatanın kodu Ayarlar'da görünür, sorun böyle bulunur */
 export const sonHata = { m: '' };

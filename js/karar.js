@@ -1,8 +1,55 @@
-// Tarihî kararlar: 1914 ve 1938'de günü gelince oyuncunun ülkesine gelen seçimli olaylar. Her seçimin oyunda gerçek bir karşılığı vardır.
+// Tarihî kararlar: 1815, 1914 ve 1938'de günü gelince oyuncunun ülkesine gelen seçimli olaylar. Her seçimin oyunda gerçek bir karşılığı vardır.
 import { OLAYLAR, ist, buy, par, ilk } from './olaylar.js'; import { CAG0 } from './tarih.js';
 const N = (o, k) => o.ix.get(k), var_ = (o, ...k) => k.every(x => o.var(N(o, x)) && o.C[N(o, x)].usta < 0), baris = o => !o.savasta(o.ben).length, sv = (o, a, b) => o.savas(N(o, a), N(o, b)), ord = (o, k) => { const c = o.C[o.ben]; for (const b of o.birlikleri(o.ben, 'kara')) b.asker *= k; c.ordu *= k; }, egit = (o, n) => { const c = o.C[o.ben]; c.kota += Math.min(n, c.rezerv); }, arac = (o, s, t, n) => { const b = o.birlikleri(o.ben, s)[0]; if (b) b.kv[t] = (b.kv[t] || 0) + n; return !!b; }, iv = (o, k, d) => o.var(N(o, k)) && N(o, k) !== o.ben && ilk(o, N(o, k), d), pakt = (o, k) => { const u = N(o, k); if (u !== o.ben && o.var(u) && !o.savas(o.ben, u) && !o.muttefik(o.ben, u)) o.ittifakKur(o.ben, u); }, ac = (o, k, m) => { const u = N(o, k); return u !== o.ben && o.var(u) && !o.savas(o.ben, u) && o.savasAc(o.ben, u, m); }, kat = (o, y, k) => { const s = sv(o, y, k); if (s && !o.taraf(o.ben, s) && !o.savas(o.ben, N(o, y))) o.katil(o.ben, N(o, y), N(o, k)); };
 /** gün, ülkeler (boşsa herkes), şart, başlık, metin, seçenekler */
-const K = { 1914: {
+const K = { 1815: {
+  elba: ['22.3.1815', 'FRA', () => true, 'Masada dört harita', 'Paris alkışlıyor, Avrupa toplanıyor. Viyana\'daki elçiler seni tanımadıklarını ilan etmek üzere.', [
+    ['Barış mektupları yolla', 'Yarı yarıya: Viyana ve Petersburg kenarda kalır', o => { if (o.sans() < .55) { o.ek.ko15 = 1; iv(o, 'AUT', 35); iv(o, 'RUS', 35); return 'Viyana ve Petersburg cevap yazmaya karar verdi. Ordularından biri eksik sayılır, ikisi bayram.'; } ist(o, 3); return 'Mektuplar açılmadan geri geldi. Posta ücretini de sen ödedin.'; }],
+    ['Önce kuzeye vur', 'Hollanda\'ya hemen savaş açılır', o => { ist(o, 6); ac(o, 'NLD', 'düşman toplanmadan davranmak için'); return 'Kuzey yolunda toz bulutu var. Aceleci bir toz.'; }],
+    ['Eski askerleri çağır', 'Ordu büyür', o => { egit(o, 120); par(o, -3); ist(o, 3); return 'Dolaplardan eski üniformalar çıktı. Bazıları biraz dar geliyor.'; }]]],
+  anayasa: ['22.4.1815', 'FRA', () => true, 'Yeni anayasa', 'Meclis, eski imparatorluğun bu sefer biraz daha az imparatorluk olmasını istiyor.', [
+    ['Özgürlükçü metni imzala', 'İstikrar artar', o => { ist(o, 9); return 'Halk metni beğendi, okuyanlar daha da beğendi.'; }],
+    ['Savaştan sonra konuşuruz', 'Ordu toplanır, meclis küser', o => { egit(o, 60); ist(o, -5); return 'Meclis ayağa kalktı, sonra yerine oturdu.'; }]]],
+  takovo: ['18.4.1815', 'TUR', o => o.C[N(o, 'SRB')].usta === o.ben, 'Takovo\'da fısıltılar', 'Sırp köylerinde silah toplandığı haberi geldi. Paskalya\'dan önce bir şey olacak gibi.', [
+    ['Özerklik tanı', 'Ayaklanma çıkmaz, içeride tepki olur', o => { o.ek.sirp = 1; iv(o, 'SRB', 30); ist(o, -5); iv(o, 'RUS', 10); return 'Knez fermanı öptü, sonra dikkatlice bir daha okudu.'; }],
+    ['Kaleleri doldur', 'Asker toplanır, ayaklanma yine de çıkabilir', o => { egit(o, 40); par(o, -2); return 'Belgrad kalesinde nöbet üçe çıktı.'; }],
+    ['Söylentidir de', 'Bedava', o => { ist(o, 2); return 'Söylenti sana bir mektup yazdı ama ulaşmadı.'; }]]],
+  balo: ['15.6.1815', 'GBR NLD DEU', o => sv(o, 'GBR', 'FRA') || sv(o, 'DEU', 'FRA'), 'Cepheden önceki gece balo', 'Brüksel\'de büyük bir balo var. Subayların yarısı davetli, öbür yarısı davet bekliyor.', [
+    ['Balo sürsün', 'Moral artar', o => { ist(o, 6); return 'Subaylar cepheye dans ayakkabısıyla gitti.'; }],
+    ['Herkes birliğine', 'Ordu hazırlanır', o => { egit(o, 20); ist(o, -2); return 'Orkestra boş salona bir marş çaldı.'; }]]],
+  baris15: ['9.6.1815', 'AUT RUS', () => true, 'Haritanın son sayfası', 'Viyana Kongresi son oturumunda. Sınırlar çizildi, mürekkep hâlâ yaş.', [
+    ['Kutsal bir ittifak öner', 'Büyük devletlerle bağ güçlenir', o => { for (const k of ['AUT', 'RUS', 'DEU']) iv(o, k, 20); ist(o, 3); return 'Üç hükümdar imzaladı, Londra "çok şiirsel" dedi.'; }],
+    ['Küçük devletleri topla', 'Alman ve İtalyan devletleri yaklaşır', o => { for (const k of ['LIE', 'MCO', 'AND', 'LUX', 'SMR', 'VAT', 'ITA']) iv(o, k, 16); return 'Otuz dokuz elçi aynı kapıdan geçmeye çalıştı.'; }],
+    ['Balolara devam', 'Para gider, halk sever', o => { par(o, -2); ist(o, 6); return 'Kongre ilerlemiyor, dans ediyor.'; }]]],
+  eflak: ['1.10.1815', 'RUS', () => true, 'Sıcak deniz dosyası', 'Genelkurmay boğazlara, saray Kafkasya\'ya, hazine ise hiçbir yere bakmak istiyor.', [
+    ['Kafkasya\'da kaleler kur', 'Ordu büyür, İran tedirgin olur', o => { egit(o, 90); iv(o, 'IRN', -18); return 'Yeni kalelerin adı uzun, yolu daha uzun.'; }],
+    ['Odessa\'yı serbest liman yap', 'Ekonomi büyür', o => { par(o, -2); buy(o, 4); return 'Limanda on iki dil konuşuluyor, hepsinde pazarlık var.'; }],
+    ['Köylüyü rahatlat', 'İstikrar artar', o => { ist(o, 7); buy(o, 1); iv(o, 'TUR', 3); return 'Toprak sahipleri surat astı, köyler türkü söyledi.'; }]]],
+  yazsiz: ['1.7.1816', '', () => true, 'Temmuzda kar', 'Gökyüzü gri, buğday yeşil kaldı. Yaşlılar böyle yaz görmediklerini söylüyor, gençler de görmüyor zaten.', [
+    ['Ambarları aç', 'Para gider, istikrar artar', o => { par(o, -4); ist(o, 6); return 'Ekmek kuyruğu uzun ama yürüyor.'; }],
+    ['Uzaktan tahıl al', 'Çok para, ekonomi korunur', o => { par(o, -6); buy(o, 2); return 'Gemiler buğdayla döndü, fareler de bedava geldi.'; }],
+    ['Dua günü ilan et', 'Ucuz, riskli', o => { if (o.sans() < .5) { ist(o, 3); return 'Ertesi gün güneş açtı. Yarım saat.'; } ist(o, -7); return 'Dolu yağdı.'; }]]],
+  bolivar: ['10.9.1815', 'ESP', o => o.C[N(o, 'COL')].usta === o.ben, 'Atlantik\'in öte yanı', 'Kolonilerden gelen mektuplar her ay biraz daha az saygılı.', [
+    ['Sömürgelere temsil hakkı ver', 'Koloniler yatışır, saray kızar', o => { for (const k of ['MEX', 'COL', 'VEN', 'PER', 'CHL', 'GTM']) iv(o, k, 20); ist(o, -4); buy(o, 2); return 'Karakas\'tan ilk kez teşekkür geldi, yazım hatası sanıldı.'; }],
+    ['Büyük bir filo yolla', 'Para gider, ordu büyür', o => { par(o, -6); egit(o, 50); arac(o, 'deniz', 'gemi', 4); return 'Filo yelken açtı, üçte biri deniz tuttu.'; }],
+    ['Vergiyi artır', 'Hazine dolar, öfke büyür', o => { par(o, 7); for (const k of ['MEX', 'COL', 'VEN', 'PER', 'CHL']) iv(o, k, -15); return 'Altın gemileri geldi, arkalarından küfürler.'; }]]],
+  kavala: ['1.9.1815', 'TUR', () => true, 'Nizamlı ordu', 'Genç subaylar talimli, sıra sıra yürüyen bir ordu istiyor. Yeniçeri ocağı kazanlara bakıyor.', [
+    ['Talimli bölükler kur', 'Ordu güçlenir, kazan kalkabilir', o => { o.C[o.ben].teknik *= 1.06; par(o, -4); if (o.sans() < .4) { ist(o, -12); return 'Bölükler kuruldu, kazan da kaldırıldı. İki haber aynı ulakla geldi.'; } return 'İlk bölük düzgün yürüdü. Çarşı esnafı alkışladı.'; }],
+    ['Ocağı hoş tut', 'Para gider, ortalık sakin', o => { par(o, -3); ist(o, 5); return 'Kazanlar kaynadı, içinde bu sefer pilav vardı.'; }],
+    ['Topçuyu yenile', 'Yeni toplar gelir', o => { par(o, -4); arac(o, 'kara', 'topcu', 110); return 'Tophane geceleri de çalışıyor.'; }]]],
+  buhar: ['1.3.1816', 'GBR', () => true, 'Makineye karşı çekiç', 'Dokumacılar geceleri fabrikalara girip tezgâhları kırıyor. Fabrikatörler asker istiyor.', [
+    ['Makineleri koru', 'Ekonomi büyür, halk kızar', o => { buy(o, 5); ist(o, -7); return 'Makineler nöbetçiyle uyuyor.'; }],
+    ['Ücretlere taban koy', 'İstikrar artar', o => { par(o, -3); ist(o, 6); return 'Dokumacılar çekiçleri duvara astı.'; }],
+    ['Buharlı gemi dene', 'Donanma büyür', o => { par(o, -4); arac(o, 'deniz', 'gemi', 3); buy(o, 1); return 'Gemi rüzgârsız yürüdü, denizciler şapkalarını yedi.'; }]]],
+  bati: ['1.5.1815', 'USA', () => true, 'Batıya bakan kulübe', 'Savaş yeni bitti. Yerleşimciler nehrin öte yanını, kıyı şehirleri ise ticareti istiyor.', [
+    ['Kanal kazdır', 'Para gider, ekonomi uzun süre büyür', o => { par(o, -6); buy(o, 7); return 'İlk kürek vuruldu, kürek kırıldı, ikincisi geldi.'; }],
+    ['Florida için elçi yolla', 'İspanya\'yla ilişki bozulur, hazine dolar', o => { iv(o, 'ESP', -12); par(o, 3); return 'Elçi sıcaktan şikâyet etti ama portakalları övdü.'; }],
+    ['Orduyu büyüt', 'Asker toplanır', o => { egit(o, 25); return 'Yeni askerlerin yarısı şapka beğenmiyor.'; }]]],
+  misir: ['1.12.1815', 'CHN', () => true, 'Limandaki sandıklar', 'Kanton limanına gelen sandıklarda çay parası yerine afyon var.', [
+    ['Limanı denetle', 'Halk korunur, Britanya kızar', o => { ist(o, 6); iv(o, 'GBR', -20); return 'Sandıklar denize döküldü. Balıklar üç gün uyudu.'; }],
+    ['Gümrüğü artır', 'Hazine dolar', o => { par(o, 5); iv(o, 'GBR', -6); return 'Tüccarlar ödedi ve fişini istedi.'; }],
+    ['Görmezden gel', 'İstikrar azalır', o => { ist(o, -6); iv(o, 'GBR', 8); return 'Rapor uzun bir rafa kaldırıldı.'; }]]] },
+1914: {
   gemiler: ['1.8.1914', 'TUR', o => var_(o, 'GBR', 'DEU'), 'Parası ödenmiş iki gemi', 'Halkın bağışıyla Britanya tersanesine ısmarlanan iki zırhlıya Londra el koydu. Aynı hafta Almanya iki savaş gemisi öneriyor.', [
     ['Alman gemilerini al', 'Donanma büyür, Almanya yaklaşır, Britanya uzaklaşır', o => { arac(o, 'deniz', 'gemi', 4); iv(o, 'DEU', 22); iv(o, 'GBR', -25); ist(o, 5); return 'Gemiler Boğaz\'dan girdi. Mürettebatın fesleri biraz büyük geldi.'; }],
     ['Londra\'dan para iste', 'Hazine dolar, Almanya soğur', o => { par(o, 9); iv(o, 'DEU', -10); iv(o, 'GBR', 6); return 'Para geldi, içinden "üzgünüz" yazan bir not çıktı.'; }],
