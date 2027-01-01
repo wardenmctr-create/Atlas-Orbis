@@ -160,3 +160,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Deniz, göl, nehir, dağ ve çöl adları; eksik büyük göller
 - [x] Kürenin gece tarafı, koyu temada şehir ışıkları
 - [x] Savaşta cephe dumanı, top ışığı, işgal altındaki şehirde yangın
+- [x] Barış sekmesinde dünyadaki savaşlar, tek dokunuşla arabuluculuk

@@ -129,3 +129,4 @@ body.panelli #haberler div:not(:last-child){display:none}
 @media (prefers-reduced-motion:reduce){.pnG,#pnO.uc{transition:none}}
 #soru .iki.tek{grid-template-columns:1fr;display:grid}
 .ndn{display:grid;grid-template-columns:38px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--cizgi);line-height:1.35}.ndn b{font-variant-numeric:tabular-nums}.ndn .art{color:var(--iyi)}.ndn .eks{color:var(--yaziV)}.ndn small{color:var(--ikincil);white-space:nowrap}
+.dsv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.dsv span{opacity:.5}.dsc{height:8px;border-radius:4px;background:var(--envY);margin-bottom:6px;overflow:hidden}.dsc i{display:block;height:100%;background:#D93A26}
