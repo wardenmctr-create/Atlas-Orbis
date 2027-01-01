@@ -104,6 +104,7 @@ function coz1(o, ham, son) {
   if (dan && var_(/\b(para|yardim|hibe)\w* .*\b(iste|al|dilen)/) && !var_(/askeri yardim/)) return hep('paraIste'); if (var_(/asker\w* iste/)) return hep('cagir'); if (var_(/birlik\w* kur|(kolordu|tugay|tumen|ordu) kur/)) return bir('birlikKur', { n: askerAl(m), y: yerler(o, m, p => biz(p) && o.hakim[p] === o.sahip[p])[0] });
   if (var_(/dunya\w* (ele gecir|fethet|isgal|al\b|hakim)/)) return bir('dunya');
   const TR = TUR.filter(x => x[1].test(m)), ureti = var_(/\b(uret|insa|satin al|siparis|imal)/) || TR.length && var_(/\b(yap|kur|al|ekle|istiyorum|lazim|artir)(alim|elim|in|im)?\b/);
+  if (!U.length && var_(/harita/) && var_(/goster|gore|boya|mod|normal|eski/)) { const k = var_(/iliski|seven|dost/) ? 'iliski' : var_(/zengin|fakir|gelir|para/) ? 'zengin' : var_(/huzur|istikrar/) ? 'huzur' : var_(/ordu|asker/) ? 'ordu' : var_(/nufuz/) ? 'nufuz' : var_(/guc/) ? 'guc' : var_(/normal|eski|ulkeler|siyasi/) ? 'siyasi' : ''; if (k) return bir('mod', { k }); }
   if (!U.length && var_(/\brakib|\brakip/)) { const d = var_(/ekonomi|para/) ? 'eko' : var_(/ordu|asker/) ? 'ordu' : var_(/huzur|istikrar/) ? 'huzur' : var_(/dost/) ? 'dost' : var_(/nufuz/) ? 'nufuz' : ''; if (var_(/iddia|meydan oku|yaris/)) return bir('rakip', { k: d || 'eko' }); if (var_(/kahve|gorus|baris|konus|davet|cagir/)) return bir('rakip', { k: 'kahve' }); }
   if (U1.length && !var_(/\biste|savas ac|savas ilan/)) { const nk = var_(/himaye/) ? 'himaye' : var_(/darbe|(yonetim|hukumet|lider|rejim)\w* (degistir|devir|dusur)/) ? 'darbe' : var_(/muhalefet|nufuz|parti\w* (para|destek)/) ? 'parti' : var_(/kultur|\bburs|okul ac|dizi (yolla|ihrac|gonder)|dizileri/) ? 'kultur' : ''; if (nk) return hep('nufuz', { k: nk }); }
   if (U1.length && o.vekSavas(U1[0]) && !o.savas(o.ben, U1[0]) && var_(/\b(ver|gonder|yolla|destek|yardim)/) && !TR.length && !var_(/\biste|heyet|mesaj|elci|casus|savas ac|ambargo/)) { const t = var_(/gonullu|\basker/) ? 'gonullu' : var_(/silah|cephane|muhimmat|askeri|sevkiyat/) ? 'silah' : var_(/\bpara|maddi|hibe|mali/) && !v ? 'para' : ''; if (t) return hep('vek', { k: t }); }
@@ -251,6 +252,7 @@ export function uygula(o, Y, is) {
     case 'politika': { const D = o.direnisleri(B).filter(q => !is.y || q.ps.includes(is.y.p)); if (!D.length) return { ok: 0, m: 'Böyle yönetilecek, sonradan aldığın bir bölge yok.' }; for (const q of D) o.ek.pol[q.n] = is.k; return { ok: 1, m: `${D.map(q => o.yerAdi(q.ps)).join(', ')}: ${['olağan yönetim', 'özerklik', 'sıkıyönetim'][is.k]}.` }; }
     case 'tasari': return r2(Y('kngOner', is.k, u ?? (is.k === 'sergi' ? B : -1)));
     case 'kriz': return r2(Y(is.f, is.v));
+    case 'mod': return { ok: 1, mod: is.k, m: is.k === 'siyasi' ? 'Harita eski renklerine döndü.' : 'Harita yeniden boyandı.' };
     case 'rakip': return r2(is.k === 'kahve' ? Y('rkKahve') : Y('rkIddia', is.k));
     case 'nufuz': return r2(Y('nfzHamle', u, is.k));
     case 'vek': return r2(Y('vekDestek', u, is.k));

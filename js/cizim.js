@@ -24,9 +24,11 @@ export class Cizim {
   /** görünümün değdiği dünya kopyaları; her biri kaydırılmış görünüm */
   kopya(v, G = this.G * 1.5) { const l = [], w = G / 2 / v.s; for (let k = Math.floor((v.x - w) / EN); k * EN < v.x + w; k++) l.push({ ...v, x: v.x - k * EN }); return l; }
   /** 180. boylamdaki ek yerini ülkenin kendi rengiyle kapat */
-  dikisKapat(c, s) { for (const [p, a, b] of this.h.dikis()) for (const x of [0, EN]) { c.strokeStyle = this.o.C[this.o.sahip[p]].renk; c.lineWidth = 2 / s; c.lineCap = 'butt'; c.beginPath(); c.moveTo(x, a); c.lineTo(x, b); c.stroke(); } }
+  dikisKapat(c, s) { for (const [p, a, b] of this.h.dikis()) for (const x of [0, EN]) { c.strokeStyle = this.rk(this.o.sahip[p]); c.lineWidth = 2 / s; c.lineCap = 'butt'; c.beginPath(); c.moveTo(x, a); c.lineTo(x, b); c.stroke(); } }
   lod(s = this.v.s) { return s < .7 ? 4 : s < 2.2 ? 3 : s < 7 ? 2 : 1; }
   yenile() { this.kirli = true; }
+  /** ülkenin o anki rengi: harita modu açıksa modun rengi */
+  rk(i) { return this.modR?.[i] || this.o.C[i].renk; }
   /** tema değişince taban ve kaba dünya yeniden boyanır */
   temaDegis() { this.is = this.dis = null; this.dkHazir = false; this.dunyaS = this.sonDunya = undefined; this.boyDegis = true; this.iste = 1; }
   kare(t) {
@@ -44,7 +46,7 @@ export class Cizim {
     c.drawImage(this.taban, x, y, W, H); this.secimCiz(); if (this.sk) c.drawImage(this.sk, x, y, W, H); const asil = this.v; this.bk = []; this.canli = false; this.dusCache = this.o.ben >= 0 ? this.o.dusmanlar(this.o.ben) : null; for (const q of this.kopya(v, this.G)) { this.v = q; this.ustCiz(c, t); } this.v = asil;
   }
   /** kaba dünya haritası: hızlı gezerken boşluk kalmasın; arkada çizilir, bitince öne alınır */
-  *dunyaCiz() { const o = this.o, k = 1400 / EN; this.dunyaS = o.surum; const D = this.dkYan || document.createElement('canvas'); if (D.width !== 1400) { D.width = 1400; D.height = Math.round(BOY * k); } this.dkYan = null; const c = D.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.fillStyle = '#0F3A44'; c.fillRect(0, 0, EN, BOY); denizDoku(c, [0, 0, EN, BOY]); c.strokeStyle = '#12282E'; c.lineWidth = .6; for (const i of [...o.K.s.keys()]) { const P = o.K.yuzey(i, 4); c.fillStyle = o.C[i].renk; c.fill(P, 'evenodd'); c.stroke(P); yield; } yield* karaDoku(c, [0, 0, EN, BOY], 1); const ort = hRenk().ort; if (ort) { c.fillStyle = ort; c.fillRect(0, 0, EN, BOY); } this.dkYan = this.dk; this.dk = D; this.dkHazir = true; this.iste = 1; }
+  *dunyaCiz() { const o = this.o, k = 1400 / EN; this.dunyaS = o.surum; const D = this.dkYan || document.createElement('canvas'); if (D.width !== 1400) { D.width = 1400; D.height = Math.round(BOY * k); } this.dkYan = null; const c = D.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.fillStyle = '#0F3A44'; c.fillRect(0, 0, EN, BOY); denizDoku(c, [0, 0, EN, BOY]); c.strokeStyle = '#12282E'; c.lineWidth = .6; for (const i of [...o.K.s.keys()]) { const P = o.K.yuzey(i, 4); c.fillStyle = this.rk(i); c.fill(P, 'evenodd'); c.stroke(P); yield; } yield* karaDoku(c, [0, 0, EN, BOY], 1); const ort = hRenk().ort; if (ort) { c.fillStyle = ort; c.fillRect(0, 0, EN, BOY); } this.dkYan = this.dk; this.dk = D; this.dkHazir = true; this.iste = 1; }
   /** seçim ve vurgu ayrı katmanda durur, yalnız değişince çizilir */
   secimCiz() {
     const v = this.bv, L = this.lod(v.s), vr = this.vurgu >= 0 && this.o.K.s.has(this.vurgu) ? this.vurgu : -1, k = this.secim.size ? this.secYol : null; if (vr < 0 && !this.secim.size) { this.sk = null; return; } if (this.sk && this.skV === v && this.skU === vr && k && this.skY === k) return; if (this.sk && this.skV === v && this.skU === vr && !this.secim.size && !this.skY) return;
@@ -69,9 +71,9 @@ export class Cizim {
     if (!A.length) { const p = v.x >= 0 && v.x < EN ? h.bul(v.x, v.y) : -1; if (p >= 0) { kat(G, o.sahip[p], p); if (o.isgal[p] >= 0) kat(GI, o.isgal[p], p); } } yield;
     const ciz = function* (sec, kalem) { let P = new Path2D(), n = 0; let g = 0; for (const a of A) { if (++g % 6000 === 0) yield; if (!sec(a)) continue; h.cizgi(P, a, lod); n += h.S[a] - h.B[a]; if (n > 2000) { kalem(P); P = new Path2D(); n = 0; yield; } } if (n) kalem(P); yield; }, kal = (r, k) => P => { c.strokeStyle = r; c.lineWidth = k / v.s; c.stroke(P); };
     const kiyi = a => h.R[a] < 0; yield* ciz(kiyi, kal('#1D5A66', 7)); yield* ciz(kiyi, kal('#3A8792', 3)); // kıyı ışıması
-    for (const i of G.keys()) { c.fillStyle = o.C[i].renk; c.fill(this.gorunenYol(i, o.K, R, lod, G), 'evenodd'); yield; }
+    for (const i of G.keys()) { c.fillStyle = this.rk(i); c.fill(this.gorunenYol(i, o.K, R, lod, G), 'evenodd'); yield; }
     this.dikisKapat(c, v.s); c.lineCap = 'round'; yield; yield* karaDoku(c, R, v.s);
-    for (const i of GI.keys()) { const P = this.gorunenYol(i, o.KI, R, lod, GI); c.save(); c.clip(P, 'evenodd'); c.strokeStyle = o.C[i].renk; const a = 7 / v.s, k = o.KI.kutu(i), x0 = Math.max(k[0], X0), x1 = Math.min(k[2], X1), y0 = Math.max(k[1], Y0), y1 = Math.min(k[3], Y1), z = y1 - y0; c.lineWidth = a * .62; c.beginPath(); for (let x = Math.floor((x0 - z) / a) * a; x < x1; x += a) { c.moveTo(x, y1); c.lineTo(x + z, y0); } c.stroke(); c.restore(); c.strokeStyle = '#8E2215'; c.lineWidth = 1.6 / v.s; c.stroke(P); yield; }
+    for (const i of GI.keys()) { const P = this.gorunenYol(i, o.KI, R, lod, GI); c.save(); c.clip(P, 'evenodd'); c.strokeStyle = this.rk(i); const a = 7 / v.s, k = o.KI.kutu(i), x0 = Math.max(k[0], X0), x1 = Math.min(k[2], X1), y0 = Math.max(k[1], Y0), y1 = Math.min(k[3], Y1), z = y1 - y0; c.lineWidth = a * .62; c.beginPath(); for (let x = Math.floor((x0 - z) / a) * a; x < x1; x += a) { c.moveTo(x, y1); c.lineTo(x + z, y0); } c.stroke(); c.restore(); c.strokeStyle = '#8E2215'; c.lineWidth = 1.6 / v.s; c.stroke(P); yield; }
     // parça sınırları: kademe çubuğu + yakınlığa göre
     const kara = a => h.R[a] >= 0 && o.sahip[h.L[a]] !== o.sahip[h.R[a]]; if (v.s > .9) for (const w of [14, 8]) yield* ciz(kara, P => { c.globalAlpha = .1; kal('#12282E', w)(P); c.globalAlpha = 1; }); // kara sınırlarında kabartma gölge
     const esik = [0, 0, .5, .8, 1.1, 1.5, 2, 2.6, 5, 9, 14, 20, 24]; let kk = this.k === 12 ? 1 : this.k; while (kk > 1 && v.s < esik[kk]) kk--; const saydam = (r, k, al) => P => { c.globalAlpha = al; kal(r, k)(P); c.globalAlpha = 1; };
