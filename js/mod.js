@@ -11,6 +11,7 @@ export const MOD = {
   zengin: ['Zenginlik', 'Kişi başına düşen gelir', TEK, ['fakir', 'zengin'], [], o => { const s = sira(o, c => c.gsyh / (c.nufus || 1)); return i => ara(TEK, s(i)); }],
   huzur: ['Huzur', 'İstikrar. Kızıl yerler patlamaya hazır', IKI, ['karışık', 'sakin'], [], o => i => ara(IKI, (o.C[i].istikrar - 25) / 60)],
   ordu: ['Ordu', 'Kimin ordusu büyük', TEK, ['küçük', 'büyük'], [], o => { const s = sira(o, c => c.ordu * c.teknik); return i => ara(TEK, s(i)); }],
+  blok: ['Bloklar', 'Dünya ikiye bölününce kim kimin yanında', ['#C4473A', '#EDE6D3', '#3F949A'], ['bir blok', 'öbür blok'], [['#EDE6D3', 'tarafsız']], o => i => { const y = o.kutYan(i), L = o.ek.kut?.L || [], e = o.efendi(i); return y < 0 ? '#EDE6D3' : y ? e === L[1] ? '#3F949A' : '#8FC0BB' : e === L[0] ? '#C4473A' : '#E3A08F'; }],
   nufuz: ['Nüfuzun', 'Sözün nerede ne kadar geçiyor', TEK, ['hiç', 'çok'], [[BEN, 'senin']], o => i => o.efendi(i) === o.efendi(o.ben) ? BEN : ara(TEK, o.nfz(i, o.ben) / 80)]
 };
 /** z.mod seçiliyse bütün ülkelerin rengini hesaplar; yenile: her şey baştan çizilsin */
