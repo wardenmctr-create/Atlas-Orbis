@@ -43,5 +43,5 @@ const YENI = /kamyon|telsiz|uçu[şs]|dron|siber|televizyon|deplasman|kanser|pil
 const E15 = /tel örgü|polisince|serginin|kabine|fuar/;
 export function cumle(o, id, x) {
   const ad = id === 'o11' && o.cag ? o.cag === 1815 ? 'o11y' : 'o11e' : id, N = o.ek.sbn ||= {}, l = C[ad]; x.m = ['kış', 'kış', 'ilkbahar', 'ilkbahar', 'ilkbahar', 'yaz', 'yaz', 'yaz', 'sonbahar', 'sonbahar', 'sonbahar', 'kış'][o.tarih(o.gun).getUTCMonth()];
-  N[ad] ??= o.sans() * l.length | 0; for (let i = 0; i < l.length; i++) { const m = l[N[ad]++ % l.length](x); if (m && (!o.cag || !YENI.test(m) && !(o.cag === 1815 && E15.test(m)))) return m; } return l.map(f => f(x)).find(m => m);
+  N[ad] ??= o.sans() * l.length | 0; for (let i = 0; i < l.length; i++) { const m = l[N[ad]++ % l.length](x); if (m && (!o.eskiCag || !YENI.test(m) && !(o.cag === 1815 && E15.test(m)))) return m; } return l.map(f => f(x)).find(m => m);
 }

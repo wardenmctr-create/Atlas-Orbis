@@ -12,7 +12,7 @@ export const kriz = {
   krzBasla(t, i, ad) {
     const E = ek(this), L = this.C.filter(c => c.parca && c.usta < 0); if (E.a || !L.length) return null;
     if (t === 'salgin') {
-      if (i === undefined) { const top = L.reduce((s, c) => s + c.nufus, 0); let r = this.sans() * top; i = (L.find(c => (r -= c.nufus) < 0) || L[0]).i; } const s = this.sehirler(i), yer = s[Math.min(s.length - 1, this.sans() * (this.cag ? 1 : 4) | 0)]?.[0] || this.C[i].ad, tur = ['humması', 'öksürüğü', 'gribi', 'ateşi'][this.sans() * 4 | 0]; for (const c of this.C) delete c.sal;
+      if (i === undefined) { const top = L.reduce((s, c) => s + c.nufus, 0); let r = this.sans() * top; i = (L.find(c => (r -= c.nufus) < 0) || L[0]).i; } const s = this.sehirler(i), yer = s[Math.min(s.length - 1, this.sans() * (this.eskiCag ? 1 : 4) | 0)]?.[0] || this.C[i].ad, tur = ['humması', 'öksürüğü', 'gribi', 'ateşi'][this.sans() * 4 | 0]; for (const c of this.C) delete c.sal;
       E.a = { t, g: this.gun, i, ad: ad || `${yer} ${tur}`, asi: {}, bul: [], dal: 0 }; this.C[i].sal = { h: 2e-4, b: 0, t: 0, o: 0 }; this.yaz(sec(this, [`${ekli(yer, 'de')} doktorlar adını koyamadığı bir hastalıkla uğraşıyor. Hastaneler dolmaya başladı.`, `${ekli(yer, 'de')} bir mahalle kapatıldı. Hekimler hastalığın daha önce görülmediğini söylüyor.`, `${ekli(yer, 'den')} dönen bir gemide mürettebatın yarısı ateşler içinde bulundu.`, `${ekli(yer, 'de')} eczanelerin önünde kuyruk uzuyor. Kimse neyin yayıldığını bilmiyor.`]), 'kriz', [i]);
     } else {
       if (i === undefined) { const l = [...L].sort((a, b) => b.gsyh - a.gsyh).slice(0, 5); i = l[this.sans() * this.sans() * l.length | 0].i; } for (const c of this.C) delete c.bun;
@@ -20,7 +20,7 @@ export const kriz = {
       for (const c of L) c.bun = { g: this.gun + (c.i === i ? 0 : yan.has(c.i) ? 20 + this.sans() * 20 : 40 + this.sans() * 70) | 0, e: +(.55 + this.sans() * .45).toFixed(2), m: 0 }; this.C[i].bun.e = 1; E.a = { t, g: this.gun, i, ad: ad || `${this.tarih().getUTCFullYear()} buhranı` }; this.yaz(sec(this, [`${this.C[i].ad} borsası ${neden} bir günde değerinin üçte birini kaybetti. Komşu borsalar nefesini tuttu.`, `${ekli(this.C[i].ad, 'de')} tasarruf sahipleri bankalara koştu. Panik ${neden} başladı.`, `${ekli(this.C[i].ad, 'de')} işler ${neden} durdu. Alacaklılar komşu ülkelerin de kapısını çalıyor.`]), 'kriz', [i]);
     } this.C[i].istikrar -= 3; return E.a;
   },
-  asiVar() { return !this.cag || this.cag === 1938; },
+  asiVar() { return !this.cag || this.cag >= 1938; },
   /** ülkenin salgın hızı; savaşta ve sınır açıkken artar */
   salEtki(c) { const s = this.C[c].sal; return s ? 1 - Math.min(.25, s.h * 1.5) : 1; },
   bunDerin(c) { const q = this.C[c].bun; if (!q || this.krz()?.t !== 'buhran') return 0; const t = this.gun - q.g; return t <= 0 ? 0 : cl(t < 90 ? t / 90 : t < 300 ? 1 : 1 - (t - 300) / 330, 0, 1) * q.e * (1 - q.m); },
@@ -32,7 +32,7 @@ export const kriz = {
   krzBitir(m) { const E = ek(this), a = E.a; E.gec = a.t; E.son = this.gun + 800 + this.sans() * 700 | 0; E.a = null; for (const c of this.C) { delete c.krz; delete c.bun; delete c.sal; } this.yaz(m, 'baris', []); if (this.ben >= 0) (E.es ||= []).push({ ad: a.ad, t: a.t, g: a.g, s: this.gun, o: a.olu || 0 }); },
   salginAdim(a) {
     const L = this.C.filter(c => c.parca), N = L.reduce((s, c) => s + c.nufus, 0) || 1; let H = 0, D = 0; for (const c of L) if (c.sal) H += c.sal.h * c.nufus; H /= N; const yay = [];
-    const olum = (this.cag ? this.cag === 1938 ? .009 : .016 : .005);
+    const olum = (this.eskiCag ? this.cag === 1938 ? .009 : .016 : .005);
     for (const c of L) {
       let s = c.sal, gir = H * .004; for (const [k] of this.komsuUlkeler(c.i)) if (k >= 0 && this.C[k]?.sal) gir += this.C[k].sal.h * .006; if (this.savasta(c.i).length) gir *= 1.6; if (c.kap) gir *= .08; if (!s) { if (gir < 4e-6 || this.sans() > gir * 9000) continue; s = c.sal = { h: 1e-4, b: 0, t: 0, o: 0 }; yay.push(c); }
       if (c.i !== this.ben && !c.oyuncu) { const in_ = kd(c.k); s.t = s.h > .012 + in_ * .03 ? 2 : s.h > .002 + in_ * .01 ? 1 : s.h < .001 ? 0 : Math.min(s.t, 1); }

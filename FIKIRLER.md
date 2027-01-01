@@ -164,3 +164,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Gerçekçi büyüme hızları ve "ekonomi neden büyüyor" dökümü
 - [x] İç kararlar: bedelli, askerlik süresi, devletleştirme, özelleştirme, erken seçim
 - [x] Emirlerde asker sayısı ve tümen, kolordu ölçüleri; günlük kelimeler artık şehir sanılmıyor
+- [x] 1985 Soğuk Savaş senaryosu: NATO ve Varşova Paktı, iki Almanya, süren savaşlar, on iki tarihî karar
