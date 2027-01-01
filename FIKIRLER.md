@@ -153,7 +153,7 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Birlik işareti: yarı saydam siyah kare, bayrak, güç, türünün simgesi
 - [x] Ülke ve bölge alışkanlıkları (soğuk, sıcak, dağ, orman, bataklık, çöl...), savaşarak ve eğitimle kazanma
 - [x] Mevsimler
-- [ ] Haritada uydu görünümü, yarı saydam ülke rengi, göl ve nehirde daha saydam, çok soğuk yerlerde kar
-- [ ] Bulanıklık: daha çok netlik kademesi, kaydırırken yetişme
-- [ ] Akan nehirler, güneş vuran gerçekçi su
-- [ ] 3B harita, kamera açısı ayarı, küre
+- [x] Haritada uydu görünümü, yarı saydam ülke rengi, göl ve nehirde daha saydam, çok soğuk yerlerde kar
+- [x] Bulanıklık: daha çok netlik kademesi, kaydırırken yetişme
+- [x] Akan nehirler, güneş vuran gerçekçi su
+- [x] 3B harita, kamera açısı ayarı, küre

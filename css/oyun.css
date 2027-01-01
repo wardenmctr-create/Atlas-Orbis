@@ -13,7 +13,7 @@ button.ana{background:var(--vurgu);color:#fff}button.ana:active{background:#B52C
 input{min-height:44px;border:1.5px solid var(--cizgi);border-radius:8px;padding:6px 12px;background:var(--alan);width:100%;font-size:16px;user-select:text;-webkit-user-select:text}
 svg{width:22px;height:22px;fill:currentColor;display:block}svg.c{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 h1,h2,h3,p{margin:0}
-#harita{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#harita,#zemin{position:fixed;inset:0;width:100%;height:100%;touch-action:none}.aci{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:10px 0}.aci span,.aci input{grid-column:1/-1}.aci input{width:100%;min-height:44px;accent-color:#D93A26;margin:0}.aci small{color:var(--ikincil);font-size:14px}.aci small:last-child{text-align:right}#zemin{pointer-events:none;will-change:transform}
 #yukleme{position:fixed;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:var(--deniz);color:#fff}
 #yukleme h1,#giris h1{font-size:46px;line-height:1;font-weight:800;letter-spacing:-.01em}
 progress{width:min(260px,70vw);height:6px;accent-color:var(--vurgu)}
