@@ -1,5 +1,5 @@
 // İç siyaset: ordu, tüccar, halk ve aydınların gönlü, istekleri ve dört yılda bir güven oylaması. Yalnız oyuncunun ülkesinde işler.
-import { OLAYLAR } from './olaylar.js'; import { para, ekli } from './beyin.js';
+import { OLAYLAR } from './olaylar.js'; import { para, ekli } from './beyin.js'; import { REJIM } from './rejim.js';
 const cl = (v, a, b) => v < a ? a : v > b ? b : v, r0 = Math.round;
 /** ad, oydaki payı, 1815'teki adı, memnunken, küskünken */
 export const GRUP = {
@@ -32,6 +32,7 @@ export function gonulHedef(o, k) {
   if (k === 'tuccar') { ek('Kapalı çarşı ve sınırlar', (c.sal?.t === 2 ? -10 : 0) + (c.kap ? -5 : 0)); ek('Buhran', -r0(o.bunDerin(c.i) * 14)); ek('Vergi oranı', (24 - vg) * 1.5); ek('Ticaret anlaşmaları', Math.min(14, tic(o) * 2)); ek('Fabrikalar', Math.min(12, fab(o, 'fabrika') * 3)); ek('Uzayan savaş', -Math.min(14, uz / 30)); ek('Sana konan ambargolar', -Math.min(20, (c.amb || 0) * 60)); ek('Boş kasa', c.para < 0 ? -14 : 0); }
   if (k === 'halk') { ek('Karantina', c.sal?.t === 2 ? -9 : 0); ek('Salgında kayıplar', c.sal ? -Math.min(14, c.sal.h * 260) : 0); ek('İşsizlik', -r0(o.bunDerin(c.i) * 14)); if (c.kyk?.tahil) ek('Ekmek kıtlığı', -Math.min(25, (1 - c.kyk.tahil) * 90)); ek('Vergi oranı', (25 - vg) * 1.6); ek('Ülkenin huzuru', (c.istikrar - 62) * .4); ek('Uzayan savaş', -Math.min(22, uz / 22)); ek('Sefer birliği sayısı', -Math.min(10, Math.max(0, S.length - 1) * 5)); ek('Kazanılan cephe', du > 15 ? 5 : 0); }
   if (k === 'aydin') { ek('Üniversiteler', Math.min(16, fab(o, 'universite') * 6)); ek('Biten araştırmalar', Math.min(14, bitAr(o) * 1.5)); ek(c.arS ? 'Süren araştırma' : 'Boş laboratuvarlar', c.arS ? 5 : -6); ek('Açtığın savaşlar', -S.filter(s => s.saldirgan === c.i).length * 12); ek('Dünyadaki kötü ünün', -Math.min(14, o.C.filter(x => x.parca && x.usta < 0 && o.iliski(c.i, x.i) < -40).length * 1.2)); }
+  const rj = o.rejimi(c.i); ek(o.rejimAd(c.i), REJIM[rj][4][k] || 0);
   return { v: cl(l.reduce((s, x) => s + x[1], 52), 0, 100), neden: l.sort((a, b) => a[1] - b[1]) };
 }
 /** gönül alma: bedel (GSYH'nin binde kaçı), düğme, sonuç */
@@ -56,6 +57,7 @@ export const siyaset = {
       for (const k in GRUP) { const kot = g[k] < 25; if (kot && !y.son[k]) { y.son[k] = 1; this.yaz(`${grupAd(this, k)} sana sırtını döndü. ${GRUP[k][4]}.`, 'kriz', [this.ben]); } else if (!kot && g[k] > 36) delete y.son[k]; }
       if (!y.i && this.gun > 50 && this.gun - (y.ig ?? -40) > 90 && this.sans() < .55) { const l = Object.entries(ISTEK).filter(([id, x]) => id !== y.sonI && x[1](this)), ag = l.map(([, x]) => 110 - g[x[0]]); let z = ag.reduce((a, b) => a + b, 0) * this.sans(), i = 0; while (i < l.length - 1 && (z -= ag[i]) > 0) i++; if (l[i]) { const [id, x] = l[i]; y.i = { t: id, b: x[2](this), son: this.gun + 210 }; y.sonI = id; this.yaz(`${grupAd(this, x[0])} senden bir şey istiyor: ${x[3](this, y.i.b)}.`, 'olay', [this.ben]); } }
     }
+    if (!this.sandik()) { if (this.gun >= y.oy) y.oy = this.gun + 1461; return; }
     if (this.gun === y.oy - 90) this.yaz(`Üç ay sonra güven oylaması var. Şu anki tahmin %${r0(oyTahmin(this))}.`, 'olay', [this.ben]);
     if (this.gun >= y.oy) { const v = cl(oyTahmin(this) + (this.sans() - .5) * 8, 3, 97); y.oy = this.gun + 1461; y.sonOy = [this.gun, r0(v)]; this.siraya(v >= 50 ? 'oyKazan' : 'oyKaybet', { v: r0(v), k: Object.keys(GRUP).sort((a, b) => y.g[a] - y.g[b])[0] }); this.yaz(`Güven oylaması: %${r0(v)} evet. ${v >= 50 ? 'Yönetim yerinde kaldı.' : 'Meclis güvenini çekti.'}`, v >= 50 ? 'zafer' : 'kriz', [this.ben]); }
   }

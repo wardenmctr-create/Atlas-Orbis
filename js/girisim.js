@@ -26,6 +26,7 @@ export const GIRISIM = {
   maas: ['Maaş ve sosyal yardım', /\bmaas|asgari ucret|emekli|sosyal yardim|ikramiye|\bzam (yap|ver)|halka (para|yardim)|bedava|ucretsiz|issiz/, 3, 30, 1, { i: 7, e: -.3 }, 0, 'Para hesaplara yattı, pazarlar şenlendi.', ''],
   tarim: ['Tarım desteği', /\btarim|ciftci|bugday|hayvancilik|tohum|gubre/, 1.5, 270, .92, { e: .7, i: 3 }, 0, 'Hasat bereketli geçti, ekmek ucuzladı.', 'Destek geldi ama yağmur gelmedi.'],
   turizm: ['Turizm ve tanıtım', /turizm|turist|tanitim|reklam|dizi|film|muze/, 1, 240, .88, { e: .8, d: 3 }, 0, 'Turistler akın etti, herkes ülkeni konuşuyor.', 'Reklam filminde yanlış ülkenin plajı çıktı.'],
+  afet: ['Afete hazırlık', /deprem|\bafet|sel bask|itfaiye|yangin|kurtarma ekib/, 1.4, 260, .94, { i: 4, e: .3 }, 0, 'Binalar güçlendi, tatbikatta herkes masanın altına sığdı.', 'Deprem çantaları dağıtıldı, içinden düdük çıkmadı.'],
   spor: ['Spor ve şenlik', /festival|senlik|konser|olimpiyat|dunya kupasi|stadyum|\bstat|turnuva|\bspor|bayram|kutlama/, 1.5, 200, .92, { i: 5, d: 2 }, 0, 'Şenlik günlerce sürdü, kimse eve gitmedi.', 'Açılış töreninde elektrikler kesildi.'],
   doga: ['Doğa ve temizlik', /agac|orman|cevre|temizle|\bcop|iklim/, .8, 180, .96, { i: 3, d: 1 }, 0, 'Fidanlar dikildi, hava değişti.', 'Fidanlar ters dikilmiş.'],
   reform: ['Devlet reformu', /reform|yolsuzluk|anayasa|\bsecim|adalet|mahkeme|demokrasi|burokrasi/, .8, 240, .7, { i: 7, e: .6, d: 2 }, 0, 'Reform yürürlükte, işler hızlandı.', 'Reform komisyonu, komisyon kurulmasına karar verdi.'],
