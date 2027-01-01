@@ -38,7 +38,7 @@ export const kongre = {
     this.yaz(`${this.kngAdi()} için dört ay kaldı. Gündem: ${K.M.map(m => tasariAd(this, m)).join('; ')}.`, 'olay', [B, ...K.M.flatMap(m => [m.a, m.b]).filter(x => x >= 0)]);
   },
   kngOner(t, a) {
-    const K = kong(this), B = this.ben; if (!acikMi(this)) return [false, 'Gündem henüz açılmadı.']; if (K.onerdi) return [false, 'Bu toplantı için tasarını verdin.']; const m = { t, a, kim: B }; if (!TASARI[t]) return [false, 'Böyle bir tasarı yok.'];
+    const K = kong(this), B = this.ben; if (!acikMi(this)) return [false, `Gündem ${this.tarih(Math.max(this.gun, (K?.g ?? 480) - SURE)).toLocaleDateString('tr', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} günü açılacak, tasarını o zaman ver.`]; if (K.onerdi) return [false, 'Bu toplantı için tasarını verdin.']; const m = { t, a, kim: B }; if (!TASARI[t]) return [false, 'Böyle bir tasarı yok.'];
     if (t === 'ates') { const s = this.savaslar.find(s => s.saldirgan === a || s.kurban === a); if (!s || !this.var(s.saldirgan) || !this.var(s.kurban)) return [false, 'Bu ülke savaşta değil.']; m.s = s.id; m.a = s.saldirgan; m.b = s.kurban; } else if (t === 'bagimsiz') { const k = this.bagli(a).sort((x, y) => y.nufus - x.nufus)[0]; if (!k) return [false, 'Bu ülkenin bağlısı yok.']; m.a = k.i; m.b = a; } else if (t !== 'gumruk' && (!this.var(a) || a === B && t !== 'sergi')) return [false, 'Önce bir ülke seç.'];
     if (K.M.some(x => x.t === m.t && x.a === m.a)) return [false, 'Bu tasarı zaten gündemde.']; this.kngEkle(m); m.be = 1; K.onerdi = 1; if (t === 'silah' || t === 'ambargo') this.iliskiEkle(B, m.a, -12); if (t === 'bagimsiz') this.iliskiEkle(B, m.b, -12); return [true, `Tasarın gündemde: ${tasariAd(this, m)}.`];
   },
