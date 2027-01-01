@@ -122,4 +122,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] İç siyaset: ordu, tüccar, halk ve aydınların gönlü, istekleri, dört yılda bir güven oylaması ve yetkiler
 - [x] Dünya kongresi: iki yılda bir oylama, tasarı verme, üyeleri ikna etme; büyüyen oyuncuya karşı kararlar
 - [x] Doğal kaynaklar: haritada gerçek yerlerinde petrol, tahıl ve demir; dünya fiyatı, kıtlık, depo, üretimi kısma
+- [x] Dünya krizleri: ülkeden ülkeye yayılan salgın (karantina, sınır, aşı yarışı) ve zincirleme ekonomik buhran; 1817 kolerası ve 1918 gribi kendi tarihinde
 - [ ] Online (sunucu hesabı bekliyor)
