@@ -122,3 +122,4 @@ body.panelli #haberler div:not(:last-child){display:none}
 .kmM{padding:10px 12px;border-radius:8px;background:var(--ikincilZ,#F4C64E33);font-weight:600}
 .kut{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--cizgi)}.ktU{display:flex;justify-content:space-between;align-items:baseline}.ktU strong{font-size:22px}.kut p{margin:6px 0 10px}.ktI{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.ktB{display:grid;gap:6px;align-content:start;padding:10px;border-radius:10px;background:var(--ikincil-z,#8fa3a322)}.ktB b{line-height:1.15;border-left:4px solid #C4473A;padding-left:8px}.ktB1 b{border-color:#3F949A}.ktB span{display:flex;flex-wrap:wrap;gap:4px}.ktB small{font-size:14px}
 .ktB button{background:var(--kagit);border:1px solid var(--cizgi)}
+.ikili{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}#panelIc .rak+button{margin-top:0}
