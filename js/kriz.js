@@ -12,7 +12,7 @@ export const kriz = {
   krzBasla(t, i, ad) {
     const E = ek(this), L = this.C.filter(c => c.parca && c.usta < 0); if (E.a || !L.length) return null;
     if (t === 'salgin') {
-      if (i === undefined) { const top = L.reduce((s, c) => s + c.nufus, 0); let r = this.sans() * top; i = (L.find(c => (r -= c.nufus) < 0) || L[0]).i; } const s = this.sehirler(i), yer = s[Math.min(s.length - 1, this.sans() * 4 | 0)]?.[0] || this.C[i].ad, tur = ['humması', 'öksürüğü', 'gribi', 'ateşi'][this.sans() * 4 | 0]; for (const c of this.C) delete c.sal;
+      if (i === undefined) { const top = L.reduce((s, c) => s + c.nufus, 0); let r = this.sans() * top; i = (L.find(c => (r -= c.nufus) < 0) || L[0]).i; } const s = this.sehirler(i), yer = s[Math.min(s.length - 1, this.sans() * (this.cag ? 1 : 4) | 0)]?.[0] || this.C[i].ad, tur = ['humması', 'öksürüğü', 'gribi', 'ateşi'][this.sans() * 4 | 0]; for (const c of this.C) delete c.sal;
       E.a = { t, g: this.gun, i, ad: ad || `${yer} ${tur}`, asi: {}, bul: [], dal: 0 }; this.C[i].sal = { h: 2e-4, b: 0, t: 0, o: 0 }; this.yaz(sec(this, [`${ekli(yer, 'de')} doktorlar adını koyamadığı bir hastalıkla uğraşıyor. Hastaneler dolmaya başladı.`, `${ekli(yer, 'de')} bir mahalle kapatıldı. Hekimler hastalığın daha önce görülmediğini söylüyor.`, `${ekli(yer, 'den')} dönen bir gemide mürettebatın yarısı ateşler içinde bulundu.`, `${ekli(yer, 'de')} eczanelerin önünde kuyruk uzuyor. Kimse neyin yayıldığını bilmiyor.`]), 'kriz', [i]);
     } else {
       if (i === undefined) { const l = [...L].sort((a, b) => b.gsyh - a.gsyh).slice(0, 5); i = l[this.sans() * this.sans() * l.length | 0].i; } for (const c of this.C) delete c.bun;
