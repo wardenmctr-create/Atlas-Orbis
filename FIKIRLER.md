@@ -67,6 +67,8 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Basılı tut hızlı menü
 - [x] "Ne oldu?" düğmesi
 - [x] Danışman: üç karakter, sebepli tavsiye, soru sorma
+- [x] Kurmaylar: yazılan emir günlerce yürür (taktik, bölge, kukla devlet, tampon bölge, savunma, orduyu devralma, koşullu emir, haritayı değiştirme)
+- [x] Uzaktan sembol, yakından küçük 3D birlikler
 
 ## Ülkelerle
 - [ ] Görüldü intikamı ve senet
