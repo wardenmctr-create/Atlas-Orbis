@@ -1,9 +1,9 @@
 // Barış dönemini dolduran seçimli olaylar ve ülke hedefleri. Yalnız oyuncuya gelir. Kişi adı geçmez.
-const mil = (o, k) => o.C[o.ben].gsyh * .001 * k; // ülke büyüklüğüne göre para birimi
-const buy = (o, y) => { o.C[o.ben].buyume += y / 100 * .03; }; // y: uzun vadede GSYH'ye yaklaşık yüzde etkisi
-const ist = (o, d) => { const c = o.C[o.ben]; c.istikrar = Math.max(3, Math.min(100, c.istikrar + d)); };
-const par = (o, k) => { o.C[o.ben].para += mil(o, k); };
-const ilk = (o, u, d) => o.iliskiEkle(o.ben, u, d);
+export const mil = (o, k) => o.C[o.ben].gsyh * .001 * k; // ülke büyüklüğüne göre para birimi
+export const buy = (o, y) => { o.C[o.ben].buyume += y / 100 * .03; }; // y: uzun vadede GSYH'ye yaklaşık yüzde etkisi
+export const ist = (o, d) => { const c = o.C[o.ben]; c.istikrar = Math.max(3, Math.min(100, c.istikrar + d)); };
+export const par = (o, k) => { o.C[o.ben].para += mil(o, k); };
+export const ilk = (o, u, d) => o.iliskiEkle(o.ben, u, d);
 const sec = (o, l) => l.length ? l[o.sans() * l.length | 0] : null;
 const komsu = (o, f = () => true) => sec(o, [...new Set([...o.komsuUlkeler(o.ben).keys()].map(k => o.efendi(k)))].filter(k => k !== o.ben && o.var(k) && !o.savas(o.ben, k) && f(k)));
 const buyuk = (o, f = () => true) => sec(o, o.C.filter(c => c.parca && c.usta < 0 && c.i !== o.ben && !o.savas(o.ben, c.i) && f(c.i)).sort((a, b) => b.gsyh - a.gsyh).slice(0, 25).map(c => c.i));
