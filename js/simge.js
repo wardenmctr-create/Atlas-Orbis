@@ -83,7 +83,7 @@ export function birlikCiz(z, c, t) {
   for (const b of o.birlikler) {
     const biz = ben >= 0 && o.efendi(b.c) === ben, dus = D.has(b.c); if (!biz && !(dus ? v.s > 1.6 : v.s > (ben < 0 ? 4 : 4.6)) || v.s < .7) continue;
     let q = yer.get(b); if (!q || Math.abs(q[0] - b.x) > EN / 2 || z.anlik) yer.set(b, q = [b.x, b.y]); const dx = b.x - q[0], dy = b.y - q[1]; if (Math.abs(dx) + Math.abs(dy) > .004) { q[0] += dx * ks; q[1] += dy * ks; z.iste = 1; } else { q[0] = b.x; q[1] = b.y; }
-    const [x, y, , uz] = z.ekran(q[0], q[1]); if (uz > (biz || dus ? 3 : 1.7)) continue; if (!b.yol && !b.em && b.s !== 'deniz' && v.s > 11) q.k = 1; else q.k = 0; if (x < -60 || y < -60 || x > z.G + 60 || y > z.Y + 60) continue; l.push({ b, x, y: q.k ? y + 24 : y, biz, dus });
+    const [x, y, , uz] = z.ekran(q[0], q[1]); if (uz > (biz || dus ? 3 : 1.7) || z.kip === 2 && z.m.donuk(q[0], q[1]) < .42) continue; if (!b.yol && !b.em && b.s !== 'deniz' && v.s > 11) q.k = 1; else q.k = 0; if (x < -60 || y < -60 || x > z.G + 60 || y > z.Y + 60) continue; l.push({ b, x, y: q.k ? y + 24 : y, biz, dus });
   }
   const S = z.menzil && z.birSec && o.bir(z.birSec); if (S) { const [x, y] = z.ekran(S.x, S.y), e = z.ekran(S.x + 1, S.y)[0] - x, d = km(S.x, S.y, S.x + 1, S.y), dy = km(S.x, S.y, S.x, S.y + 1), r = z.menzil / d * e, R = z.menzil / dy * e; c.beginPath(); c.ellipse(x, y, r, R, 0, 0, 7); c.fillStyle = '#F4C64E1C'; c.fill(); c.strokeStyle = '#F4C64E'; c.lineWidth = 2.5; c.setLineDash([8, 6]); c.stroke(); c.setLineDash([]); }
   // üst üste gelen birlikler tek kümede toplanır
