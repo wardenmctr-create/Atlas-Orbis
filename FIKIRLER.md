@@ -161,3 +161,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Kürenin gece tarafı, koyu temada şehir ışıkları
 - [x] Savaşta cephe dumanı, top ışığı, işgal altındaki şehirde yangın
 - [x] Barış sekmesinde dünyadaki savaşlar, tek dokunuşla arabuluculuk
+- [x] Gerçekçi büyüme hızları ve "ekonomi neden büyüyor" dökümü
