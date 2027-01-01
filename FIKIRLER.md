@@ -118,4 +118,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Barış masasında şartlar: bağlılık, silahsızlanma, ittifaktan çıkma, ticaret imtiyazı (emirle de)
 - [x] Haritada yapılar: kale, fabrika, tersane, hava üssü, ikmal deposu, üniversite
 - [x] Ülkenin yolu: Fatih, Tüccar, Elçi, Bilgin, Kalkan; dörder basamak, kalıcı ödül
+- [x] Gazetede köşe yazısı, küçük ilanlar, hava durumu ve manşetin arka planı; savaş gerekçeleri ve dünya tepkileri çeşitlendi; "ülkesini kınadı" gibi yapay ekler düzeldi
 - [ ] Online (sunucu hesabı bekliyor)
