@@ -128,3 +128,4 @@ body.panelli #haberler div:not(:last-child){display:none}
 .kpM{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;min-height:38px;border-bottom:1px solid var(--cizgi);color:var(--ikincil);line-height:1.15}.kpM span{display:flex;align-items:center;gap:7px;min-width:0}.kpM span:last-child{justify-content:flex-end;text-align:right}.kpM .on{color:var(--murekkep);font-weight:700}
 @media (prefers-reduced-motion:reduce){.pnG,#pnO.uc{transition:none}}
 #soru .iki.tek{grid-template-columns:1fr;display:grid}
+.ndn{display:grid;grid-template-columns:38px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--cizgi);line-height:1.35}.ndn b{font-variant-numeric:tabular-nums}.ndn .art{color:var(--iyi)}.ndn .eks{color:var(--yaziV)}.ndn small{color:var(--ikincil);white-space:nowrap}

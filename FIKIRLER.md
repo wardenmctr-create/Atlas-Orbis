@@ -138,4 +138,6 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Atlas Kupası: iki yılda bir 16 ülkelik futbol turnuvası, penaltıları oyuncu atar ve kurtarır
 - [x] Ültimatom verme (blöf görülür), iki yıllık saldırmazlık anlaşması, iki ülkenin arasını bozma
 - [x] Emirde 30 yeni anlatım: ikmal kesme, üzerinden geçme, Türk devletleri, teslim çağrısı, garnizon, modernleşme
+- [x] Ülke sana neden böyle bakıyor: sebepler listesi ve emirle "Almanya bize neden kızgın?"
+- [x] Harf hatalı ülke adını tanıma, 40 yeni gündelik emir ve soru
 - [ ] Online (sunucu hesabı bekliyor)

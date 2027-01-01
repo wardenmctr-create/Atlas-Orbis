@@ -27,6 +27,7 @@ export const soz = {
   /** saldırmazlık: iki yıl, ateşkesle aynı kurala bağlıdır (bozan bütün dünyayı karşısına alır) */
   saldirmaz(c, u) {
     const U = this.C[u], r = this.iliski(c, u); if (this.savas(c, u)) return [false, `${ekli(U.ad, 'le')} savaştasın. Önce barış gerek.`]; if (this.muttefik(c, u)) return [false, `${U.ad} zaten müttefikin.`]; const k = this.kalan('b', c, u); if (k > 60) return [false, `${ekli(U.ad, 'le')} ${k} gün daha birbirinize saldıramazsınız.`]; const g = this.kalan('sm', c, u); if (g) return [false, `${U.ad} masadan yeni kalktı, ${g} gün sonra yine sor.`];
+    if (this.ek.ult?.some(q => q.u === u)) return [false, `Ültimatomun hâlâ masada. ${U.ad} "önce tehdidi geri çekin" dedi.`];
     const ist = -35 + (U.ordu * U.teknik > this.C[c].ordu * this.C[c].teknik * 1.5 ? 20 : 0) + (60 - this.sozGuv()) / 2; if (r < ist) { this.bekle.set(`sm${c},${u}`, this.gun + 90); return [false, `${U.ad} imzalamadı. İlişki en az ${Math.ceil(ist)} olmalı (şimdi ${Math.round(r)}).`]; }
     this.bekle.set(`b${c},${u}`, this.gun + 730); this.bekle.set(`b${u},${c}`, this.gun + 730); this.iliskiEkle(c, u, 6); this.yaz(`${this.C[c].ad} ile ${U.ad} saldırmazlık anlaşması imzaladı. İki yıl kimse sınırı geçmeyecek.`, 'iliski', [c, u]); return [true, `${ekli(U.ad, 'le')} iki yıllık saldırmazlık anlaşması imzalandı. Bozan, bütün dünyayı karşısına alır.`];
   },
