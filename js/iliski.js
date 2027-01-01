@@ -10,7 +10,9 @@ export function iliskiGunu(o) {
   if (o.gun % 2 === 0) olay(o); for (const c of o.C) if ((c.i === o.ben || c.oyuncu) && c.parca && c.usta < 0 && o.sans() < .055) olay(o, c); // oyuncunun çevresi daha hareketli
   for (const k of Object.keys(o.birlik)) { const [a, b] = k.split(',').map(Number), q = o.birlik[k]; if (!o.var(a) || !o.var(b)) { delete o.birlik[k]; continue; } if (q.ref && o.gun >= q.ref) referandum(o, a, b, q); else if (!q.ref && o.gun - q.t > 60 && o.gun % 30 === 0 && (q.p -= 3) <= 0) delete o.birlik[k]; }
 }
-function olay(o, ana) {
+/** Claude'un dünya gündemi: sırayla yaşanan, duruma özel gelişmeler */
+function gundem(o) { const q = o.ek.gundem; while (q?.length) { const x = q.shift(); if (!o.var(x.a) || !o.var(x.b) || o.savas(x.a, x.b) || o.gun - x.g > 400) continue; o.iliskiEkle(x.a, x.b, x.d); o.yaz(x.m, 'iliski', [x.a, x.b]); return true; } return false; }
+function olay(o, ana) { if (o.ek.gundem?.length && o.sans() < .22 && gundem(o)) return;
   const L = o.C.filter(c => c.parca && c.usta < 0), w = c => Math.sqrt(c.gsyh) + 2; let x = o.sans() * L.reduce((t, c) => t + w(c), 0), a = L[0]; if (ana) a = ana; else for (const c of L) if ((x -= w(c)) <= 0) { a = c; break; }
   const K = new Set([...o.komsuUlkeler(a.i).keys()].map(i => o.efendi(i))); for (const [k, v] of o.iliskiler) if (Math.abs(v) > 15) { const p = k / 4096 | 0, q = k % 4096; if (p === a.i) K.add(q); else if (q === a.i) K.add(p); }
   const l = [...K].filter(i => i !== a.i && o.var(i) && o.C[i].usta < 0 && !o.savas(a.i, i)); if (!l.length) return; const b = o.C[l[o.sans() * l.length | 0]], v = o.iliski(a.i, b.i), Da = o.dusmanlar(a.i), Db = o.dusmanlar(b.i);

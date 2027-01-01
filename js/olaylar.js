@@ -9,6 +9,8 @@ const komsu = (o, f = () => true) => sec(o, [...new Set([...o.komsuUlkeler(o.ben
 const buyuk = (o, f = () => true) => sec(o, o.C.filter(c => c.parca && c.usta < 0 && c.i !== o.ben && !o.savas(o.ben, c.i) && f(c.i)).sort((a, b) => b.gsyh - a.gsyh).slice(0, 25).map(c => c.i));
 const ad = (o, u) => o.C[u].ad;
 const bas = o => ({});
+/** olayın başlığı, metni, seçenekleri. Claude'un ülkeye özel yazdığı olay da aynı kalıba girer */
+export const olayi = e => e.id !== 'ozel' ? OLAYLAR[e.id] : { b: e.c.b, y: () => e.c.y, s: e.c.s.map(q => [q.a, q.i, o => { ist(o, q.t); buy(o, q.k); par(o, q.p); if (q.u >= 0 && q.u !== o.ben && o.var(q.u)) ilk(o, q.u, q.v); return q.m; }]) };
 export const OLAYLAR = {
   kirmizi: { b: 'Kırmızı çizgi aşıldı', k: () => null, y: (o, c) => `${o.C[c.a].ad}, koruyacağını söylediğin ${o.C[c.b].ad} ülkesine girdi. ${c.n > 1 ? `Bu ${c.n}. çizgin, herkes patlamış mısır alıyor.` : 'Bütün dünya sana bakıyor.'}`, s: [
     ['Sözünü tut', 'Saldırgana savaş açarsın, sözün dünyada ağır basar', (o, c) => { o.ek.guven = Math.min(1, o.guven() + .25); const s = o.savas(c.a, c.b); if (s && !o.taraf(o.ben, s)) { s[o.taraf(c.b, s)].push(o.ben); if (o.muttefik(o.ben, c.a)) o.ittifakBoz(o.ben, c.a, 1); o.iliskiEkle(o.ben, c.a, -70); o.iliskiEkle(o.ben, c.b, 25); } return `${o.C[o.ben].ad} sözünü tuttu, ${o.C[c.b].ad} için savaşa girdi.`; }],
