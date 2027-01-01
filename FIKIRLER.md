@@ -135,4 +135,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Dünya gerginliği: iki blok, blok krizleri, yumuşama konferansı, kırmızı telefon, dünya savaşı ve haritada bloklar
 - [x] Söz defteri: sohbette ya da düğmeyle verilen sözler, günü gelince denetim, güvenilirlik puanı
 - [x] Dosyasız müzik: barış, gerginlik, savaş ve 1815 valsi, o an bestelenir
+- [x] Atlas Kupası: iki yılda bir 16 ülkelik futbol turnuvası, penaltıları oyuncu atar ve kurtarır
 - [ ] Online (sunucu hesabı bekliyor)
