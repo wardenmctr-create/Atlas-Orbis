@@ -136,4 +136,6 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Söz defteri: sohbette ya da düğmeyle verilen sözler, günü gelince denetim, güvenilirlik puanı
 - [x] Dosyasız müzik: barış, gerginlik, savaş ve 1815 valsi, o an bestelenir
 - [x] Atlas Kupası: iki yılda bir 16 ülkelik futbol turnuvası, penaltıları oyuncu atar ve kurtarır
+- [x] Ültimatom verme (blöf görülür), iki yıllık saldırmazlık anlaşması, iki ülkenin arasını bozma
+- [x] Emirde 30 yeni anlatım: ikmal kesme, üzerinden geçme, Türk devletleri, teslim çağrısı, garnizon, modernleşme
 - [ ] Online (sunucu hesabı bekliyor)

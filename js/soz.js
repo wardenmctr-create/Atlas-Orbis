@@ -24,6 +24,18 @@ export const soz = {
     const e = this.sozOlmaz(i, t, u, n); if (e) return [false, e]; const q = { id: this.no++, i, t, g: this.gun, b: this.gun + SOZ[t][0] }; if (u >= 0) q.u = u; if (n) q.n = n; (this.ek.soz ||= []).push(q); const d = SOZ[t][1] * (.4 + this.sozGuv() / 100) * (t === 'para' ? Math.min(1.6, .5 + n / (this.C[i].gsyh * .002 + .01)) : 1); this.iliskiEkle(this.ben, i, d); unutma(this, i, `Oyuncu bize söz verdi: ${this.sozNe(q, 1)}. Son gün ${this.tarih(q.b).toLocaleDateString('tr', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.`);
     return [true, `${this.C[i].ad} sözünü deftere yazdı: ${this.sozNe(q)}. Süren ${SOZ[t][0]} gün.`, q];
   },
+  /** saldırmazlık: iki yıl, ateşkesle aynı kurala bağlıdır (bozan bütün dünyayı karşısına alır) */
+  saldirmaz(c, u) {
+    const U = this.C[u], r = this.iliski(c, u); if (this.savas(c, u)) return [false, `${ekli(U.ad, 'le')} savaştasın. Önce barış gerek.`]; if (this.muttefik(c, u)) return [false, `${U.ad} zaten müttefikin.`]; const k = this.kalan('b', c, u); if (k > 60) return [false, `${ekli(U.ad, 'le')} ${k} gün daha birbirinize saldıramazsınız.`]; const g = this.kalan('sm', c, u); if (g) return [false, `${U.ad} masadan yeni kalktı, ${g} gün sonra yine sor.`];
+    const ist = -35 + (U.ordu * U.teknik > this.C[c].ordu * this.C[c].teknik * 1.5 ? 20 : 0) + (60 - this.sozGuv()) / 2; if (r < ist) { this.bekle.set(`sm${c},${u}`, this.gun + 90); return [false, `${U.ad} imzalamadı. İlişki en az ${Math.ceil(ist)} olmalı (şimdi ${Math.round(r)}).`]; }
+    this.bekle.set(`b${c},${u}`, this.gun + 730); this.bekle.set(`b${u},${c}`, this.gun + 730); this.iliskiEkle(c, u, 6); this.yaz(`${this.C[c].ad} ile ${U.ad} saldırmazlık anlaşması imzaladı. İki yıl kimse sınırı geçmeyecek.`, 'iliski', [c, u]); return [true, `${ekli(U.ad, 'le')} iki yıllık saldırmazlık anlaşması imzalandı. Bozan, bütün dünyayı karşısına alır.`];
+  },
+  /** iki ülkenin arasını açma; yakalanırsan ikisi de bilir */
+  araBoz(c, a, b) {
+    const A = this.C[a], U = this.C[b], C = this.C[c], g = this.kalan('ab', c, a), u = C.gsyh * .0006; if (a === b || a === c || b === c) return [false, 'İki ayrı ülke adı yaz.']; if (g) return [false, `Ajanlar izlerini siliyor, ${g} gün sonra yeniden dene.`]; if (C.para < u) return [false, `Bu iş ${para(u)} ister, hazinen yetmiyor.`]; C.para -= u; this.bekle.set(`ab${c},${a}`, this.gun + 75);
+    if (this.sans() < .58 - (this.muttefik(a, b) ? .2 : 0)) { this.iliskiEkle(a, b, -22); this.yaz(`${ekli(A.ad, 'in')} gizli yazışması ${ekli(U.ad, 'de')} gazetelere düştü. Kimin sızdırdığı bilinmiyor.`, 'kriz', [a, b]); return [true, `Sahte belge yerine ulaştı. ${A.ad} ile ${ekli(U.ad, 'in')} arası 22 puan bozuldu (şimdi ${Math.round(this.iliski(a, b))}).`]; }
+    this.iliskiEkle(c, a, -14); this.iliskiEkle(c, b, -14); return [false, `Belgedeki mühür ters çıktı. ${A.ad} ve ${U.ad} senin işin olduğunu anladı, ikisiyle de aran bozuldu.`];
+  },
   sozOde(id) { const q = this.sozler().find(x => x.id === +id), B = this.C[this.ben]; if (!q || q.t !== 'para') return [false, 'Böyle bir borç yok.']; if (B.para < q.n) return [false, `Hazinede ${para(q.n)} yok.`]; B.para -= q.n; this.C[q.i].para += q.n; return [true, this.sozTut(q)]; },
   sozSil(q) { this.ek.soz = this.ek.soz.filter(x => x !== q); },
   sozTut(q) { this.sozSil(q); this.ek.guv = cl((this.ek.guv ?? 60) + 7, 0, 100); this.iliskiEkle(this.ben, q.i, 13); unutma(this, q.i, `Oyuncu sözünü tuttu: ${this.sozNe(q, 1)} demişti.`); this.ek.sozT = (this.ek.sozT || 0) + 1; if (this.ek.sozT >= 5) this.basar('soz'); return `Sözünü tuttun. ${ekli(this.C[q.i].ad, 'in')} sana bakışı değişti, güvenilirliğin %${this.sozGuv()}.`; },
