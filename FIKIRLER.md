@@ -125,4 +125,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Dünya krizleri: ülkeden ülkeye yayılan salgın (karantina, sınır, aşı yarışı) ve zincirleme ekonomik buhran; 1817 kolerası ve 1918 gribi kendi tarihinde
 - [x] Vekâlet savaşı: başkasının savaşına silah, para, gönüllü yollama; yakalanma, ültimatom, zafer payı; büyük ülkeler aynısını sana yapar
 - [x] Almanak: dünya güç sıralaması, yükseliş çizgisi, yıl yıl olaylar, Claude ile ülkenin hikâyesi
+- [x] Nüfuz yarışı: kültür, muhalefet, darbe ve savaşsız himaye; büyük ülkeler de oynar, senin ülkende de
 - [ ] Online (sunucu hesabı bekliyor)
