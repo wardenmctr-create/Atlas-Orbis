@@ -12,7 +12,7 @@ export const HUY = [['resmî', 'ölçülü ve resmî, ama satır arasında ne de
 export function huy(o, i) { let h = (o.ek.huy ??= o.sans() * 1e9 | 0); for (const c of o.C[i].k) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h = Math.imul(h ^ h >>> 15, 2246822519) >>> 0; h = (h ^ h >>> 13) >>> 0; return HUY[h % HUY.length]; }
 // ------------------------------------------------ hafıza: ülkelerin oyuncu hakkında aklında tuttukları
 export const hafiza = (o, i) => (o.ek.haf ||= {})[i] || [];
-export function unutma(o, i, m) { m = String(m || '').trim().slice(0, 200); if (!m) return; const H = o.ek.haf ||= {}, l = H[i] ||= []; if (l.some(x => x.m === m)) return; l.push({ g: o.gun, m }); if (l.length > 8) l.shift(); }
+export function unutma(o, i, m) { m = String(m || '').trim().slice(0, 400); if (!m) return; const H = o.ek.haf ||= {}, l = H[i] ||= []; if (l.some(x => x.m === m)) return; l.push({ g: o.gun, m }); if (l.length > 8) l.shift(); }
 // ------------------------------------------------ plan: ülkenin şu sıralar peşinde olduğu iş
 export const PLAN = { savas: 'hedefteki ülkeye savaş hazırlığı', baski: 'hedefteki ülkeye ambargo ve baskı', yakinlas: 'hedefteki ülkeyle yakınlaşma, ticaret, ittifak', silahlan: 'ordusunu büyütme', ekonomi: 'ekonomisini büyütme, savaştan uzak durma', savun: 'içine kapanma, savunma', taarruz: 'süren savaşta var gücüyle saldırma', bekle: 'süren savaşta savunmada kalıp düşmanı yıpratma', baris: 'süren savaştan anlaşarak çıkma' };
 export const plan = (o, i) => { const p = o.ek.plan?.[i]; return p && o.gun < p.son ? p : null; };
