@@ -28,7 +28,7 @@ export class Cizim {
   lod(s = this.v.s) { return s < .7 ? 4 : s < 2.2 ? 3 : s < 7 ? 2 : 1; }
   yenile() { this.kirli = true; }
   /** tema değişince taban ve kaba dünya yeniden boyanır */
-  temaDegis() { this.is = this.dis = this.dk = null; this.dunyaS = this.sonDunya = undefined; this.boyDegis = true; this.iste = 1; }
+  temaDegis() { this.is = this.dis = null; this.dkHazir = false; this.dunyaS = this.sonDunya = undefined; this.boyDegis = true; this.iste = 1; }
   kare(t) {
     if (this.ucus) { const u = this.ucus, k = Math.min(1, (t - u.t) / u.sure), e = k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k), s = Math.exp(Math.log(u.a.s) + (Math.log(u.s) - Math.log(u.a.s)) * e); if (k >= 0) this.git(u.a.x + (u.x - u.a.x) * e, u.a.y + (u.y - u.a.y) * e, s); if (k >= 1) this.ucus = null; }
     // taban küçük dilimler hâlinde arkada çizilir, bitince bir kerede öne alınır: harita çizilirken oyun takılmaz
@@ -36,15 +36,15 @@ export class Cizim {
     if (this.is) { const q = this.isV.s / v.s; if (this.boyDegis || q > 3 || q < .33) this.is = null; }
     if (!this.is && (!b || this.boyDegis || uzak || (dur && (b.s !== v.s || b.x !== v.x || b.y !== v.y)) || (this.kirli && t - (this.sonTaban || 0) > 350))) { this.boyDegis = false; this.kirli = false; this.is = this.tabanCiz(); }
     if (this.is) { const ge = Math.min(120, t - (this.sonT || t)), son = performance.now() + Math.max(dur ? 9 : 6, ge * (dur ? .5 : .35)); let r; do { r = this.is.next(); if (!r.done) this.ar.getImageData(0, 0, 1, 1); } while (!r.done && (!b || performance.now() < son)); if (r.done) { this.is = null; this.sonTaban = t; this.iste = 1; } }
-    else if (this.dis || this.dunyaS !== this.o.surum && dur && t - (this.sonTaban || 0) > 600 && t - (this.sonDunya || -1e5) > 15000) { this.dis ||= this.dunyaCiz(); const son = performance.now() + 7; let r; do r = this.dis.next(); while (!r.done && performance.now() < son); if (r.done) { this.dis = null; this.sonDunya = t; } }
+    else if (this.dis || !this.dkHazir || this.dunyaS !== this.o.surum && dur && t - (this.sonTaban || 0) > 600 && t - (this.sonDunya || -1e5) > 15000) { this.dis ||= this.dunyaCiz(); const son = performance.now() + (this.dkHazir ? 7 : 14); let r; do r = this.dis.next(); while (!r.done && performance.now() < son); if (r.done) { this.dis = null; this.sonDunya = t; } }
     this.sonT = t;
     if (!this.iste && !(this.canli && t - (this.sonKare || 0) > 48)) return; this.iste = 0; this.sonKare = t; const c = this.c, d = this.d, B = this.bv; if (!B) return; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = hRenk().deniz; c.fillRect(0, 0, this.t.width, this.t.height);
     const r = v.s / B.s, W = this.G * 1.5 * r, H = this.Y * 1.5 * r, x = (yak(B.x) - v.x) * v.s + this.G / 2 - W / 2, y = (B.y - v.y) * v.s + this.Y / 2 - H / 2; c.setTransform(d, 0, 0, d, 0, 0);
     if (this.dk && (x > 0 || y > 0 || x + W < this.G || y + H < this.Y)) for (const q of this.kopya(v, this.G)) c.drawImage(this.dk, -q.x * v.s + this.G / 2, -v.y * v.s + this.Y / 2, EN * v.s, BOY * v.s); // taban yetişmeyen kenarda kaba dünya görünür
     c.drawImage(this.taban, x, y, W, H); this.secimCiz(); if (this.sk) c.drawImage(this.sk, x, y, W, H); const asil = this.v; this.bk = []; this.canli = false; this.dusCache = this.o.ben >= 0 ? this.o.dusmanlar(this.o.ben) : null; for (const q of this.kopya(v, this.G)) { this.v = q; this.ustCiz(c, t); } this.v = asil;
   }
-  /** kaba dünya haritası: hızlı gezerken boşluk kalmasın */
-  *dunyaCiz() { const o = this.o, k = 1400 / EN; this.dunyaS = o.surum; if (!this.dk) { this.dk = document.createElement('canvas'); this.dk.width = 1400; this.dk.height = Math.round(BOY * k); } const c = this.dk.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.fillStyle = '#0F3A44'; c.fillRect(0, 0, EN, BOY); denizDoku(c, [0, 0, EN, BOY]); c.strokeStyle = '#12282E'; c.lineWidth = .6; for (const i of [...o.K.s.keys()]) { const P = o.K.yuzey(i, 4); c.fillStyle = o.C[i].renk; c.fill(P, 'evenodd'); c.stroke(P); yield; } yield* karaDoku(c, [0, 0, EN, BOY], 1); const ort = hRenk().ort; if (ort) { c.fillStyle = ort; c.fillRect(0, 0, EN, BOY); } }
+  /** kaba dünya haritası: hızlı gezerken boşluk kalmasın; arkada çizilir, bitince öne alınır */
+  *dunyaCiz() { const o = this.o, k = 1400 / EN; this.dunyaS = o.surum; const D = this.dkYan || document.createElement('canvas'); if (D.width !== 1400) { D.width = 1400; D.height = Math.round(BOY * k); } this.dkYan = null; const c = D.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.fillStyle = '#0F3A44'; c.fillRect(0, 0, EN, BOY); denizDoku(c, [0, 0, EN, BOY]); c.strokeStyle = '#12282E'; c.lineWidth = .6; for (const i of [...o.K.s.keys()]) { const P = o.K.yuzey(i, 4); c.fillStyle = o.C[i].renk; c.fill(P, 'evenodd'); c.stroke(P); yield; } yield* karaDoku(c, [0, 0, EN, BOY], 1); const ort = hRenk().ort; if (ort) { c.fillStyle = ort; c.fillRect(0, 0, EN, BOY); } this.dkYan = this.dk; this.dk = D; this.dkHazir = true; this.iste = 1; }
   /** seçim ve vurgu ayrı katmanda durur, yalnız değişince çizilir */
   secimCiz() {
     const v = this.bv, L = this.lod(v.s), vr = this.vurgu >= 0 && this.o.K.s.has(this.vurgu) ? this.vurgu : -1, k = this.secim.size ? this.secYol : null; if (vr < 0 && !this.secim.size) { this.sk = null; return; } if (this.sk && this.skV === v && this.skU === vr && k && this.skY === k) return; if (this.sk && this.skV === v && this.skU === vr && !this.secim.size && !this.skY) return;
