@@ -109,5 +109,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 
 ## Büyük işler
 - [x] 1914 senaryosu ve tarihî kararlar
-- [ ] 1938 senaryosu
+- [x] 1938 senaryosu
 - [ ] Online (sunucu hesabı bekliyor)

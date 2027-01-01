@@ -3,7 +3,7 @@ import { iliskiGunu, birlikDurum, birlikGorus, birlikEkle } from './iliski.js'; 
 import { kuvvet, km } from './kuvvet.js';
 import { strateji } from './strateji.js'; import { girisim, NATO } from './girisim.js'; import { dunya as dunyaKat } from './dunya.js'; import { ciz as cizKat } from './ciz.js'; import { kurmay, TAKTIK } from './kurmay.js';
 import { riskHesabi, savasHesabi, nukleer } from './risk.js'; import { planIs, plan, unutma } from './beyin.js';
-import { caga, cagOrdu, cagGunu, cagKur, BAG14 } from './tarih.js'; import { fikirler } from './fikir.js'; import { masa } from './masa.js'; import { ikiMi, ikiTeklif } from './ikili.js'; import { olaySec, hedefBak, olayi } from './olaylar.js';
+import { caga, cagOrdu, cagGunu, cagKur, cagi, CAG0 } from './tarih.js'; import { fikirler } from './fikir.js'; import { masa } from './masa.js'; import { ikiMi, ikiTeklif } from './ikili.js'; import { olaySec, hedefBak, olayi } from './olaylar.js';
 const KGA = 'RUS BLR KAZ KGZ TJK'.split(' ');
 const EK = [['TUR', 'AZE'], ['USA', 'JPN'], ['USA', 'KOR'], ['USA', 'PHL'], ['USA', 'AUS'], ['PRK', 'CHN'], ['TUR', 'CYN'], ['PAK', 'CHN'], ['GBR', 'IRL'], ['AUS', 'NZL']];
 const GERGIN = [['IND', 'PAK', -70], ['ARM', 'AZE', -65], ['PRK', 'KOR', -80], ['RUS', 'UKR', -85], ['ISR', 'IRN', -85], ['CHN', 'TWN', -65], ['GRC', 'TUR', -20], ['CYP', 'CYN', -45], ['SRB', 'KOS', -60], ['DZA', 'MAR', -50], ['ETH', 'ERI', -45], ['USA', 'IRN', -65], ['USA', 'PRK', -70], ['IND', 'CHN', -35], ['VEN', 'GUY', -45], ['ISR', 'PSX', -80], ['USA', 'RUS', -55], ['GBR', 'RUS', -50], ['FRA', 'RUS', -42], ['DEU', 'RUS', -42], ['POL', 'RUS', -60], ['LTU', 'RUS', -55], ['LVA', 'RUS', -55], ['EST', 'RUS', -55], ['ROU', 'RUS', -42], ['UKR', 'BLR', -50], ['POL', 'BLR', -50], ['USA', 'BLR', -40], ['USA', 'CHN', -38], ['JPN', 'CHN', -30]];
@@ -41,7 +41,7 @@ export class Oyun {
   /** seçimin Türkçe adı: ilin çoğunu kapsıyorsa il, değilse içindeki en büyük şehir, o da yoksa ilin kırsalı */
   yerAdi(ps) { const h = this.h, m = h.meta; if (!this.ilAlan) { this.ilAlan = new Map(); for (let p = 0; p < h.N0; p++) { const k = m.il[p]; this.ilAlan.set(k, (this.ilAlan.get(k) || 0) + m.alan[p]); } this.sehirP = new Map(); for (const s of m.sehirler) { const e = this.sehirP.get(s[5]); if (!e || e[3] < s[3]) this.sehirP.set(s[5], s); } }
     const il = new Map(); let sehir = null, kok = -1; for (const p of ps) { const k = h.kok[p]; kok = k; il.set(m.il[k], (il.get(m.il[k]) || 0) + h.alan[p]); const s = this.sehirP.get(k); if (s && (!sehir || s[3] > sehir[3])) sehir = s; } if (kok < 0) return ''; const [i, a] = [...il].sort((x, y) => y[1] - x[1])[0], ad = (m.iller[i] || '').replace(/ ili$/i, ''); if (il.size === 1 && ad && a > this.ilAlan.get(i) * .6) return ad; if (sehir) return sehir[0]; return this.C[h.ulke[kok]]?.k === 'TUR' || !ad ? m.ad[kok] : ad + ' kırsalı'; }
-  tarih(g = this.gun) { return this.cag ? new Date(Date.UTC(1914, 5, 27 + g)) : new Date(Date.UTC(2027, 0, 1 + g)); }
+  tarih(g = this.gun) { return this.cag ? new Date(Date.UTC(CAG0[this.cag][0], CAG0[this.cag][1], CAG0[this.cag][2] + g)) : new Date(Date.UTC(2027, 0, 1 + g)); }
   kga(C) { return !this.cag && KGA.includes(C.k); }
   ik(a, b) { return a < b ? a * 4096 + b : b * 4096 + a; }
   // --- ülke özetleri
@@ -80,7 +80,7 @@ export class Oyun {
   /** yardıma koşacak ülke de önce kendi hâline ve saldırganın gücüne bakar */
   katilma(c, a, madde5) { let k = 1; if (c.istikrar < 45) k *= .5; if (c.para <= 0) k *= .6; if (!madde5 && nukleer(this.C[a]) && !nukleer(c)) k *= .55; if (!madde5 && c.ordu * 12 < this.C[a].ordu && this.komsuUlkeler(c.i).has(a)) k *= .5; return k; }
   adlar(l) { return l.slice(0, 3).map(c => c.ad).join(', ') + (l.length > 3 ? ` ve ${l.length - 3} ülke daha` : ''); }
-  bag(b, c) { return (this.cag ? BAG14 : BAG)[this.C[b].k]?.[this.C[c].k] || 0; }
+  bag(b, c) { return (this.cag ? cagi(this).BAG : BAG)[this.C[b].k]?.[this.C[c].k] || 0; }
   /** a, b'ye saldırırsa c'nin savaşa girme olasılığı. Aynı ittifakın içinde yalnız çok yakın dostlar savaşı göze alır */
   savasaGirer(a, b, c, ic = this.muttefik(a, b)) { const C = this.C[c]; if (!C.parca || C.usta >= 0 || c === a || c === b) return 0; const w = this.bag(b, c), mt = this.muttefik(b, c), nato = this.natoda(this.C[b]) && this.natoda(C); let p = ic || this.muttefik(a, c) ? w : mt ? Math.max(w, nato ? .8 : this.kga(this.C[b]) && this.kga(C) ? .15 : .6) : w; if (c !== this.ben) { if (this.savasta(c).length) p *= .3; if (this.C[a].k === 'USA') p *= .4; } return p; }
   /** savaş dışı bir ülkenin saldırgana tepkisi: 20 üstü kınar, 30 üstü yardım eder, 38 üstü ambargo koyar */

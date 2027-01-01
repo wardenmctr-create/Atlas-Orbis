@@ -1,7 +1,8 @@
-import { sade, cag } from './komut.js'; import { ARASTIR } from './strateji.js'; import { BIRIM } from './kuvvet.js';
-// Çağlar: 1914 senaryosunun ülkeleri, orduları ve olay akışı. Sayılar yaklaşıktır; sınırlar veri/1914.json dosyasından gelir.
+import { sade, cag } from './komut.js'; import { ARASTIR } from './strateji.js'; import { BIRIM } from './kuvvet.js'; import { TABLO38, USTA38, HUR38, MIT38, ILG38, BAG38, AR38, TAK38, TAKIL38, NOT38, bas38, gun38 } from './cag38.js';
+// Çağlar: 1914 ve 1938 (cag38.js). 1914 senaryosunun ülkeleri, orduları ve olay akışı. Sayılar yaklaşıktır; sınırlar veri/1914.json dosyasından gelir.
 // kod: ad, bayrak, bağlı olduğu ülke, nüfus (milyon), ekonomi (bugünkü milyar $ ölçeğinde), asker (bin), topçu, uçak, gemi, denizaltı
-const U = `RUS Rusya İmparatorluğu|ru||164|1850|1300|6500|240|50|25
+const ac = m => m.split('\n').map(s => { const [a, b, u, ...n] = s.split('|'), i = a.indexOf(' '); return [a.slice(0, i), a.slice(i + 1), b, u, ...n.map(Number)]; }), ciftler = m => m.split('|').map(s => { const [a, b, v] = s.split(' '); return v === undefined ? [a, b] : [a, b, +v]; });
+const U = ac(`RUS Rusya İmparatorluğu|ru||164|1850|1300|6500|240|50|25
 DEU Alman İmparatorluğu|h-german-empire||67|1900|800|7000|230|85|28
 AUT Avusturya-Macaristan|h-austria-hungary||52|800|450|2600|60|30|6
 FRA Fransa|fr||40|1150|740|4500|140|60|50
@@ -92,7 +93,7 @@ CYP Kıbrıs|gb|GBR|.28|3|.5|0|0|0|0
 PNG Yeni Gine|gb|GBR|.8|3|.5|0|0|0|0
 KWT Kuveyt|gb|GBR|.04|.5|.3|0|0|0|0
 QAT Katar|gb|GBR|.03|.3|.2|0|0|0|0
-GNQ İspanyol Ginesi|es|ESP|.2|1|.3|0|0|0|0`.split('\n').map(s => { const [a, b, u, ...n] = s.split('|'), i = a.indexOf(' '); return [a.slice(0, i), a.slice(i + 1), b, u, ...n.map(Number)]; });
+GNQ İspanyol Ginesi|es|ESP|.2|1|.3|0|0|0|0`);
 const USTA = { NCL: 'FRA', WLF: 'FRA', PYF: 'FRA', DJI: 'FRA', COM: 'FRA', VUT: 'FRA', CPV: 'PRT', STP: 'PRT', MAC: 'PRT', ABW: 'NLD', CUW: 'NLD', SXM: 'NLD', FRO: 'DNK', VIR: 'DNK', ALD: 'RUS', ASM: 'USA', GUM: 'USA', MNP: 'DEU', PLW: 'DEU', FSM: 'DEU', MHL: 'DEU', NRU: 'DEU', USG: 'USA', UMI: 'USA' }, HUR = new Set('DOM HTI NIC CRI PAN GTM HND SLV BTN'.split(' '));
 const MIT = 'FRA RUS|FRA GBR|GBR RUS|RUS SRB|SRB MNE|DEU AUT|GBR JPN|GBR PRT|GBR BEL|SRB GRC'.split('|').map(s => s.split(' '));
 const ILG = 'AUT SRB -82|DEU FRA -72|RUS TUR -58|GRC TUR -48|BGR SRB -60|BGR GRC -48|BGR ROU -42|BGR TUR -15|AUT RUS -52|DEU RUS -42|DEU GBR -38|AUT FRA -30|AUT GBR -12|ITA AUT -28|ITA TUR -38|ITA DEU 15|DEU TUR 46|AUT TUR 30|AUT BGR 32|DEU BGR 28|GBR TUR -12|FRA TUR -5|CHN JPN -35|RUS JPN -10|USA MEX -40|USA GBR 30|USA FRA 30|ROU AUT -8|ROU DEU 20|ROU RUS 8|ALB SRB -45|ALB GRC -35|ALB MNE -35|MNE AUT -45|MNE RUS 50|DEU BEL -12|DEU LUX 5|FRA BEL 45|FRA ITA 5|GBR ITA 15|TUR SAU -25|CHL PER -35|BOL CHL -30|KGZ CHN -35|MNG CHN -35|MNG RUS 40|IRN RUS -25|IRN TUR 0|ETH ITA -30|SWE DEU 30|SWE RUS -25|ESP FRA 15|ARG CHL -10|GRC GBR 30|GRC FRA 25'.split('|').map(s => { const [a, b, v] = s.split(' '); return [a, b, +v]; });
@@ -103,28 +104,34 @@ export const AR14 = { zirh: ['Siper harbi', 'Kara birliklerin %6 daha güçlü s
 const TAK14 = { TUR: ['osmanli', 'osmanli devleti'], AUT: ['avusturya macaristan', 'macaristan'], IND: ['hindistan'], THA: ['siyam'], ETH: ['habesistan'], IRN: ['kacar'], RUS: ['carlik'], DEU: ['almanlar'] }, TAKIL = { KGZ: ['tibet'], SAU: ['necid'] };
 const AR0 = JSON.stringify(ARASTIR), BR0 = Object.fromEntries(Object.entries(BIRIM).map(([k, b]) => [k, [b.ad, b.kisa]]));
 /** çağa göre araştırma ve araç adları; yeni oyun ve yüklenen kayıt için */
+const CAG = { 1914: { U, USTA, HUR, MIT, ILG, BAG: BAG14, AR: AR14, TAK: TAK14, TAKIL, TZ: ['KGZ', 'SAU', 'TZA', 'SEN', 'COG', 'IND'], BAS: [['TUR', /^İstanbul/], ['RUS', /petersburg/i], ['IND', /^Kalküta/]] }, 1938: { U: ac(TABLO38), USTA: USTA38, HUR: new Set(HUR38.split(' ')), MIT: ciftler(MIT38), ILG: ciftler(ILG38), BAG: BAG38, AR: AR38, TAK: TAK38, TAKIL: TAKIL38, TZ: ['KGZ', 'PRK', 'SEN', 'COG', 'ARE', 'ISR', 'IND'], BAS: [['CHN', /^Çongçing|^Chongqing/], ['IND', /^Yeni Delhi|^Delhi/]] } };
+export const cagi = o => CAG[o.cag] || CAG[1914], CAG0 = { 1914: [1914, 5, 27], 1938: [1938, 10, 14] };
+/** bir ülkenin çağındaki gücü ve adı; yeni oyun ve yüklenen kayıt için */
 export function cagKur(o) {
   Object.assign(ARASTIR, JSON.parse(AR0)); for (const k in BR0) [BIRIM[k].ad, BIRIM[k].kisa] = BR0[k]; cag.not = ''; if (!o.cag) return;
-  for (const k in AR14) { ARASTIR[k][0] = AR14[k][0]; if (AR14[k][1]) ARASTIR[k][5] = AR14[k][1]; } BIRIM.ucak.ad = 'Çift kanatlı uçak'; BIRIM.ucak.kisa = 'uçak'; BIRIM.topcu.ad = 'Top'; BIRIM.gemi.ad = 'Zırhlı ve kruvazör';
+  const AR = cagi(o).AR; for (const k in AR) { ARASTIR[k][0] = AR[k][0]; if (AR[k][1]) ARASTIR[k][5] = AR[k][1]; }
+  if (o.cag === 1938) { BIRIM.ucak.ad = 'Pervaneli savaş uçağı'; BIRIM.hss.ad = 'Uçaksavar topu'; BIRIM.hss.kisa = 'uçaksavar bataryası'; cag.not = NOT38; return; }
+  BIRIM.ucak.ad = 'Çift kanatlı uçak'; BIRIM.ucak.kisa = 'uçak'; BIRIM.topcu.ad = 'Top'; BIRIM.gemi.ad = 'Zırhlı ve kruvazör';
   cag.not = 'ÖNEMLİ: Bu oyun 1914 senaryosunda, Haziran 1914\'te başlıyor. Ülkeler o günün devletleridir (Osmanlı, Avusturya-Macaristan, Alman İmparatorluğu gibi). Bugünün teknolojisi, kurumları ve ülkeleri (NATO, AB, internet, nükleer silah, füze, SİHA) yoktur ve ağza alınmaz; haberler telgrafla, yolculuk trenle ve gemiyle olur. Para tutarları oyunun bugünkü dolar ölçeğindedir. Gerçek kişilerin adını kullanma.';
 }
 /** Oyun kurulurken çağrılır: sahipleri, nüfusu, ekonomiyi ve orduları 1914'e çevirir */
 export function caga(o, d) {
-  const h = o.h, ix = o.ix, R = d.sahip; let p = 0; for (let i = 0; i < R.length; i += 2) for (let k = 0, c = ix.get(d.kod[R[i]]); k < R[i + 1]; k++) o.sahip[p++] = c; o.hakim.set(o.sahip); o.asil.set(o.sahip);
+  const { U, USTA, HUR, TAK, TAKIL, TZ, BAS } = cagi(o), h = o.h, ix = o.ix, R = d.sahip; let p = 0; for (let i = 0; i < R.length; i += 2) for (let k = 0, c = ix.get(d.kod[R[i]]); k < R[i + 1]; k++) o.sahip[p++] = c; o.hakim.set(o.sahip); o.asil.set(o.sahip);
   const T = new Map(U.map(u => [ix.get(u[0]), u])), n = o.C.length, N = new Float64Array(n), E = new Float64Array(n); for (let q = 0; q < h.n; q++) { const c = o.sahip[q]; N[c] += h.nufus[q]; E[c] += o.eko[q]; }
   for (let q = 0; q < h.n; q++) { const c = o.sahip[q], t = T.get(c), y = h.nufus[q]; if (t) { const pay = N[c] ? y / N[c] : 0; h.nufus[q] = t[4] * 1e6 * pay; o.eko[q] = t[5] * (.75 * pay + .25 * (E[c] ? o.eko[q] / E[c] : pay)); } else { h.nufus[q] = y * .2; o.eko[q] = y * .2 / 1e6 * 4; } }
   const en = new Map(); for (const s of h.meta.sehirler) { const c = o.sahip[s[5]], e = en.get(c); if (!e || s[3] > e[3]) en.set(c, s); }
-  for (const c of o.C) { const t = T.get(c.i); c.eski = 1; if (t) { if (!['KGZ', 'SAU', 'TZA', 'SEN', 'COG', 'IND'].includes(c.k)) c.tak = [sade(c.ad), ...(TAK14[c.k] || [])]; c.ad = t[1]; c.bayrak = t[2]; c.usta = t[3] ? ix.get(t[3]) : -1; if (TAKIL[c.k]) c.tak = TAKIL[c.k]; c.t14 = t.slice(6); } else if (!HUR.has(c.k)) { const u = USTA[c.k] || 'GBR'; c.usta = ix.get(u); c.bayrak = T.get(c.usta)[2]; } if (c.i === c.usta) c.usta = -1; if (c.baskent < 0 || o.sahip[c.baskent] !== c.i) c.baskent = en.get(c.i)?.[5] ?? -1; }
-  for (const [k, ad] of [['TUR', 'İstanbul'], ['RUS', 'Saint Petersburg'], ['IND', 'Kalküta']]) { const s = h.meta.sehirler.filter(s => s[0] === ad || k === 'RUS' && /petersburg/i.test(s[0])).sort((a, b) => b[3] - a[3])[0]; if (s && o.sahip[s[5]] === ix.get(k)) o.C[ix.get(k)].baskent = s[5]; }
+  for (const c of o.C) { const t = T.get(c.i); c.eski = 1; if (t) { if (!TZ.includes(c.k)) c.tak = [sade(c.ad), ...(TAK[c.k] || [])]; c.ad = t[1]; c.bayrak = t[2]; c.usta = t[3] ? ix.get(t[3]) : -1; if (TAKIL[c.k]) c.tak = TAKIL[c.k]; c.t14 = t.slice(6); } else if (!HUR.has(c.k)) { const u = USTA[c.k] || 'GBR'; c.usta = ix.get(u); c.bayrak = T.get(c.usta)[2]; } if (c.i === c.usta) c.usta = -1; if (c.baskent < 0 || o.sahip[c.baskent] !== c.i) c.baskent = en.get(c.i)?.[5] ?? -1; }
+  for (const [k, r] of BAS) { const s = h.meta.sehirler.filter(s => r.test(s[0]) && o.sahip[s[5]] === ix.get(k)).sort((a, b) => b[3] - a[3])[0]; if (s) o.C[ix.get(k)].baskent = s[5]; }
 }
 /** ordular ve ilişkiler: ozetle() sonrası */
 export function cagOrdu(o) {
   for (const c of o.C) { const t = c.t14, b = Math.pow(c.nufus / 1e6, .62) * 8 || 1; c.ordu = t ? t[0] : Math.min(4, c.nufus / 1e6 * 1.5); c.guc = c.ordu / b; c.donanma = c.kiyi && t ? (t[3] + t[4]) * 3 : 0; c.rezerv = c.nufus / 1000 * .014; }
-  const i = k => o.ix.get(k); for (const [a, b] of MIT) o.ittifakKur(i(a), i(b), 1); for (const [a, b, v] of ILG) o.iliskiler.set(o.ik(i(a), i(b)), v);
+  const { MIT, ILG } = cagi(o), i = k => o.ix.get(k); for (const [a, b] of MIT) o.ittifakKur(i(a), i(b), 1); for (const [a, b, v] of ILG) o.iliskiler.set(o.ik(i(a), i(b)), v); if (o.cag === 1938) bas38(o);
 }
 /** 1914 yazının akışı; oyuncunun ülkesi kendi kararını verir */
 export function cagGunu(o) {
   const g = o.gun, i = k => o.ix.get(k), A = i('AUT'), S = i('SRB'), D = i('DEU'), F = i('FRA'), R = i('RUS'), B = i('BEL'), G = i('GBR'), T = i('TUR'), J = i('JPN'), sv = (a, b) => o.savas(a, b), serbest = a => a !== o.ben && o.var(a) && o.C[a].usta < 0, boy = (a, y, k) => { if (!o.var(a) || o.C[a].usta >= 0) return; if (a !== o.ben) { if (k !== undefined && o.muttefik(a, k)) o.ittifakBoz(a, k, 1); return o.katil(a, y, k); } const s = o.savas(y, k); if (!s || o.taraf(a, s) || o.savasta(a).length || o.teklifler.some(t => t.savas === s.id)) return; o.teklifler.push({ tur: 'cagri', kimden: y, savas: s.id, g, ic: o.muttefik(a, k) ? 1 : 0 }); o.bildir('teklif'); };
+  if (o.cag === 1938) return gun38(o, boy);
   if (g === 1) o.yaz('Saraybosna\'da Avusturya-Macaristan veliahtı suikastla öldürüldü. Viyana, Sırbistan\'ı suçluyor.', 'kriz', [A, S]);
   if (g === 25 && o.var(A) && o.var(S)) o.yaz('Viyana, Belgrad\'a 48 saatlik ültimatom verdi.', 'kriz', [A, S]);
   if (g === 30 && serbest(A) && o.var(S) && !sv(A, S)) o.savasAc(A, S, 'Saraybosna suikastını gerekçe göstererek');
