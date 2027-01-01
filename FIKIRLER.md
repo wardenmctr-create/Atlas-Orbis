@@ -70,6 +70,12 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Kurmaylar: yazılan emir günlerce yürür (taktik, bölge, kukla devlet, tampon bölge, savunma, orduyu devralma, koşullu emir, haritayı değiştirme)
 - [x] Uzaktan sembol, yakından küçük 3D birlikler
 
+## Arkadaşların istekleri
+- [x] Envanter karşılaştırması ve kayıp raporu
+- [x] Dağ ve deniz dokusu
+- [x] Kavisli ülke adları
+- [x] Başka tarihler (1914)
+
 ## Ülkelerle
 - [ ] Görüldü intikamı ve senet
 - [ ] Uydurma ülkenin hayatı ve Kebapistan isyanı
