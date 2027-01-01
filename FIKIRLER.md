@@ -157,3 +157,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Bulanıklık: daha çok netlik kademesi, kaydırırken yetişme
 - [x] Akan nehirler, güneş vuran gerçekçi su
 - [x] 3B harita, kamera açısı ayarı, küre
+- [x] Deniz, göl, nehir, dağ ve çöl adları; eksik büyük göller
