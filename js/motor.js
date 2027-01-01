@@ -36,7 +36,7 @@ void main() {
   float yak = clamp(log2(uK.x) / 5., 0., 1.), tane = mix(n1.b, n2.b, gec) - .5, ince = mix(n2.a, n3.a, gec) - .5; if (uDoku < .5) { sat = vec3(.86, .88, .84); kb = 0.; tane = 0.; ince = 0.; }
   sat = pow(sat, vec3(.86)) * 1.12; sat *= 1. + tane * (.18 + .5 * yak) + ince * .3 * yak; float par = dot(sat, vec3(.3, .55, .15));
   float a = p.a, kara = smoothstep(.5, .62, a), cizgi = smoothstep(.72, .9, a);
-  vec3 ulke = p.rgb * mix(mix(.72, 1.02, clamp(par * 1.35, 0., 1.)), 1., cizgi); vec3 zem = sat * (1. - a) + ulke;
+  vec3 saf = p.rgb / max(a, .01); saf = clamp(mix(vec3(dot(saf, vec3(.3, .55, .15))), saf, mix(1.45, 1., cizgi)), 0., 1.) * mix(mix(.74, 1.05, clamp(par * 1.35, 0., 1.)), 1., cizgi); vec3 zem = mix(sat, saf, mix(min(1., a * 1.14), a, cizgi));
   float gol = clamp(kb * 2., -.75, .6) * mix(1.05, .2, smoothstep(.3, .85, yak)) + tane * .12 * yak; zem *= 1. + gol * (gol > 0. ? .62 : .95) * (1. - cizgi * .7);
   // ---- kar: enlem, mevsim ve yükselti
   float yu = enlem < 0. ? -1. : 1., km = vH > 0. ? vH : texture(uYuk, d).r; km *= 255. * .034; float ort = 27. - .0075 * ae * ae - km * 5.6, tem = ort - .19 * ae * uG.y * yu + tane * 9. + ince * 3.;
@@ -48,9 +48,9 @@ void main() {
   vec2 g1 = mix(gur(uO1, vec2(1.), vec2(t * .011, t * .006)).rg, gur(uO2, vec2(1.), vec2(t * .011, t * .006)).rg, gec) - .5, g2 = mix(gur(uO2, vec2(1.), vec2(-t * .015, t * .012)).rg, gur(uO3, vec2(1.), vec2(-t * .015, t * .012)).rg, gec) - .5, g3 = mix(gur(uO0, vec2(1.), vec2(t * .004, -t * .005)).rg, gur(uO1, vec2(1.), vec2(t * .004, -t * .005)).rg, gec) - .5;
   float cos0 = uE.z > .5 ? clamp(length(vP) / (uK.y * 6.), 0., 1.) : 0.; vec3 N = normalize(vec3((g1 * 1.1 + g2 * .9 + g3 * 1.2) * mix(.55, .2, cos0), 1.));
   vec3 goz = normalize(vec3(0., uK.y * uK.w, uK.y * uK.z) - vP), yon = vec3(0., 0., 1.); if (uE.z > 1.5) { vec3 m = vec3(vP.xy, vP.z + uK.x * ${(EN / TAU).toFixed(4)}); yon = normalize(m); N = normalize(N.x * normalize(cross(vec3(0., 1., .001), yon)) + N.y * vec3(0., 1., 0.) + yon); }
-  vec3 H = normalize(goz + uGun); float par1 = max(dot(N, H), 0.), isil = pow(par1, 900.) * 1.3 + pow(par1, 90.) * .1, fr = .03 + .5 * pow(1. - max(dot(N, goz), 0.), 4.), yans = pow(max(dot(yon, H), 0.), 26.);
+  vec3 H = normalize(goz + uGun); float par1 = max(dot(N, H), 0.), isil = pow(par1, 260.) * .5 + pow(par1, 60.) * .16, fr = .03 + .5 * pow(1. - max(dot(N, goz), 0.), 4.), yans = pow(max(dot(yon, H), 0.), 26.);
   vec3 su = mix(vec3(.012, .1, .17), vec3(.05, .36, .43), sig * sig * .8 + sig * .2); su = mix(su, vec3(.06, .3, .38), gol_ * .7); su *= .92 + .22 * (mix(n1.b, n2.b, gec) - .5) + .9 * dot(N.xy, vec2(-.5, -.6)) * (uE.z > 1.5 ? 0. : 1.);
-  su = mix(su, uGok * .9, fr) + vec3(.1, .16, .17) * yans + vec3(1., .95, .8) * isil * (.25 + yans);
+  su = mix(su, uGok * .9, fr) + vec3(.1, .16, .17) * yans + vec3(1., .95, .8) * isil * (uE.z > 1.5 ? .12 + yans * 1.2 : .1 + 1.25 * exp(-dot(vP.xy / uK.y - vec2(.16, .2), vP.xy / uK.y - vec2(.16, .2)) * 14.));
   float buz = smoothstep(-13., -19., 27. - .0075 * ae * ae - .1 * ae * uG.y * yu + tane * 14. + g3.x * 6.) * (1. - gol_); su = mix(su, vec3(.82, .9, .94) * (.95 + tane * .3), buz * .8);
   float kopuk = a * 5. * (1. - kara) * (1. - gol_); su += vec3(.16, .25, .25) * kopuk * (1.1 + 2.2 * (mix(n2.b, n3.b, gec) - .5 + .5 * g1.x)); vec3 sz = su * (1. - a * gol_) + p.rgb * gol_ * .85;
   // ---- Antarktika
