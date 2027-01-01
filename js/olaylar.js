@@ -45,7 +45,7 @@ export const OLAYLAR = {
     ['Her daireye koy', 'Ekonomi ve teknoloji artar, istikrar düşer', o => { buy(o, 2); o.C[o.ben].teknik += .015; ist(o, -6); return 'Kuyruklar bitti, kahvehaneler doldu.'; }],
     ['Çay molası öğret', 'İstikrar artar', o => { ist(o, 5); return 'Robot artık "öğleden sonra gel" diyebiliyor.'; }],
     ['Fişini çek', 'Bir şey değişmez', o => { ist(o, 1); return 'Evrak yeniden birikmeye başladı.'; }]] },
-  sinir: { a: 2, k: o => { const u = komsu(o, k => o.iliski(o.ben, k) < 25 && !o.muttefik(o.ben, k)); return u === null ? null : { u }; }, b: 'Sınırda silah sesleri', y: (o, c) => cesit(o, c, SINIR)(ad(o, c.u)), s: [
+  sinir: { a: 1, k: o => { const u = komsu(o, k => o.iliski(o.ben, k) < 25 && !o.muttefik(o.ben, k)); return u === null ? null : { u }; }, b: 'Sınırda silah sesleri', y: (o, c) => cesit(o, c, SINIR)(ad(o, c.u)), s: [
     ['Nota ver', 'İlişki biraz düşer', (o, c) => { ilk(o, c.u, -6); ist(o, 1); return 'Nota iletildi, sınır sakinleşti.'; }],
     ['Sınıra birlik yığ', 'İstikrar artar, ilişki sert düşer', (o, c) => { ilk(o, c.u, -20); ist(o, 4); par(o, -.6); return `${ad(o, c.u)} sınırına yeni birlikler kaydırıldı.`; }],
     ['Olayı kapat', 'İlişki düzelir, içeride tepki çeker', (o, c) => { ilk(o, c.u, 14); ist(o, -4); return 'Ortak soruşturma kuruldu, içeride tepki var.'; }]] },
@@ -104,7 +104,7 @@ export const OLAYLAR = {
     ['Bankayı kurtar', 'Hazineden büyük para', o => { par(o, -5); ist(o, 2); return 'Banka kurtarıldı, panik dindi.'; }],
     ['Batmasına izin ver', 'Ekonomi küçülür', o => { buy(o, -2); ist(o, -3); return 'Banka kapandı, piyasa sarsıldı.'; }],
     ['Geçici vergi koy', 'Vergi 5 puan artar', o => { const c = o.C[o.ben]; c.vergi = Math.min(60, c.vergi + 5); return 'Kurtarma yeni vergiyle ödendi.'; }]] },
-  ozerk: { a: 4, k: o => { const b = sec(o, o.bagli(o.ben)); return b ? { u: b.i } : null; }, b: 'Bağlı ülkeden mektup', y: (o, c) => `${ad(o, c.u)} yönetimi gelirinden daha çok pay istiyor.`, s: [
+  ozerk: { a: 1.2, k: o => { const b = sec(o, o.bagli(o.ben)); return b ? { u: b.i } : null; }, b: 'Bağlı ülkeden mektup', y: (o, c) => `${ad(o, c.u)} yönetimi gelirinden daha çok pay istiyor.`, s: [
     ['Payı artır', 'Para gider, istikrar artar', o => { par(o, -2); ist(o, 3); return 'Pay artırıldı.'; }],
     ['Vali gönder', 'İstikrar düşer, para gelir', o => { par(o, 2); ist(o, -5); return 'Yeni vali göreve başladı.'; }],
     ['Bağımsızlık ver', 'Ülke ayrılır, dost kalır', (o, c) => { o.bagimsiz(c.u); ist(o, 2); return `${ad(o, c.u)} artık bağımsız.`; }]] },

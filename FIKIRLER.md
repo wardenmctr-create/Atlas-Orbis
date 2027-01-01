@@ -143,3 +143,17 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Kurmaylar küçük hedefe ordunun hepsini yollamaz; savaş kartında kazanılan ve kaybedilen yer renkli
 - [x] Yönetim biçimi: cumhuriyet, meşrutiyet, krallık, tek adam, federasyon; hanedan düğünü, meydan olayı, darbe sonrası yönetim
 - [ ] Online (sunucu hesabı bekliyor)
+
+## Warden'ın notları (1 Ocak 2027)
+
+- [x] Vasalın adı "Suriye (Türkiye)", rengi sahibinin çeyrek beyazı ya da çeyrek siyahı, ters renk noktalı; Ayarlar'dan seçilir
+- [x] Savaşta işgal edilen toprağa birlik konur, orada birlik kurulur, oradan karadan saldırılır; işgal hattının komşusu da komşudur
+- [x] Ülkelerden geçiş izni: düğme, yol parası, emir; düşman ev sahibine kırılır; botlar da ister
+- [x] Bağımsızlık girişimleri seyrek, reddedince dünya azarlamaz
+- [ ] Birlik işareti: yarı saydam siyah kare, bayrak, güç, türünün simgesi
+- [ ] Ülke ve bölge alışkanlıkları (soğuk, sıcak, dağ, orman, bataklık, çöl...), savaşarak ve eğitimle kazanma
+- [ ] Mevsimler
+- [ ] Haritada uydu görünümü, yarı saydam ülke rengi, göl ve nehirde daha saydam, çok soğuk yerlerde kar
+- [ ] Bulanıklık: daha çok netlik kademesi, kaydırırken yetişme
+- [ ] Akan nehirler, güneş vuran gerçekçi su
+- [ ] 3B harita, kamera açısı ayarı, küre

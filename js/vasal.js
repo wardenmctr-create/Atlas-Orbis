@@ -7,7 +7,7 @@ Object.assign(OLAYLAR, {
   vasal: { a: 0, k: () => null, b: 'Ayrılmak istiyorlar', y: (o, c) => { const C = o.C[c.u], n = o.sadHedef(C).neden.filter(x => x[1] < 0).sort((a, b) => a[1] - b[1])[0]; return `${C.ad} heyeti kapında. ${n ? `Dertleri belli: ${n[0]}.` : 'Kendi yollarını çizmek istiyorlar.'} ${bin(C.ordu)} askerleri var ve onlar da heyetin arkasında duruyor.`; }, s: [
     ['Haracı kaldır', 'Gelirini kaybedersin, sadakat toparlanır', (o, c) => { const C = o.C[c.u]; C.hrc = 0; C.sad = Math.max(C.sad, 48); return `${C.ad} artık haraç ödemiyor, bayrağını da indirmedi.`; }],
     ['Bağımsızlık ver', 'Ülke ayrılır, dost kalır', (o, c) => { const C = o.C[c.u]; o.bagimsizKil(c.u); o.iliskiEkle(o.ben, c.u, 20); ist(o, -2); return `${C.ad} törenle ayrıldı.`; }],
-    ['Reddet', 'Yarı yarıya ayaklanırlar', (o, c) => { const C = o.C[c.u]; if (o.sans() < .5) { o.bagimsizKil(c.u); o.iliskiEkle(o.ben, c.u, -90); o.savasAc(c.u, o.ben, 'bağımsızlık için'); ist(o, -5); return `${C.ad} ayaklandı, savaş başladı.`; } C.sad = 34; ist(o, -2); return 'Heyet başı önde döndü. Şimdilik.'; }]] }
+    ['Reddet', 'Dörtte bir ihtimalle ayaklanırlar, yoksa konu yıllarca kapanır', (o, c) => { const C = o.C[c.u]; if (o.sans() < .25) { o.bagimsizKil(c.u); o.iliskiEkle(o.ben, c.u, -90); o.savasAc(c.u, o.ben, 'bağımsızlık için'); ist(o, -5); return `${C.ad} ayaklandı, savaş başladı.`; } C.sad = 44; ist(o, -1); return 'Heyet başı önde döndü. Şimdilik.'; }]] }
 });
 export const vasal = {
   sadak(c) { return c.sad ??= cl(this.sadHedef(c).v, 30, 85); },
@@ -31,8 +31,8 @@ export const vasal = {
   vasalGunu() {
     if (this.gun % 30) return; for (const c of this.C) {
       if (!c.parca || c.usta < 0) continue; const U = this.C[c.usta]; if (!U?.parca) continue;
-      if (U.i === this.ben) { this.sadak(c); const h = this.sadHedef(c).v; c.sad = cl(c.sad + (h - c.sad) * .1, 0, 100); if (c.sad < 26 && !/^Y/.test(c.k) && c.nufus > 2e5 && this.gun - (this.ek.vasG ?? -999) > 300 && !(this.ek.sira || []).some(x => x.id === 'vasal')) { this.ek.vasG = this.gun; this.siraya('vasal', { u: c.i }, 3); } }
-      else if (U.istikrar < 32 && c.nufus > 1e6 && this.gun - (this.ek.kopG ?? -999) > 120 && this.sans() < .07) { this.ek.kopG = this.gun; this.bagimsizKil(c.i); this.iliskiEkle(U.i, c.i, -110); this.yaz(`${U.ad} içeride çalkalanırken ${c.ad} kendi bayrağını çekti.`, 'kriz', [U.i, c.i]); if (this.sans() < .6) this.savasAc(U.i, c.i, 'ayrılığı tanımadığı için'); }
+      if (U.i === this.ben) { this.sadak(c); const h = this.sadHedef(c).v; c.sad = cl(c.sad + (h - c.sad) * .1, 0, 100); if (c.sad < 16 && !/^Y/.test(c.k) && c.nufus > 2e5 && this.gun - (this.ek.vasG ?? -999) > 1440 && this.gun - (c.sadG ?? -9999) > 2500 && this.sans() < .3 && !(this.ek.sira || []).some(x => x.id === 'vasal')) { this.ek.vasG = c.sadG = this.gun; this.siraya('vasal', { u: c.i }, 3); } }
+      else if (U.istikrar < 32 && c.nufus > 1e6 && this.gun - (this.ek.kopG ?? -999) > 720 && this.sans() < .05) { this.ek.kopG = this.gun; this.bagimsizKil(c.i); this.iliskiEkle(U.i, c.i, -110); this.yaz(`${U.ad} içeride çalkalanırken ${c.ad} kendi bayrağını çekti.`, 'kriz', [U.i, c.i]); if (this.sans() < .6) this.savasAc(U.i, c.i, 'ayrılığı tanımadığı için'); }
     }
   }
 };
