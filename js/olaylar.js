@@ -46,9 +46,9 @@ export const OLAYLAR = {
     ['Çay molası öğret', 'İstikrar artar', o => { ist(o, 5); return 'Robot artık "öğleden sonra gel" diyebiliyor.'; }],
     ['Fişini çek', 'Bir şey değişmez', o => { ist(o, 1); return 'Evrak yeniden birikmeye başladı.'; }]] },
   sinir: { a: 1, k: o => { const u = komsu(o, k => o.iliski(o.ben, k) < 25 && !o.muttefik(o.ben, k)); return u === null ? null : { u }; }, b: 'Sınırda silah sesleri', y: (o, c) => cesit(o, c, SINIR)(ad(o, c.u)), s: [
-    ['Nota ver', 'İlişki biraz düşer', (o, c) => { ilk(o, c.u, -6); ist(o, 1); return 'Nota iletildi, sınır sakinleşti.'; }],
-    ['Sınıra birlik yığ', 'İstikrar artar, ilişki sert düşer', (o, c) => { ilk(o, c.u, -20); ist(o, 4); par(o, -.6); return `${ad(o, c.u)} sınırına yeni birlikler kaydırıldı.`; }],
-    ['Olayı kapat', 'İlişki düzelir, içeride tepki çeker', (o, c) => { ilk(o, c.u, 14); ist(o, -4); return 'Ortak soruşturma kuruldu, içeride tepki var.'; }]] },
+    ['Nota ver', 'İlişki biraz düşer', (o, c) => { ilk(o, c.u, -6); ist(o, 1); return cesit(o, c, ['Nota iletildi, sınır sakinleşti.', `${ad(o, c.u)} notayı aldı, iki gün sonra siperler boşaldı.`, 'Büyükelçi üç sayfa okudu, karşı taraf bir cümleyle özür diledi.', 'Nota gitti, cevap gelmedi. Ama silahlar sustu.']); }],
+    ['Sınıra birlik yığ', 'İstikrar artar, ilişki sert düşer', (o, c) => { ilk(o, c.u, -20); ist(o, 4); par(o, -.6); return cesit(o, c, [`${ad(o, c.u)} sınırına yeni birlikler kaydırıldı.`, `Tanklar ${ad(o, c.u)} sınırına dizildi, karşı taraf dürbünle sayıyor.`, 'Birlikler geceden yola çıktı, sabah sınır köyleri motor sesiyle uyandı.']); }],
+    ['Olayı kapat', 'İlişki düzelir, içeride tepki çeker', (o, c) => { ilk(o, c.u, 14); ist(o, -4); return cesit(o, c, ['Ortak soruşturma kuruldu, içeride tepki var.', 'İki komutan el sıkıştı. Gazeteler bu kareyi hiç sevmedi.', `${ad(o, c.u)} zararı ödemeyi kabul etti, meclis "az" dedi.`]); }]] },
   ticaret: { a: 3, k: o => { const u = buyuk(o, k => o.iliski(o.ben, k) > -15); return u === null ? null : { u }; }, b: 'Ticaret heyeti kapıda', y: (o, c) => `${ad(o, c.u)} gümrükleri indiren bir anlaşma öneriyor.`, s: [
     ['İmzala', 'Ekonomi büyür, ilişki artar', (o, c) => { buy(o, 1.2); ilk(o, c.u, 12); return `${ad(o, c.u)} ile ticaret anlaşması imzalandı.`; }],
     ['Sıkı pazarlık et', 'Yarı yarıya: çok kazanç ya da kırgınlık', (o, c) => { if (o.sans() < .5) { buy(o, 2.4); ilk(o, c.u, 4); return 'Pazarlık tuttu, şartlar lehine.'; } ilk(o, c.u, -10); return 'Heyet masadan kalktı.'; }],
@@ -139,7 +139,7 @@ const muttefikSay = o => o.C.filter(c => c.parca && c.usta < 0 && c.i !== o.ben 
 export function hedefBasla(o) { if (!o.hedefler.length) o.hedefler = ['eko', 'toprak', 'dost'].map(t => hedefKur(o, t)); }
 export function hedefKur(o, tur, kat = 1) {
   const c = o.C[o.ben], h = { tur, kat, son: o.gun + 365 * 3, bas: 0, ist: 0 };
-  if (tur === 'eko') { h.bas = c.gsyh; h.ist = c.gsyh * (1.1 + .02 * kat); h.metin = `Ekonomiyi %${10 + 2 * kat} büyüt`; }
+  if (tur === 'eko') { o.hizHesap(); const y = Math.max(5, Math.round(c.hizT * 3200 + 1 + 2 * kat)); h.bas = c.gsyh; h.ist = c.gsyh * (1 + y / 100); h.metin = `Ekonomiyi üç yılda %${y} büyüt`; }
   else if (tur === 'dost') { h.bas = muttefikSay(o); h.ist = h.bas + (kat > 1 ? 2 : 1); h.metin = `${h.ist - h.bas} yeni müttefik kazan`; }
   else if (tur === 'geri' || isgalPay(o) > .12) { h.tur = 'geri'; h.bas = benimAlan(o); h.ist = c.alan * .97; h.metin = 'İşgal edilen topraklarını geri al'; }
   else if (c.parca < 4) { h.tur = 'huzur'; h.bas = Math.min(c.istikrar, 60); h.ist = Math.min(90, Math.max(70, c.istikrar + 8)); h.metin = `Küçük ama ayakta: istikrarı %${Math.round(h.ist)} yap`; }

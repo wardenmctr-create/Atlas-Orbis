@@ -14,7 +14,7 @@ export const YOL = {
   tuccar: ['Tüccar', 'Top sesi değil, kasa sesi.', 'Tüccar ülke', [
     [o => `Ticaret anlaşması sayını ${o.ek.yol.b.tic + 2} yap`, o => oran(o.ticaretleri(o.ben).length, o.ek.yol.b.tic, o.ek.yol.b.tic + 2), 'Hazineye para gelir', o => para(o, 5)],
     [() => 'İki fabrika kur', o => yap(o, 'fabrika') / 2, 'Ekonomi daha hızlı büyür', o => buy(o, .0006)],
-    [() => 'Ekonomini %15 büyüt', o => oran(C(o).gsyh, o.ek.yol.b.gsyh, o.ek.yol.b.gsyh * 1.15), 'İstikrar 8 artar', o => ist(o, 8)],
+    [() => 'Ekonomini %10 büyüt', o => oran(C(o).gsyh, o.ek.yol.b.gsyh, o.ek.yol.b.gsyh * 1.1), 'İstikrar 8 artar', o => ist(o, 8)],
     [o => o.ek.yol.b.eko === 1 ? 'Dünyanın en büyük ekonomisi sende kalsın' : `Ekonomide dünyada ${sira1(o, 'eko', 10)}. sıraya çık`, o => siraY(o, 'eko', x => x.gsyh, 10), 'Büyük bir para gelir', o => para(o, 20)]]],
   elci: ['Elçi', 'Masada kazanılan savaşın gazisi olmaz.', 'Sözü dinlenen ülke', [
     [o => `Müttefik sayını ${o.ek.yol.b.dost + 1} yap`, o => oran(dost(o), o.ek.yol.b.dost, o.ek.yol.b.dost + 1), 'İstikrar 5 artar', o => ist(o, 5)],
