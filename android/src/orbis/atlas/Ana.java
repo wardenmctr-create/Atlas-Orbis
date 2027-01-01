@@ -4,7 +4,10 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Base64;
 import android.webkit.*;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -13,6 +16,7 @@ import java.util.Map;
 public class Ana extends Activity {
   static final String KONAK = "oyun.atlasorbis.invalid";
   private WebView w;
+  private ValueCallback<Uri[]> dosyaIstek;
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
@@ -42,8 +46,41 @@ public class Ana extends Activity {
       }
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { recreate(); return true; }
     });
+    w.setWebChromeClient(new WebChromeClient() {
+      @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> c, FileChooserParams p) {
+        if (dosyaIstek != null) dosyaIstek.onReceiveValue(null);
+        dosyaIstek = c;
+        Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+        try { startActivityForResult(i, 7); return true; } catch (Exception e) { dosyaIstek = null; return false; }
+      }
+    });
+    w.addJavascriptInterface(new Telefon(), "Telefon");
     setContentView(w);
     w.loadUrl("https://" + KONAK + "/");
+  }
+
+  @Override protected void onActivityResult(int no, int sonuc, Intent d) {
+    super.onActivityResult(no, sonuc, d);
+    if (no != 7 || dosyaIstek == null) return;
+    dosyaIstek.onReceiveValue(sonuc == RESULT_OK && d != null && d.getData() != null ? new Uri[] { d.getData() } : null);
+    dosyaIstek = null;
+  }
+
+  /** Oyunun paylaşma ekranını açmasını sağlar; başka hiçbir şeye erişim vermez. */
+  private class Telefon {
+    @JavascriptInterface public void metin(String m) { ac(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, m)); }
+    @JavascriptInterface public void dosya(String ad, String b64) {
+      try {
+        File k = new File(getCacheDir(), "paylas"); k.mkdirs();
+        File f = new File(k, ad.replaceAll("[^A-Za-z0-9._-]", "_"));
+        try (FileOutputStream o = new FileOutputStream(f)) { o.write(Base64.decode(b64, Base64.DEFAULT)); }
+        Uri u = Uri.parse("content://" + Paylas.YER + "/" + f.getName());
+        Intent i = new Intent(Intent.ACTION_SEND).setType(getContentResolver().getType(u)).putExtra(Intent.EXTRA_STREAM, u);
+        i.setClipData(android.content.ClipData.newRawUri("", u));
+        ac(i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+      } catch (IOException e) { /* yer yoksa paylaşılamaz */ }
+    }
+    private void ac(Intent i) { runOnUiThread(() -> { try { startActivity(Intent.createChooser(i, "Paylaş").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)); } catch (Exception e) { /* paylaşacak uygulama yok */ } }); }
   }
 
   static String tur(String y) {

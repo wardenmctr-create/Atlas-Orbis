@@ -12,7 +12,9 @@
   <input id="ulkeAra" type="search" placeholder="Ülke ara" autocomplete="off" aria-label="Ülke ara">
   <div id="ulkeListe"></div>
   <div id="secilen"></div>
-  <div class="gzs"><label class="gz2">Senaryo<select id="senaryo"><option value="">Bugünün dünyası</option><option value="barut">Barut fıçısı</option><option value="sehir">Tek şehir</option><option value="1914">1914, büyük savaş</option></select></label><label class="gz2">Gazete<select id="gazeteAra"><option value="0">Kapalı</option><option value="30">Her ay</option><option value="90">3 ayda bir</option><option value="180" selected>6 ayda bir</option><option value="365">Yılda bir</option></select></label><label class="gz2" id="yzSec" hidden>Öteki ülkeler<select id="kimOynar"><option value="1">Claude yönetsin</option><option value="">Oyun yönetsin</option></select></label></div>
+  <div class="gzs"><label class="gz2">Senaryo<select id="senaryo"><option value="">Bugünün dünyası</option><option value="barut">Barut fıçısı</option><option value="sehir">Tek şehir</option><option value="1914">1914, büyük savaş</option><option value="yaz">Kendin yaz</option></select></label><label class="gz2">Gazete<select id="gazeteAra"><option value="0">Kapalı</option><option value="30">Her ay</option><option value="90">3 ayda bir</option><option value="180" selected>6 ayda bir</option><option value="365">Yılda bir</option></select></label><label class="gz2" id="yzSec" hidden>Öteki ülkeler<select id="kimOynar"><option value="1">Claude yönetsin</option><option value="">Oyun yönetsin</option></select></label></div>
+  <label class="gz2" id="snKutu" hidden>Senaryon, her satıra bir iş<textarea id="snYaz" rows="6" maxlength="3000"></textarea></label>
+  <div class="iki ufak"><button id="gunS">Günün senaryosu</button><button id="dosyaAcB">Dosya aç</button><input id="dosyaG" type="file" hidden></div>
   <div class="iki"><button id="devam" hidden>Devam et</button><button id="basla" class="ana" disabled>Oyunu başlat</button></div>
 </section>
 <header id="ust" hidden>
@@ -42,6 +44,7 @@
 </footer>
 <aside id="panel" hidden><div id="panelBas"><h2 id="panelAd"></h2><button id="panelKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" class="c"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="panelIc"></div></aside>
 <section id="mesaj" hidden aria-label="Atlas Messages"></section>
+<section id="perde" hidden></section>
 <section id="gazete" hidden aria-label="Atlas Postası"></section>
 <dialog id="soru"></dialog>
 <script type="module" src="js/arayuz.js"></script>

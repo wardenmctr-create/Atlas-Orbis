@@ -99,13 +99,13 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Ülkeni sırtla
 
 ## Arkadaşlarla
-- [ ] Günün senaryosu ve puan kodu
-- [ ] Benim enkazım
-- [ ] Telefon jokeri
-- [ ] Elden ele dünya
-- [ ] Tek telefonda ikili
-- [ ] Arkadaşım rakip lider
-- [ ] Senaryo düzenleyici
+- [x] Günün senaryosu ve puan kodu
+- [x] Benim enkazım
+- [x] Telefon jokeri
+- [x] Elden ele dünya
+- [x] Tek telefonda ikili
+- [x] Arkadaşım rakip lider
+- [x] Senaryo düzenleyici
 
 ## Büyük işler
 - [x] 1914 senaryosu ve tarihî kararlar
