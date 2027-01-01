@@ -133,4 +133,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Sırlar ve koz: casus sır bulur; şantaj, açıklama, geri verme; karşı taraf da sana zarf yollar
 - [x] Komutan kadrosu: atama, madalya, emeklilik, ünlenen komutan, esir düşme ve kurtarma
 - [x] Dünya gerginliği: iki blok, blok krizleri, yumuşama konferansı, kırmızı telefon, dünya savaşı ve haritada bloklar
+- [x] Söz defteri: sohbette ya da düğmeyle verilen sözler, günü gelince denetim, güvenilirlik puanı
 - [ ] Online (sunucu hesabı bekliyor)
