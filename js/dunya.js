@@ -88,7 +88,8 @@ export const dunya = {
   // --- mevsim ve ikmal
   /** 0 yaz, 1 en ağır kış */
   kis(y) { const a = enlem(y) * 180 / Math.PI, g = (this.tarih().getTime() / 864e5) % 365.25, k = Math.cos((g - 15) / 365.25 * 2 * Math.PI) * (a < 0 ? -1 : 1), e = cl((Math.abs(a) - 35) / 24, 0, 1); return k > .35 ? e * cl((k - .35) / .45, 0, 1) : 0; },
-  ikmal(c, yer) { if (!yer) return 1; if (this.ek.yapi?.length && this.yapiYakin(c, 'depo', yer, 400)) return 1; let d = 1e9; for (const s of this.sehirler(c)) if (this.hakim[s[5]] === c) { const m = this.h.merkez, k = km(m[2 * s[5]], m[2 * s[5] + 1], yer[0], yer[1]); if (k < d) d = k; } const f = this.ar(c, 'lojistik') ? .5 : 1; return d > 1e8 ? .8 : 1 - cl((d - 350) / 1800, 0, .35) * f; },
+  ikmal(c, yer) { return this.ikmalHam(c, yer) * (.75 + .25 * this.kyYeter(c, 'petrol')); },
+  ikmalHam(c, yer) { if (!yer) return 1; if (this.ek.yapi?.length && this.yapiYakin(c, 'depo', yer, 400)) return 1; let d = 1e9; for (const s of this.sehirler(c)) if (this.hakim[s[5]] === c) { const m = this.h.merkez, k = km(m[2 * s[5]], m[2 * s[5] + 1], yer[0], yer[1]); if (k < d) d = k; } const f = this.ar(c, 'lojistik') ? .5 : 1; return d > 1e8 ? .8 : 1 - cl((d - 350) / 1800, 0, .35) * f; },
   hava(c, yer, l) { const s = (l || []).filter(b => b.asker > 0), kis = this.kis(yer[1]) * (c === this.ben && s.length && s.every(b => this.generali(b).huy === 'kisci') ? .2 : 1), ik = this.ikmal(c, yer); return { kis, ikmal: c === this.ben && s.some(b => this.generali(b).huy === 'ikmalci') ? 1 - (1 - ik) / 2 : ik }; },
   // --- kuşatma ve anahtar teslimi
   kusatmaBak(e, oran) {

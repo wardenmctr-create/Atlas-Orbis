@@ -8,6 +8,15 @@ const ciz = {
   depo(c) { c.fillStyle = '#7F8F5E'; c.beginPath(); c.moveTo(-12, 9); c.lineTo(-12, -2); c.quadraticCurveTo(0, -14, 12, -2); c.lineTo(12, 9); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#D9B26A'; for (const [x, y] of [[-7, 3], [-.5, 3], [-3.7, -3]]) { c.fillRect(x, y, 6, 6); c.strokeRect(x, y, 6, 6); } },
   universite(c) { c.fillStyle = '#F3EBD8'; c.fillRect(-10, -2, 20, 9); c.strokeRect(-10, -2, 20, 9); c.beginPath(); c.moveTo(-12, -2); c.lineTo(0, -10); c.lineTo(12, -2); c.closePath(); c.fillStyle = '#C8574A'; c.fill(); c.stroke(); c.fillStyle = '#9C8F78'; for (const x of [-7.5, -3, 1.5, 6]) c.fillRect(x, 0, 1.8, 7); c.fillStyle = '#D8CCB4'; c.fillRect(-12, 7, 24, 2.6); c.strokeRect(-12, 7, 24, 2.6); }
 };
+Object.assign(ciz, {
+  petrol(c) { c.fillStyle = '#2B3A3F'; c.beginPath(); c.moveTo(-1.6, -12); c.lineTo(1.6, -12); c.lineTo(8, 9); c.lineTo(5.4, 9); c.lineTo(0, -8); c.lineTo(-5.4, 9); c.lineTo(-8, 9); c.closePath(); c.fill(); c.lineWidth = 1.6; c.strokeStyle = '#2B3A3F'; c.beginPath(); c.moveTo(-3, 0); c.lineTo(5, 6); c.moveTo(3, 0); c.lineTo(-5, 6); c.moveTo(-3.4, 0); c.lineTo(3.4, 0); c.stroke(); c.fillStyle = '#D93A26'; c.beginPath(); c.arc(0, -13, 2.6, 0, 7); c.fill(); },
+  tahil(c) { c.strokeStyle = '#8A6A1F'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(0, 10); c.lineTo(0, -6); c.stroke(); c.fillStyle = '#E7B93C'; c.lineWidth = .8; for (let i = 0; i < 4; i++) for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * 3.2, 3 - i * 4, 3.5, 1.9, s * -.8, 0, 7); c.fill(); c.stroke(); } c.beginPath(); c.ellipse(0, -13, 1.9, 3.4, 0, 0, 7); c.fill(); c.stroke(); },
+  demir(c) { c.fillStyle = '#7C5A4B'; c.beginPath(); c.moveTo(-11, 9); c.lineTo(-7, 0); c.lineTo(-1, -2); c.lineTo(4, 2); c.lineTo(9, 1); c.lineTo(12, 9); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#B98B6B'; c.beginPath(); c.moveTo(-7, 0); c.lineTo(-1, -2); c.lineTo(-3, 5); c.closePath(); c.fill(); c.lineWidth = 2.2; c.strokeStyle = '#8C6A3E'; c.beginPath(); c.moveTo(-5, 5); c.lineTo(6, -9); c.stroke(); c.strokeStyle = '#4A5B62'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(-1, -12); c.quadraticCurveTo(7, -11, 11, -3); c.stroke(); }
+});
+export const kaynakGor = { k: '' };
+function yatakCiz(z, c) {
+  const o = z.o, s = z.v.s, t = kaynakGor.k; if (!o.yataklar || !t && s < 6) return; for (const y of o.yataklar()) { if (t && t !== y.k || y.p < 0) continue; const [X, Y] = z.ekran(y.x, y.y); if (X < -40 || Y < -40 || X > z.G + 40 || Y > z.Y + 40) continue; const b = t ? 17 + Math.min(13, y.v * 90) : Math.min(22, 8 + s * .9); if (t) { c.save(); c.globalAlpha = .9; c.fillStyle = o.ytSahip(y) === o.ben ? '#F4C64E' : '#FFFFFF'; c.strokeStyle = K; c.lineWidth = 1.4; c.beginPath(); c.arc(X, Y, b * .82, 0, 7); c.fill(); c.stroke(); c.restore(); } yapiSimge(c, y.k, X, Y + (t ? -1 : 0), b); }
+}
 /** tek yapı: (x, y) ortası, b boyu (px) */
 export function yapiSimge(c, t, x, y, b, oran = 1) {
   c.save(); c.translate(x, y); c.scale(b / 26, b / 26); c.lineJoin = 'round'; c.strokeStyle = K; c.lineWidth = 1.3; c.fillStyle = '#12282E30'; c.beginPath(); c.ellipse(0, 10, 14, 4, 0, 0, 7); c.fill(); if (oran < 1) c.globalAlpha = .55; ciz[t]?.(c);
@@ -16,6 +25,6 @@ export function yapiSimge(c, t, x, y, b, oran = 1) {
 /** düğme ve listelerde kullanılacak resim */
 const hazir = {}; export const yapiResim = (t, b = 38) => { if (!hazir[t]) { const e = document.createElement('canvas'); e.width = e.height = 96; const c = e.getContext('2d'); yapiSimge(c, t, 48, 54, 78); hazir[t] = e.toDataURL(); } return `<img class="yapR" src="${hazir[t]}" width="${b}" height="${b}" alt="">`; };
 export function yapiCiz(z, c) {
-  const o = z.o, s = z.v.s, L = o.ek.yapi; if (!L?.length || s < 2.6) return; o.yapilar(); const b = Math.min(30, 11 + s * 1.1), say = new Map();
+  yatakCiz(z, c); const o = z.o, s = z.v.s, L = o.ek.yapi; if (!L?.length || s < 2.6) return; o.yapilar(); const b = Math.min(30, 11 + s * 1.1), say = new Map();
   for (const y of L) { const biz = o.ben >= 0 && o.efendi(o.hakim[y.p]) === o.ben; if (!biz && (s < 7 || y.bit > o.gun)) continue; const n = say.get(y.p) || 0; say.set(y.p, n + 1); const [X, Y] = z.ekran(y.x, y.y); if (X < -40 || Y < -40 || X > z.G + 40 || Y > z.Y + 40) continue; yapiSimge(c, y.t, X + (n ? 1 : -1) * b * .95, Y + b * .35, b, y.bit > o.gun ? (o.gun - y.bas) / (y.bit - y.bas) : 1); }
 }

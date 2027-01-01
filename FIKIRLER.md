@@ -121,4 +121,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Gazetede köşe yazısı, küçük ilanlar, hava durumu ve manşetin arka planı; savaş gerekçeleri ve dünya tepkileri çeşitlendi; "ülkesini kınadı" gibi yapay ekler düzeldi
 - [x] İç siyaset: ordu, tüccar, halk ve aydınların gönlü, istekleri, dört yılda bir güven oylaması ve yetkiler
 - [x] Dünya kongresi: iki yılda bir oylama, tasarı verme, üyeleri ikna etme; büyüyen oyuncuya karşı kararlar
+- [x] Doğal kaynaklar: haritada gerçek yerlerinde petrol, tahıl ve demir; dünya fiyatı, kıtlık, depo, üretimi kısma
 - [ ] Online (sunucu hesabı bekliyor)
