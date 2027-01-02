@@ -1,5 +1,5 @@
 // Atlas Messages'ın beyni: ülkeler mesajlara yapay zekâ ile (açıksa) ya da duruma bakan çevrimdışı akılla karşılık verir. Kimse cevap vermek zorunda değildir.
-import { sade, claudeMetin, ayikla } from './komut.js'; import { ulkeBul } from './emir.js'; import { PLAN, dosya, yapabilir, eylemYap, planKoy, unutma, ekli } from './beyin.js'; import { yanitla, ilkSoz, sec } from './yerel.js'; import { dalas, engelli, senetler } from './sosyal.js'; import { pazarlikIlk } from './pazarlik.js';
+import { sade, claudeMetin, ayikla } from './komut.js'; import { ulkeBul } from './emir.js'; import { PLAN, dosya, yapabilir, eylemYap, planKoy, unutma, ekli } from './beyin.js'; import { yanitla, ilkSoz, sec } from './yerel.js'; import { dalas, engelli, senetler } from './sosyal.js'; import { pazarlikIlk } from './pazarlik.js'; import { sartEkle, sartYazi, SART_IS, SART_KAR } from './sart.js';
 export const EN_COK = 8;
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 export const bul = (o, id) => o.sohbet.l.find(s => s.id === id);
@@ -21,7 +21,7 @@ Bugünün tarihi: ${gun(o.gun)}
 ${dosya(o, o.ben, 1).replace(/\nKişiliği:.*/, '')}
 
 # ${U.length > 1 ? 'Canlandırdığın ülkeler' : 'Canlandırdığın ülke'}
-${U.map(i => `${dosya(o, i, kisa)}${bekleyen(i)}${senetler(o, i).map(q => `\nOyuncuya imzaladığı senet (${gun(q.g)}): "${q.m}" Bozarsa bütün dünya öğrenir.`).join('')}\nOyuncunun ülkesiyle birleşmesi: ${birlik(i)}\nŞu anda yapabilecekleri: ${yapabilir(o, i).join('; ')}`).join('\n\n')}
+${U.map(i => `${dosya(o, i, kisa)}${bekleyen(i)}${sartYazi(o, i)}${senetler(o, i).map(q => `\nOyuncuya imzaladığı senet (${gun(q.g)}): "${q.m}" Bozarsa bütün dünya öğrenir.`).join('')}\nOyuncunun ülkesiyle birleşmesi: ${birlik(i)}\nŞu anda yapabilecekleri: ${yapabilir(o, i).join('; ')}`).join('\n\n')}
 ${ic.length ? `\nKendi aralarındaki ilişki: ${ic.join(', ')}\n` : ''}
 # Dünyada son olanlar
 ${o.gunluk.slice(-14).map(g => `- ${gun(g.g)} ${g.metin}`).join('\n')}
@@ -34,8 +34,8 @@ Oyuncunun son mesajına karşılık ver.
 Nasıl yazacaksın:
 - Mesajın kendisine cevap ver. Soru sorduysa gerçekten cevapla, sayı sorduysa dosyadaki sayıyı söyle ya da neden söylemediğini belli et. Konuyu değiştirdiyse sen de değiştir, şaka yaptıysa şakayı anla.
 - Genel geçer diplomasi lafı yazma ("değerlendireceğiz", "not aldık", "ilişkilerimiz önemli"). Her mesajda yalnız bu ülkenin, bugün, bu oyuncuya söyleyebileceği somut bir şey olsun: bir olay, sayı, komşu, eski söz, şart ya da karşı teklif.
-- Bir şey isteniyorsa karar ver: kabul et, reddet ya da şart koş. Şartın ölçülebilir olsun. Oyuncu önceki sözünü tutmadıysa yüzüne vur. Blöfü dosyadaki güç farkıyla tart.
-- Önceki mesajlarındaki açılışı ve cümle kalıbını tekrarlama. Selam verilmedikçe selamla başlama. Dosyadaki ilişki, güven ve sadakat puanları sana özel nottur: duygunu onlara göre ayarla ama puanı mesajda sayıyla söyleme.
+- Bir şey isteniyorsa karar ver: kabul et, reddet ya da şart koş. Şartın, oyuncunun oyunda gerçekten yapabileceği tek bir iş olsun: para, toprak, ticaret anlaşması, ambargo koymak ya da kaldırmak, savaş açmak ya da bitirmek, ittifak kurmak ya da bozmak, saldırmazlık sözü, sınırdan asker çekmek, üçüncü bir ülkeyle arayı düzeltmek. Yazılı belge, imzalı metin, takvim, kota ya da birlik numarası isteme: buradaki söz imza yerine geçer, "anlaştık" denince iş bitmiştir. Oyuncu önceki sözünü tutmadıysa yüzüne vur. Blöfü dosyadaki güç farkıyla tart.
+- Önceki mesajlarındaki açılışı, cümle kalıbını ve şartı tekrarlama: şartın bir kez reddedildiyse ya da duymazdan gelindiyse ya biraz yaklaş, ya başka bir şey iste, ya da konuyu kapat. Selam verilmedikçe selamla başlama. Dosyadaki ilişki, güven ve sadakat puanları sana özel nottur: duygunu onlara göre ayarla ama puanı mesajda sayıyla söyleme, "ilişkimiz -60" ya da "sıfıra çıkar" gibi laf etme.
 - Tutarlı ol: konuşmada ve hafızanda ne dediysen arkasında dur. Fikrini değiştirdiysen bunu ve nedenini açıkça söyle. Verdiğin rakamı ve şartı unutma; oyuncu şartını kabul ettiyse sözünü hemen yerine getir.
 - Uzunluk duruma göre: laf atmaya üç kelime, ciddi pazarlığa 3-5 cümle. Telefonda yazan biri gibi, doğal Türkçe. Ülkenin kişiliği üslubundan anlaşılsın, ama kişiliğini anlatma.
 - Dünya bilgin (coğrafya, ekonomi, tarih, kültür) serbest; oyundaki durum dosyadakiyle çelişirse dosya geçerlidir. Olmamış olay uydurma.
@@ -46,6 +46,7 @@ Nasıl yazacaksın:
 Önce yalnız mesajın kendisi, düz yazı; başlık, tırnak, açıklama koyma. ${U.length > 1 ? `Her mesajı yeni satırda, yazan ülkenin koduyla başlat: "${o.C[U[0]].k}: mesaj".` : 'Art arda iki mesaj yazacaksan araya boş satır koy.'}
 Konuşma oyunda bir şeyi değiştirdiyse ardından tek başına ### satırı ve tek bir JSON nesnesi gelsin; değiştirmediyse mesajla bitir. JSON'da yalnız gereken alanlar olsun ("ulke" ve "hedef" üç harfli kod: ${U.map(i => o.C[i].k).join(', ')}; oyuncu ${B.k}):
 - "eylemler": [{"ulke","tur","hedef","miktar"}]. tur: ittifak, ittifak_boz, ticaret, ticaret_boz, para_ver, silah_ver, ambargo, ambargo_kaldir, sinira_yigin, savasa_katil, baris, savas. Ulkenin gerçekten yaptığı iş. Yalnız "Şu anda yapabilecekleri" listesinden seç; mesajda "yaptık, gönderdik, imzaladık" diyorsan eylemi de yaz, listede yoksa yapıldığını söyleme. Oyuncu istedi diye değil, ülkenin çıkarına olduğu için yap. "miktar" milyar dolar, gereksizse 0; "hedef" gereksizse "".
+- "sart": {"ulke","tur","hedef","miktar","karsilik","karsilikHedef","karsilikMiktar"}. Mesajında "şunu yaparsan bunu yaparım" dediysen ya da oyuncu böyle bir teklifi kabul ettiyse mutlaka yaz: oyun takip eder, oyuncu yapınca karşılığını senin adına verir. "tur" oyuncunun yapacağı: ${SART_IS.join(', ')}. "karsilik" senin vereceğin: ${SART_KAR.join(', ')}. Hedefler ülke kodu, miktar milyar dolar. Mesajda koştuğun şart bunlardan biri olsun; para isteyeceksen kasana ve oyuncunun hazinesine uygun bir rakam söyle.
 - "iliskiler": [{"ulke","deger"}]. Konuşma gerçekten etkilediyse -10..10. Kuru övgü en çok 1.
 - "birlesme": [{"ulke","deger"}]. Oyuncu birleşmeye ikna etmeye çalışıyorsa ve "konuşulabilir" yazıyorsa sözün ikna gücü 0..15 (slogan 0-3, somut ve bu ülkenin derdine uyan vaat 8-15). Birleşme sohbette olmaz, referandumla olur.
 - "hafiza": [{"ulke","not"}]. İleride hatırlanacak söz, vaat, tehdit ya da yalan; tek cümle. Sıradan sohbeti yazma.
@@ -69,7 +70,7 @@ export async function cevapla(o, s, yazi, akan) {
   const U = s.uye.filter(i => o.C[i]?.parca && i !== o.ben && !engelli(o, i)); if (!U.length) return { l: [] }; const K = U.map(i => o.C[i].k), t = await claudeMetin(istem(o, s, U), akan && U.length < 2 ? x => { const m = coz(x, K).cevaplar[0]?.mesaj; if (m) akan(m); } : null), r = t && coz(t, K); if (!r) return { l: hazir(o, s, U, yazi), kendi: 1 };
   const B = o.ben, D = k => Array.isArray(r[k]) ? r[k].filter(x => x && typeof x === 'object') : [], kod = k => { const i = o.ix.get(k); return U.includes(i) && o.var(i) ? i : -1; }, hed = k => o.ix.get(k) ?? -1;
   for (const x of D('iliskiler').slice(0, EN_COK)) { const i = kod(x.ulke); if (i >= 0) etki(o, i, x.deger); } for (const x of D('eylemler').slice(0, 6)) { const i = kod(x.ulke); if (i >= 0 && !eylemYap(o, i, x.tur, hed(x.hedef), x.miktar)) unutma(o, i, `Oyuncuya "${x.tur}" sözü verdik ama gerçekleşmedi; konu açılırsa bunu açıkça söyle.`); } for (const x of D('birlesme').slice(0, EN_COK)) { const i = kod(x.ulke); if (i >= 0) o.birlikEkle(B, i, cl(+x.deger || 0, 0, 15), 20); }
-  for (const x of D('hafiza').slice(0, EN_COK)) { const i = kod(x.ulke); if (i >= 0) unutma(o, i, x.not); } for (const x of D('planlar').slice(0, EN_COK)) { const i = kod(x.ulke); if (i >= 0) planKoy(o, i, x.tur, hed(x.hedef), x.neden, 1); }
+  if (r.sart && typeof r.sart === 'object') for (const x of [r.sart].flat().slice(0, 2)) { const i = x && (U.length < 2 ? U[0] : kod(x.ulke)); if (i >= 0) sartEkle(o, i, x, hed); } for (const x of D('hafiza').slice(0, EN_COK)) { const i = kod(x.ulke); if (i >= 0) unutma(o, i, x.not); } for (const x of D('planlar').slice(0, EN_COK)) { const i = kod(x.ulke); if (i >= 0) planKoy(o, i, x.tur, hed(x.hedef), x.neden, 1); }
   return { l: D('cevaplar').slice(0, 5).map(x => [kod(x.ulke), String(x.mesaj ?? '').trim()]).filter(([i, m]) => i >= 0 && m) };
 }
 /** ülke kendiliğinden yazar (pencere açılmaz, yalnız sohbet düğmesinde sayı çıkar) */

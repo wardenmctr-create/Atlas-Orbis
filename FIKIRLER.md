@@ -235,3 +235,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Claude sohbeti: düz yazı biçimi, akan cevap, hata olunca oyunun kendi aklı
 - [x] Yoksul ülkede ucuz asker: 200 ülkenin hiçbiri oyuna ekside başlamıyor; danışmana kurmay hesabı
 - [x] Ticaret gemileri haritada gidip gelir, deniz yolları gösterilir (js/gemi.js); ülke planları küçük modelde hafifledi
+- [x] Şart defteri: ülke sohbette şart koşar, oyuncu yapınca sözünü kendiliğinden tutar (js/sart.js); "sınırdan askerleri çek" emri
