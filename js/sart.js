@@ -56,7 +56,7 @@ function yap(o, q) {
 /** şart yerine geldi: ülke sözünü tutar, tutamıyorsa açıkça söyler */
 function bitir(o, q) {
   sartSil(o, q.id); const ne = sartNe(o, q), kar = sartKar(o, q), ol = yap(o, q), old = OLDU[q.k](o, q); o.iliskiEkle(o.ben, q.i, ol ? 4 : 12); o.ek.guv = cl((o.ek.guv ?? 60) + 3, 0, 100); unutma(o, q.i, `Oyuncu şartımızı yerine getirdi (${ne}). ${ol ? `Karşılığını verdik: ${kar}.` : `Söz verdiğimiz şeyi (${kar}) veremedik, ona borçluyuz.`}`);
-  yazdir(o, q.i, ol ? [`İstediğimiz oldu. Biz de sözümüzdeyiz: ${old}.`, `Gördük, yapmışsın. Söz sözdür, ${old}.`, `Doğrusu bu kadar çabuk beklemiyorduk. ${old[0].toLocaleUpperCase('tr') + old.slice(1)}.`][q.id % 3] : `Sen üstüne düşeni yaptın ama ${kar} şu an elimizden gelmiyor. Bunu unutmayız, bir iyilik borcumuz var.`);
+  yazdir(o, q.i, ol ? [`İstediğimiz oldu. Biz de sözümüzdeyiz: ${old}.`, `Gördük, yapmışsın. Söz sözdür, ${old}.`, `Doğrusu bu kadar çabuk beklemiyorduk. ${old[0].toLocaleUpperCase('tr') + old.slice(1)}.`][(q.id + o.gun) % 3] : `Sen üstüne düşeni yaptın ama ${kar} şu an elimizden gelmiyor. Bunu unutmayız, bir iyilik borcumuz var.`);
 }
 export function sartOde(o, id) { const q = sartlar(o).find(x => x.id === +id), C = o.C[o.ben]; if (!q || q.t !== 'para') return [false, 'Böyle bir şart yok.']; if (C.para < q.n) return [false, `Hazinede ${para(q.n)} yok.`]; C.para -= q.n; o.C[q.i].para += q.n; q.od = 1; bitir(o, q); return [true, `${para(q.n)} ${ekli(ad(o, q.i), 'e')} gönderildi.`]; }
 /** her gün: dönerse o gün yerine gelen şart vardır */
@@ -65,3 +65,10 @@ export function sartGun(o) {
 }
 /** sohbet istemine giden satır */
 export const sartYazi = (o, i) => sartlar(o, i).map(q => `\nOyuncuya koştuğun şart (${o.tarih(q.g).toISOString().slice(0, 10)}): "${sartNe(o, q)}", karşılığı: ${sartKar(o, q)}. Şu ana kadar %${Math.round(sartYuz(o, q) * 100)} yerine geldi. Yerine gelince oyun karşılığını kendiliğinden verir; şartı yeniden anlatma, oyuncu sorarsa ilerlemeyi söyle.`).join('');
+/** Claude yokken: ülke istenen şey (k) için kendi derdine göre gerçek bir şart bulur ve deftere yazar */
+export function sartOner(o, i, k, kh = -1, km = 0) {
+  const B = o.ben, b = o.C[B], c = o.C[i], v = o.iliski(i, B), l = [], ek = (t, h, a, n = 0) => l.push([a * (.6 + Math.random() * .8), { tur: t, hedef: h, miktar: n, karsilik: k, karsilikHedef: kh, karsilikMiktar: km }]); if (v < -75 || o.savas(B, i)) return null; const e = sartlar(o, i)[0]; if (e && e.k === k) return e;
+  if (o.ambargo.has(B * 4096 + i)) ek('ambargo_kaldir', i, 99); const L = o.C.filter(x => x.parca && x.usta < 0 && x.i !== i && x.i !== B).map(x => [x.i, o.iliski(i, x.i)]), dus = L.filter(x => x[1] < -35 && x[0] !== kh).sort((p, q) => p[1] - q[1]).slice(0, 4), dost = L.filter(x => x[1] > 45 && o.iliski(B, x[0]) < -15 && !o.savas(B, x[0])).sort((p, q) => q[1] - p[1]).slice(0, 2);
+  for (const [x] of dus) { if (o.ek.ticaret.includes(o.ik(B, x)) && !o.muttefik(B, x)) ek('ticaret_boz', x, 3); else if (!o.muttefik(B, x) && o.iliski(B, x) < 30) ek('ambargo', x, 2); } for (const [x] of dost) ek('iliski', x, 1.8); if (v < 15 && o.komsuUlkeler(i).has(B) && asker(o, i) > c.ordu * .25) ek('asker_cek', i, 3); const n = Math.min(b.gsyh * .002, c.gsyh * .004, b.para * .3); if (n > .004 && k !== 'para_ver') ek('para', -1, 2, +n.toPrecision(1));
+  for (const [, x] of l.sort((p, q) => q[0] - p[0])) { const q = sartEkle(o, i, x, h => h); if (q) return q; } return null;
+}
