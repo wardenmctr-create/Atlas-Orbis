@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Atlas Orbis</title>
+<meta name="claude:search" content="Atlas Orbis, günümüz dünyasında geçen Türkçe bir harita strateji oyunu. Bir ülke seçilir, ekonomi, ordu, diplomasi ve savaş yönetilir. On iki kademeli çubuk sınır parçalarını ülkeden ilçeye kadar küçültür, şekil araçlarıyla haritaya çizerek taarruz veya sınır belirlenir. Koyu petrol deniz üzerinde pastel atlas renkleri.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0F3A44">
+<link rel="stylesheet" href="css/oyun.css"></head><body>
+<canvas id="harita" aria-label="Dünya haritası"></canvas>
+<div id="yukleme"><h1>Atlas Orbis</h1><p id="yuzde">Harita yükleniyor</p><progress id="ilerleme" max="100" value="0"></progress></div>
+<section id="giris" hidden>
+  <h1>Atlas Orbis</h1><p>Haritadan ülkene dokun ya da listeden bul.</p>
+  <div class="araS"><input id="ulkeAra" type="search" placeholder="Ülke ara" autocomplete="off" aria-label="Ülke ara"><button id="onerB">Ülke öner</button></div>
+  <div id="ulkeListe"></div>
+  <div id="secilen"></div>
+  <div class="gzs"><label class="gz2">Senaryo<select id="senaryo"><option value="">Bugünün dünyası</option><option value="barut">Barut fıçısı</option><option value="sehir">Tek şehir</option><option value="1815">1815, yüz gün</option><option value="1914">1914, büyük savaş</option><option value="1920">1920, Kurtuluş Savaşı</option><option value="1938">1938, fırtına öncesi</option><option value="1985">1985, Soğuk Savaş</option><option value="yaz">Kendin yaz</option></select></label><div class="gz2"><span>Ya da</span><button id="kurB">Ülkeni kur</button></div><label class="gz2" id="yzSec" hidden>Öteki ülkeler<select id="kimOynar"><option value="1">Claude yönetsin</option><option value="">Oyun yönetsin</option></select></label></div>
+  <label class="gz2" id="snKutu" hidden>Senaryon, her satıra bir iş<textarea id="snYaz" rows="6" maxlength="3000"></textarea></label>
+  <details id="dahaG"><summary>Kayıtlar, günün görevi, lig, gazete</summary><div class="gzs"><label class="gz2">Gazete<select id="gazeteAra"><option value="0">Kapalı</option><option value="30">Her ay</option><option value="90">3 ayda bir</option><option value="180" selected>6 ayda bir</option><option value="365">Yılda bir</option></select></label></div>
+  <div class="iki ufak"><button id="gunS">Günün görevi</button><button id="ligB">Lig</button><button id="kayitB">Kayıtlar</button><button id="dosyaAcB">Dosya aç</button><input id="dosyaG" type="file" hidden></div></details>
+  <div class="iki"><button id="devam" hidden>Devam et</button><button id="basla" class="ana" disabled>Oyunu başlat</button></div>
+</section>
+<header id="ust" hidden>
+  <button id="benBtn" aria-label="Ülkem"></button>
+  <div id="hizlar"><button data-h="0" aria-label="Durdur"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button data-h="1" aria-label="Normal hız"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button><button data-h="2" aria-label="Hızlı"><svg viewBox="0 0 24 24"><path d="M3 5l9 7-9 7zM12 5l9 7-9 7z"/></svg></button><button data-h="3" aria-label="Çok hızlı"><svg viewBox="0 0 24 24"><path d="M1 6l7 6-7 6zM8 6l7 6-7 6zM15 6l7 6-7 6z"/></svg></button></div>
+  <div id="sayilar"></div>
+</header>
+<div id="ilk" role="status" hidden></div>
+<nav id="araclar" hidden aria-label="Harita araçları">
+  <button id="geriBtn" data-a="geri" hidden><svg viewBox="0 0 24 24" class="c"><path d="M8 5L4 9l4 4M4 9h9a6 6 0 010 12H8"/></svg><small>Geri al</small></button>
+  <button id="danisBtn" data-a="danis"><svg viewBox="0 0 24 24" class="c"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0012 3z"/></svg><small>Danış</small></button>
+  <button data-a="gez"><svg viewBox="0 0 24 24"><path d="M12 2l3 4h-2v5h5V9l4 3-4 3v-2h-5v5h2l-3 4-3-4h2v-5H6v2l-4-3 4-3v2h5V6H9z"/></svg><small>Gez</small></button>
+  <button data-a="sec"><svg viewBox="0 0 24 24"><path d="M4 3l15 8-6.5 2L9 20z"/></svg><small>Seç</small></button>
+  <button data-a="sekil"><svg viewBox="0 0 24 24" class="c"><path d="M3 3h11v11H3z"/><circle cx="15.5" cy="15.5" r="5.5"/></svg><small>Çiz</small></button>
+</nav>
+<div id="sag"><button id="modBtn" aria-label="Harita modu"><svg viewBox="0 0 24 24" class="c"><path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5"/></svg><small>Harita</small></button><div id="olcek" hidden><button id="olcekAd" aria-label="Sınır parçası boyutu"></button><input id="olcekCubuk" type="range" min="1" max="12" step="1" value="7" aria-label="Sınır parçası boyutu"></div></div>
+<div id="modBar" hidden></div>
+<div id="sekilMenu" hidden></div>
+<div id="cizimBar" hidden><span id="cizimIpucu"></span><button id="cizimBitir" class="ana">Bitir</button><button id="cizimIptal">Vazgeç</button></div>
+<div id="secimBar" hidden></div>
+<div id="birlikBar" hidden></div>
+<div id="haberler" aria-live="polite"></div>
+<button id="gelen" hidden></button>
+<footer id="alt" hidden>
+  <div id="cevap" aria-live="polite" hidden></div><div id="ornekler" hidden></div>
+  <form id="komut"><button type="button" id="mesajAc" aria-label="Atlas Messages"><svg viewBox="0 0 24 24" class="c"><path d="M12 3.500c5 0 9 3.500 9 8s-4 8-9 8c-1.300 0-2.500-.2-3.600-.7L3.500 20.500l1.500-4.200c-1.300-1.300-2-3-2-4.800 0-4.500 4-8 9-8z"/></svg></button><input id="komutYazi" placeholder="Ne istersen yaz" autocomplete="off" aria-label="Emir yaz"><button class="ana" aria-label="Emri gönder"><svg viewBox="0 0 24 24"><path d="M3 4l19 8-19 8 3-8z"/></svg></button></form>
+  <div id="sekmeler"><button data-p="ordu"><svg viewBox="0 0 24 24" class="c"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg><span>Ordu</span></button><button data-p="diplomasi"><svg viewBox="0 0 24 24" class="c"><path d="M4 5h11v8H9l-4 3v-3H4zM15 9h5v8h-1v3l-4-3h-4v-2"/></svg><span>Diplomasi</span></button><button data-p="ekonomi"><svg viewBox="0 0 24 24" class="c"><path d="M4 20V10M10 20V4M16 20v-8M21 20H2"/></svg><span>Ekonomi</span></button><button data-p="baris"><svg viewBox="0 0 24 24" class="c"><path d="M5 21V4h13l-3 4 3 4H5"/></svg><span>Barış</span></button><button data-p="gunluk"><svg viewBox="0 0 24 24" class="c"><path d="M12 3l2.6 5.6 6 .7-4.4 4.2 1.2 6L12 16.6 6.600 19.500l1.200-6L3.400 9.300l6-.7z"/></svg><span>Hedefler</span></button><button data-p="ayar"><svg viewBox="0 0 24 24" class="c"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Ayarlar</span></button></div>
+</footer>
+<aside id="panel" hidden><div id="panelBas"><h2 id="panelAd"></h2><button id="panelKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" class="c"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="panelIc"></div></aside>
+<section id="mesaj" hidden aria-label="Atlas Messages"></section>
+<section id="perde" hidden></section>
+<section id="gazete" hidden aria-label="Atlas Postası"></section>
+<dialog id="soru"></dialog>
+<script type="module" src="js/arayuz.js"></script>
+</body></html>

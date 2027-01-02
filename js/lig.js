@@ -1,0 +1,37 @@
+// Arkadaş ligi: günün senaryosundan gelen kodları toplar, haftalık tabloyu çıkarır. Sunucu yok; tablo metin olarak yollanır, alan kendi tablosuna katar.
+import { ekli } from './beyin.js'; import { gunDenetle, bugun } from './senaryoyaz.js';
+const YER = 'ao-lig', KOD = /\b([A-Z]{3})-(\d{1,4})-([0-9A-Z]{3})\b/, TAR = /\d{4}-\d\d-\d\d/, MAD = ['🥇', '🥈', '🥉'];
+const temiz = s => String(s || '').replace(/[<>"&\n]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20), anaht = s => s.toLocaleLowerCase('tr');
+/** kayıt: [{ a ad, t gün, k ülke, p puan, i imza }] */
+export const ligAl = () => { try { const l = JSON.parse(localStorage.getItem(YER)); return Array.isArray(l) ? l.filter(x => x && typeof x.a === 'string' && TAR.test(x.t) && x.p >= 0) : []; } catch { return []; } };
+const ligYaz = l => { try { localStorage.setItem(YER, JSON.stringify(l.sort((a, b) => b.t < a.t ? -1 : 1).slice(0, 600))); } catch {} };
+/** metindeki bütün kodları okur: tek sonuç, peş peşe sonuçlar ya da bütün tablo. yedek: kodda ad yoksa kullanılacak ad */
+export function ligOku(m, yedek = '') {
+  const r = [], bozuk = []; let t = '', a = ''; for (const s of String(m).slice(0, 6e4).split('\n')) { const d = TAR.exec(s)?.[0], k = KOD.exec(s); if (/Atlas Orbis/.test(s) && d) { t = d; a = ''; } const o = /Oyuncu: *(.+)/.exec(s); if (o) a = temiz(o[1]); if (!k) continue; const ic = d && k.index > s.indexOf(d) + 10 ? temiz(s.slice(s.indexOf(d) + 10, k.index)) : '', g = ic ? d : t || d, ad = ic || a || temiz(yedek); if (!g) continue; const q = gunDenetle(`${g} ${k[0]}`); if (!q?.ok || q.p > 1000 || g > bugun()) { bozuk.push(ad || k[0]); continue; } r.push({ a: ad, t: g, k: k[1], p: q.p, i: k[3] }); }
+  return { r, bozuk };
+}
+/** yenileri katar, aynı kişinin aynı günkü en iyi sonucu kalır; katılan sayısını döndürür */
+export function ligKat(R) { const l = ligAl(); let n = 0; for (const x of R) { if (!x.a) continue; const e = l.find(y => y.t === x.t && anaht(y.a) === anaht(x.a)); if (!e) { l.push(x); n++; } else if (x.p > e.p) { Object.assign(e, x); n++; } } if (n) ligYaz(l); return n; }
+const gunOnce = n => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+/** dönem: 1 bugün, 7 hafta, 0 hepsi → [{ a, p toplam, n gün, b birincilik }] */
+export function ligTablo(don = 7, l = ligAl()) {
+  const bas = don ? gunOnce(don - 1) : '', L = l.filter(x => x.t >= bas), en = {}, K = new Map(), say = {}; for (const x of L) { en[x.t] = Math.max(en[x.t] || 0, x.p); say[x.t] = (say[x.t] || 0) + 1; } for (const x of L) { const k = anaht(x.a), e = K.get(k) || { a: x.a, p: 0, n: 0, b: 0 }; e.p += x.p; e.n++; if (say[x.t] > 1 && x.p === en[x.t]) e.b++; K.set(k, e); } return [...K.values()].sort((a, b) => b.p - a.p || b.b - a.b || a.n - b.n);
+}
+/** haftanın özeti: en çok beş kısa cümle. Yalnız iki kişi ve üç sonuçtan sonra anlamlı */
+export function ligHafta(l = ligAl()) {
+  const bas = gunOnce(6), H = l.filter(x => x.t >= bas), T = ligTablo(7, l); if (T.length < 2 || H.length < 3) return [];
+  const r = [], top = [...H].sort((a, b) => b.p - a.p || (a.t < b.t ? -1 : 1))[0], gun = t => new Date(t + 'T12:00').toLocaleDateString('tr', { weekday: 'long' }), f = T[0].p - T[1].p;
+  r.push(f === 0 ? `Zirvede eşitlik var: ${T[0].a} ve ${T[1].a} aynı puanda.` : f <= 150 ? `Zirve kıl payı: ${T[0].a} yalnız ${f} puan önde, ${T[1].a} ensesinde.` : `Haftanın lideri ${T[0].a}, en yakın rakibine ${f.toLocaleString('tr')} puan fark attı.`);
+  r.push(`En iyi tek oyun ${top.a}: ${gun(top.t)} günü ${top.p} puan.`);
+  const Y = {}, ad = {}; for (const x of H) { const k = anaht(x.a); (Y[k] ||= []).push(x); ad[k] = x.a; } for (const k in Y) Y[k].sort((a, b) => a.t < b.t ? -1 : 1);
+  const art = Object.entries(Y).filter(q => q[1].length > 1).map(([k, q]) => [k, q.at(-1).p - q[0].p]).sort((a, b) => b[1] - a[1]); if (art[0]?.[1] > 50) r.push(`En çok ${ad[art[0][0]]} toparladı: ilk oyunundan bu yana ${art[0][1]} puan yukarıda.`);
+  const ser = Object.entries(Y).map(([k, q]) => { let m = 1, s = 1; for (let i = 1; i < q.length; i++) { s = Math.round((Date.parse(q[i].t) - Date.parse(q[i - 1].t)) / 864e5) === 1 ? s + 1 : 1; m = Math.max(m, s); } return [k, m]; }).sort((a, b) => b[1] - a[1]); if (ser[0][1] >= 3) r.push(`En sadık oyuncu ${ad[ser[0][0]]}, üst üste ${ser[0][1]} gün oynadı.`);
+  const az = T.at(-1); if (T.length > 2) r.push(az.n === 1 ? `${az.a} bir gün uğrayıp kaçtı, rövanş bekleniyor.` : `Son sıra şimdilik ${ekli(az.a, 'de')}.`); return r;
+}
+export function ligMetin(don = 7) { const oz = don === 7 ? ligHafta() : [], T = ligTablo(don), bas = don ? gunOnce(don - 1) : ''; return `Atlas Orbis ligi, ${don === 1 ? 'bugün' : don ? 'son 7 gün' : 'bütün günler'}\n${T.map((x, i) => `${MAD[i] || `${i + 1}.`} ${x.a}: ${x.p}`).join('\n')}${oz.length ? '\n\nHaftanın özeti\n' + oz.join('\n') : ''}\n\nBu mesajı oyunda Lig bölümüne yapıştır:\n${ligAl().filter(x => x.t >= bas).map(x => `${x.t} ${x.a} ${x.k}-${x.p}-${x.i}`).join('\n')}`; }
+export function ligKur({ es, soru, metinVer, adAl, gunAc }) {
+  const $ = i => document.getElementById(i); let don = 7;
+  const tablo = () => { const T = ligTablo(don), ben = anaht(adAl()); return T.length ? `<ol class="lig">${T.map((x, i) => `<li${ben && anaht(x.a) === ben ? ' class="ben"' : ''}><i>${MAD[i] || i + 1}</i><b>${es(x.a)}</b><small>${x.n} gün${x.b ? `, ${x.b} birincilik` : ''}</small><span>${x.p.toLocaleString('tr')}</span></li>`).join('')}</ol>${don === 7 ? (q => q.length ? `<h3>Haftanın özeti</h3><ul class="ligO">${q.map(x => `<li>${es(x)}</li>`).join('')}</ul>` : '')(ligHafta()) : ''}` : `<p class="not">${ligAl().length ? 'Bu dönemde oynayan yok.' : 'Tablo boş. Günün görevini oyna ya da arkadaşının yolladığı sonucu aşağıya yapıştır.'}</p>`; };
+  const ac = giris => { soru(`<h2>Arkadaş ligi</h2><p class="not">Her gün herkese aynı ülke ve aynı görev çıkar. Sonuç metinlerini buraya yapıştıran tabloyu görür.</p><label class="gz2">Dönem<select id="lgD"><option value="1">Bugün</option><option value="7">Son 7 gün</option><option value="0">Hepsi</option></select></label><div id="lgT">${tablo()}</div><label class="gz2">Sonuç ya da tablo yapıştır<textarea id="lgM" rows="3" placeholder="Birden fazla mesajı üst üste yapıştırabilirsin"></textarea></label><label class="gz2" id="lgAk" hidden>Bu sonuç kimin<input id="lgA" maxlength="20"></label><p id="lgS" class="not" role="status"></p>`, [['Tabloya ekle', () => { const q = ligOku($('lgM').value, $('lgA').value), adsiz = q.r.some(x => !x.a); let m; if (!q.r.length) m = q.bozuk.length ? 'Kod tutmuyor, puanla oynanmış.' : 'Metinde kod bulamadım.'; else if (adsiz) { $('lgAk').hidden = false; $('lgA').focus(); m = 'Kodda ad yok. Kimin olduğunu yaz, sonra yeniden ekle.'; } else { const n = ligKat(q.r); m = (n ? `${n} sonuç eklendi.` : 'Bunlar zaten tabloda.') + (q.bozuk.length ? ` ${q.bozuk.length} kod tutmadı.` : ''); $('lgM').value = ''; $('lgA').value = ''; $('lgAk').hidden = true; $('lgT').innerHTML = tablo(); } $('lgS').textContent = m; $('lgS').scrollIntoView({ block: 'nearest' }); return 1; }, 'ana'], ['Tabloyu paylaş', () => { if (!ligTablo(don).length) { $('lgS').textContent = 'Önce tabloda biri olsun.'; return 1; } metinVer(ligMetin(don)); return 1; }, ''], ...(giris && gunAc ? [['Bugünü oyna', () => { setTimeout(gunAc, 0); }, '']] : []), ['Kapat', null, '']]); $('lgD').value = don; $('lgD').onchange = () => { don = +$('lgD').value; $('lgT').innerHTML = tablo(); }; };
+  return { ac };
+}

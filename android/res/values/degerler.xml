@@ -1,0 +1,8 @@
+<resources>
+  <color name="koyu">#0A2A32</color>
+  <style name="Oyun" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/koyu</item>
+    <item name="android:statusBarColor">@color/koyu</item>
+    <item name="android:navigationBarColor">@color/koyu</item>
+  </style>
+</resources>

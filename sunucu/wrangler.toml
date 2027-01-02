@@ -1,0 +1,9 @@
+name = "atlas-orbis-oda"
+main = "oda.mjs"
+compatibility_date = "2026-06-01"
+[[durable_objects.bindings]]
+name = "ODA"
+class_name = "Oda"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Oda"]
