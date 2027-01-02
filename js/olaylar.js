@@ -61,7 +61,7 @@ export const OLAYLAR = {
     ['Komutanları görevden al', 'Ordu %8 küçülür, istikrar artar', o => { o.C[o.ben].ordu *= .92; ist(o, 7); return 'Komuta kademesi değişti.'; }],
     ['Halka seslen', 'Yarı yarıya', o => { if (o.sans() < .5) { ist(o, 10); return 'Meydanlar doldu, plan dağıldı.'; } ist(o, -6); return 'Konuşma karşılık bulmadı.'; }],
     ['Önemseme', 'Risklidir', o => { if (o.sans() < .45) { ist(o, -14); o.C[o.ben].ordu *= .88; par(o, -3); return 'Darbe girişimi oldu, kanlı bastırıldı.'; } return 'Söylenti kendiliğinden söndü.'; }]] },
-  deprem: { a: 1, k: bas, b: 'Şiddetli deprem', y: o => 'Ülkenin kalabalık bir bölgesinde binalar yıkıldı.', s: [
+  deprem: { a: 0, k: () => null, b: 'Şiddetli deprem', y: o => 'Ülkenin kalabalık bir bölgesinde binalar yıkıldı.', s: [
     ['Bütün imkânları seferber et', 'Pahalı, istikrar artar', o => { par(o, -4); ist(o, 5); return 'Bölge hızla ayağa kaldırıldı.'; }],
     ['Dünyadan yardım iste', 'Az para, bir dost kazandırır', o => { par(o, -1.5); const u = komsu(o) ?? buyuk(o); if (u !== null) ilk(o, u, 18); return u === null ? 'Yardım ekipleri geldi.' : `İlk ekipler ${ad(o, u)} ülkesinden geldi.`; }],
     ['Sınırlı yardım gönder', 'İstikrar düşer', o => { par(o, -.5); ist(o, -8); return 'Bölge halkı yalnız bırakıldığını söylüyor.'; }]] },
