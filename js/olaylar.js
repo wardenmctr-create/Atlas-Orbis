@@ -10,7 +10,7 @@ const buyuk = (o, f = () => true) => sec(o, o.C.filter(c => c.parca && c.usta < 
 const ad = (o, u) => o.C[u].ad;
 const bas = o => ({});
 /** olayın başlığı, metni, seçenekleri. Claude'un ülkeye özel yazdığı olay da aynı kalıba girer */
-export const olayi = e => e.id !== 'ozel' ? OLAYLAR[e.id] : { b: e.c.b, y: () => e.c.y, s: e.c.s.map(q => [q.a, q.i, o => { ist(o, q.t); buy(o, q.k); par(o, q.p); if (q.u >= 0 && q.u !== o.ben && o.var(q.u)) ilk(o, q.u, q.v); return q.m; }]) };
+export const olayi = (e, o) => e.id !== 'ozel' ? (x => typeof x?.b === 'function' ? { ...x, b: x.b(o, e.c) } : x)(OLAYLAR[e.id]) : { b: e.c.b, y: () => e.c.y, s: e.c.s.map(q => [q.a, q.i, o => { ist(o, q.t); buy(o, q.k); par(o, q.p); if (q.u >= 0 && q.u !== o.ben && o.var(q.u)) ilk(o, q.u, q.v); return q.m; }]) };
 /** aynı olayın farklı anlatımları; seçilen anlatım olayla birlikte saklanır */
 const cesit = (o, c, L) => L[(c.n ??= o.ek.csN = (o.ek.csN || 0) + 1) % L.length];
 const SINIR = [u => `${u} devriyesi ile sınır birliklerin çatıştı. Halk cevap bekliyor.`, u => `${u} tarafından gelen bir koyun sürüsü mayına bastı, iki taraf da ateş açtı. Koyunlar dışında herkes kızgın.`, u => `${u} ile aranda kalan küçük karakol bu sabah iki bayrakla uyandı. Kimse kendi bayrağını indirmiyor.`, u => `Sınırda gece tatbikatı vardı, ${u} bunu saldırı sandı. Üç yaralı ve çok sayıda öfkeli telefon var.`, u => `${u} askerleri köprünün senin tarafındaki korkuluğunu söktü. Görüntüler bütün meydanlarda izleniyor.`, u => `Bir çobanın kavgası büyüdü, ${u} sınırında iki taraf da siper kazıyor.`, u => `${u} gözetleme kulesini yirmi metre içeri taşıdı. Yerel halk kuleyi çevirdi, hava gergin.`];

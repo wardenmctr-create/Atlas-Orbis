@@ -211,3 +211,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Komşu krizleri altı farklı sebepten çıkıyor, karşı taraf para, gümrük ya da ordunu küçültmeni istiyor; aynı komşu arka arkaya gelmiyor
 - [x] Hedefin ödülü üç kutudan seçiliyor (kasa, şenlik, sanayi, akademi, gönüllü, sancak, dostluk turu); yeni hedef türleri ve "Değiştir" düğmesi
 - [x] Çökmüş ülkenin boş yere hedef tamamlaması düzeltildi
+- [x] Komşu felaketleri ve şantaj farklı biçimlerde geliyor; "hep ekip yolla, bana sorma" seçeneği
+- [x] Emir: hedef değiştir, ödül al, teklife bak, zayıf yeri sor, mayın döşe, birlikte saldır (müttefik değilse ona saldırmaz), komşulara yardım
