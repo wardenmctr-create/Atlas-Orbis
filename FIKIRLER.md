@@ -220,3 +220,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Botlar da pakt kurar, oyuncuyu davet eder, ortak ambargo oylatır; haritada "Birlikler" görünümü
 - [x] İlk yüz gün: söz ver (fabrika, ordu, dost), iki görev, muhalefetin sayacı, yüzüncü gün karnesi
 - [x] Atlas Şarkı Yarışması: tek yıllarda; türünü, sahnesini, adını seç, o an bestelenen ezgiyi dinle, beş gülü ver, oylamayı canlı izle
+- [x] Sohbette birlik ve pakt: davet et, kapılarını çal, memnuniyet sor, oylama yokla; gerçek sebebi söylerler
