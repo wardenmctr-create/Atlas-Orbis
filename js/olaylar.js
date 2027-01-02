@@ -69,7 +69,7 @@ export const OLAYLAR = {
     ['Devlet işletsin', 'Pahalı, uzun vadede kazandırır', o => { par(o, -2.5); buy(o, 2.2); return 'Devlet işletmesi kuruldu.'; }],
     ['Yabancı şirkete sat', 'Hemen para, istikrar düşer', o => { par(o, 5); ist(o, -4); return 'İşletme hakkı satıldı.'; }],
     ['Doğayı koru', 'İstikrar artar', o => { ist(o, 4); return 'Bölge koruma altına alındı.'; }]] },
-  goc: { a: 4, k: o => { const u = [...o.komsuUlkeler(o.ben).keys()].map(k => o.efendi(k)).find(k => k !== o.ben && o.savasta(k).length && !o.savas(o.ben, k)); return u === undefined ? null : { u }; }, b: 'Sınırda siviller', y: (o, c) => `${ad(o, c.u)} topraklarındaki savaştan kaçan binlerce kişi sınırında bekliyor.`, s: [
+  goc: { a: 4, k: () => null, b: 'Sınırda siviller', y: (o, c) => `${ad(o, c.u)} topraklarındaki savaştan kaçan binlerce kişi sınırında bekliyor.`, s: [
     ['Kapıları aç', 'İlişki artar, istikrar biraz düşer', (o, c) => { ilk(o, c.u, 16); ist(o, -4); buy(o, .6); return 'Siviller içeri alındı.'; }],
     ['Sınırda kamp kur', 'Para harcanır', (o, c) => { par(o, -1.5); ilk(o, c.u, 7); return 'Sınırda kamplar kuruldu.'; }],
     ['Kapıları kapat', 'İlişki düşer', (o, c) => { ilk(o, c.u, -12); ist(o, 1); return 'Sınır kapatıldı.'; }]] },

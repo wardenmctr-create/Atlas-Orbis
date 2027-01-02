@@ -223,6 +223,7 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Sohbette birlik ve pakt: davet et, kapılarını çal, memnuniyet sor, oylama yokla; gerçek sebebi söylerler
 - [x] Cephe anları: savaşta kendi kolordunun başına gelen, yeri belli 11 seçimli olay; seçim taarruzu hızlandırır, durdurur ya da birliği değiştirir
 - [x] Ulusal hünerler: 130'dan fazla ülkenin kendine özgü, yılda bir kullanılan gücü (Çay diplomasisi, General Kış…); botlar da kullanır
+- [x] Göç: savaştan kaçanlar gerçekten komşulara gider, sınır kuralı, dönüş, olaylar, harita modu
 - [x] Giriş ekranı: zorluk etiketi, ülke önerisi, daha uzun liste, ipucu çubuğu takılınca kendisi kaybolur
 - [x] Aile defteri: ülkende yaşayan bir ailenin günlüğü, kararlarının evdeki karşılığı ve mektuplar
 - [x] 77 ülkeye daha kendine özel dört tarihî görev, bitirene ikinci ve üçüncü perde
