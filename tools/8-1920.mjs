@@ -1,0 +1,9 @@
+// 1920 haritası: node 8-1920.mjs -> veri/1920.json. 1938 sınırlarından yola çıkar, Ağustos 1920'ye göre il il düzeltir. Osmanlı hükûmeti CYN, Hicaz KOS kodunu kullanır.
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+globalThis.Path2D = class { moveTo() {} lineTo() {} closePath() {} };
+const KOK = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), { Harita } = await import(KOK + '/js/harita.js'), HJ = JSON.parse(fs.readFileSync(KOK + '/veri/harita.json')), h = new Harita(JSON.parse(JSON.stringify(HJ)), fs.readFileSync(KOK + '/veri/yaylar.txt', 'latin1')), d = JSON.parse(fs.readFileSync(KOK + '/veri/1938.json'));
+const s = []; for (let i = 0; i < d.sahip.length; i += 2) for (let k = 0; k < d.sahip[i + 1]; k++) s.push(d.kod[d.sahip[i]]);
+const IL = [['TUR', /^(İstanbul|Kocaeli|Yalova|Çanakkale)$/, 'CYN'], ['TUR', /^(Adana|Mersin|Osmaniye|Kilis|Hatay)$/, 'SYR'], ['TUR', /^(Antalya|Muğla)$/, 'ITA'], ['TUR', /^(Kars|Iğdır)$/, 'ARM'], ['TUR', /^(Ardahan|Artvin)$/, 'GEO'], ['GEO', /./, 'GEO'], ['ARM', /./, 'ARM'], ['AUT', /./, 'AUT'], ['SAU', /^(Mekke|Medine|Tebük|El Baha)/, 'KOS'], ['CHN', /./, (q) => q === 'PRK' ? 'CHN' : q], ['CZE', /./, 'CZE'], ['SVK', /./, 'CZE'], ['MMR', /./, 'IND']];
+const ulke = HJ.ulkeler.map(u => u.k), sonuc = s.map((q, p) => { const m = ulke[h.ulke[p]], il = HJ.iller[HJ.il[p]], r = IL.find(([k, x]) => k === m && x.test(il)); return r ? typeof r[2] === 'function' ? r[2](q) : r[2] : q; });
+const rl = []; let s0 = sonuc[0], k = 0; for (const c of sonuc) if (c === s0) k++; else { rl.push(s0, k); s0 = c; k = 1; } rl.push(s0, k); const sozluk = [...new Set(sonuc)];
+fs.writeFileSync(KOK + '/veri/1920.json', JSON.stringify({ yil: 1920, kaynak: d.kaynak, kod: sozluk, sahip: rl.map((q, i) => i % 2 ? q : sozluk.indexOf(q)) })); console.log('ülke', sozluk.length, 'boy', fs.statSync(KOK + '/veri/1920.json').size);

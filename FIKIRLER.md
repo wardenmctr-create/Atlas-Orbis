@@ -179,3 +179,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Haritanın fotoğrafını çek: ülkenin topu, adı ve tarihiyle tek resim, arkadaşa yolla
 - [x] Sohbette gerçek cevaplar: korku, silah sayısı, petrol, tahıl, dost, düşman, sır saklama, saldırı planını sızdırma, şiir
 - [x] Yeni emirler: savaş özeti, iki cepheden saldır, komşularla zirve, seçim yaptır, elektrik sat, generali görevden al
+- [x] 1920 Kurtuluş Savaşı senaryosu: 10 Ağustos 1920, işgal altındaki Ege ve İstanbul, yirmi altı tarihî karar, kendi kendine yürüyen tarih
