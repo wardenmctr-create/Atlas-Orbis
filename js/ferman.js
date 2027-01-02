@@ -25,6 +25,9 @@ export const FERMAN = {
   ulasim: ['Ucuz ulaşım', /(otobus|ulasim|tren bilet|kopru gecis|dolmus)\w* .*(bedava|ucuz|ucretsiz|indirim)/, .6, 2, { halk: 5 }, 0, 0, ['Biletler ucuzladı. Emekliler sabah altıda yola çıktı, nereye gittikleri bilinmiyor.', 'Ulaşım bedava. Otobüs şoförleri "iki koltuk ileri" demekten sesini kaybetti.']],
   net: ['Ucuz internet', /internet\w* .*(hizlandir|ucuz|bedava|ucretsiz)/, .6, 2, { halk: 4, aydin: 3 }, .0003, 1, ['İnternet hızlandı. Ülkece ilk iş kedi videosu izlendi.', 'Fiber kablolar köylere ulaştı, muhtarlar grup kurdu.'], [0]],
   yas: ['Millî yas', /(milli |ulusal )?yas ilan/, 0, 1, { halk: 2 }, 0, 1, ['Bayraklar yarıya indi, şehirler bir dakika sustu.', 'Yas ilan edildi. Sirenler çaldı, arabalar durdu.']],
+  gurbet: ['Yurda dönüş çağrısı', /gurbetci/, .5, 2, { halk: 4, tuccar: 2 }, .0002, 0, ['İlk uçak indi. Bavullardan biri sucukla, biri çikolatayla doluydu.', 'Çağrı karşılık buldu. Havaalanında üç davul, bir zurna var.']],
+  beyin: ['Beyin göçü paketi', /beyin goc|(bilim insan|akademisyen|muhendis)\w* .*(geri|kacma|gitme|tut)/, .7, 1, { aydin: 7 }, .0004, 0, ['Laboratuvarlara kaynak geldi. Giden iki profesör bavulu geri açtı.', 'Genç mühendislere sözleşme verildi. Vize kuyruğu biraz kısaldı.']],
+  gazi: ['Gazilere destek', /(yarali|gazi|sehit)\w* .*(getir|destek|maas|para|bak|yardim)/, .3, 2, { asker: 6, halk: 2 }, 0, 0, ['Hastaneye yeni kanat açıldı. İlk ziyaretçi bir bölük asker oldu.', 'Gazilere maaş bağlandı. Kahvede hesabı artık onlar ödüyor.']],
   torba: ['Köylüye destek', /koylu\w* .*(destek|para|borc\w* sil)|ciftci\w* borc\w* sil/, .8, 3, { halk: 6, tuccar: -3 }, 0, 0, ['Köylünün borcu silindi. Kahvede çaylar o gün muhtardandı.', 'Borç defterleri yakıldı, banka müdürleri kenardan izledi.']]
 };
 export const fermanBul = (m, cag = 0) => Object.keys(FERMAN).find(k => FERMAN[k][1].test(m) && (!FERMAN[k][8] || FERMAN[k][8].includes(cag)));

@@ -173,3 +173,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Sohbette gerçek pazarlık: teklif, karşı teklif, indirim, "anlaştık"; para, borç, toprak, kaynak, silah, ambargo, savaş, geçiş izni
 - [x] Ülkeler kendileri de pazarlık getirir: petrol, tank, ambargo, batınca şehir satma; parası alınan ambargoyu kaldırmak itibar yer
 - [x] Kayıt yuvaları: ad vererek saklama, yeni oyunda eskisi silinmez, her yılbaşı kendiliğinden kopya
+- [x] Emirle oyun yönetimi: koyu tema, uydu harita, kayıtlar, hız; boykot, yurda dönüş, beyin göçü, gazilere destek
