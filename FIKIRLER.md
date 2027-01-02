@@ -181,3 +181,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Yeni emirler: savaş özeti, iki cepheden saldır, komşularla zirve, seçim yaptır, elektrik sat, generali görevden al
 - [x] 1920 Kurtuluş Savaşı senaryosu: 10 Ağustos 1920, işgal altındaki Ege ve İstanbul, yirmi altı tarihî karar, kendi kendine yürüyen tarih
 - [x] Tarihî görevler: senaryoya ve ülkeye özel 38 görev dörtlüsü, geri kalan ülkelere genel dörtlü; 1914 ve 1815 haritasında Kars, Batum, Iğdır düzeltildi
+- [x] Uzay yarışı: altı basamak, bütçe, ortak ülke, rakipler; fırlatmayı kontrol odasında kendin yönetirsin, Ay ve Mars sahnesi

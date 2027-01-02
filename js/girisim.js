@@ -50,6 +50,7 @@ export const girisim = {
   girisimler(c = this.ben) { return (this.ek.gir || []).filter(g => g.c === c); },
   /** bir kalıptan ya da yapay zekânın tarifinden proje başlatır. v: oyuncunun ayırdığı para (milyar $) */
   girisimBasla(c, k, { ad = '', v = 0, tarif = null } = {}) {
+    if ((k === 'ay' || k === 'uydu') && c === this.ben && this.uzAcik()) return this.uzButce(Math.max(2, this.uz().bt));
     if (this.cag && ((this.cag === 1985 ? ['yapayzeka', 'ab'] : YOK14).includes(k) || this.cag === 1815 && ['ray', 'petrol'].includes(k))) return [false, `Böyle bir şeyi ${this.cag} yılında kimse duymamış. Mühendisler birbirine baktı.`]; const C = this.C[c], G = this.ek.gir ||= [], q = GIRISIM[k]; if ((q ? q[3] : (tarif || tahmin(C, ad)).gun || 90) > 60 && this.girisimler(c).filter(g => g.bit - g.bas > 60).length >= 6) return [false, 'Aynı anda en çok 6 proje yürür. Ekonomi, Projeler bölümünden birini iptal et ya da bitmesini bekle.']; if (q && G.some(g => g.c === c && g.k === k)) return [false, `${q[0]} zaten sürüyor.`]; if (k === 'nukleer' && (C.nuk || 'USA RUS CHN GBR FRA IND PAK ISR PRK'.includes(C.k))) return [false, 'Zaten nükleer silahın var.'];
     if (!q && !tarif) tarif = tahmin(C, ad);
     const T = tarif || {}, gerek = q ? Math.max(.05, C.gsyh * q[2] / 1000) : Math.max(.03, T.bedel ? Math.min(T.bedel, C.gsyh * .03) : C.gsyh * .0008), u = v > 0 ? v : gerek, or = u / gerek, n = (this.ek.girS ||= {})[c + k] || 0; if (u > C.para + Math.max(.5, C.gsyh * .025)) return [false, `Bunun için ${tr(u)} milyar $ lazım. Hazinen ve gelecek gelirin yetmez.`];
