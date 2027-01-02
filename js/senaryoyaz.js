@@ -30,6 +30,6 @@ export const gunYol = o => { const s = o.ek.gs, c = o.C[o.ben]; if (!s) return 0
 /** bittiyse puanı döner */
 export function gunBak(o) { const s = o.ek.gs; if (!s || s.puan !== undefined) return null; const y = o.var(o.ben) ? gunYol(o) : 0; if (y < 1 && o.gun < s.bit && o.var(o.ben)) return null; s.puan = Math.round(y >= 1 ? 600 + 400 * cl((s.bit - o.gun) / 365, 0, 1) : 600 * y); s.son = o.gun - s.g0; return s; }
 const imza = (t, u, p) => (ozut(`${t}|${u}|${p}|orbis`) % 46656).toString(36).toUpperCase().padStart(3, '0');
-export const gunMetin = o => { const s = o.ek.gs, k = o.C[o.ben].k, n = Math.round(s.puan / 200); return `Atlas Orbis ${s.t}\n${o.C[o.ben].ad}: ${GT[s.tur][0]}\n${'🟩'.repeat(n)}${'⬜'.repeat(5 - n)} ${s.puan}/1000 (${s.son} gün)\nKod: ${k}-${s.puan}-${imza(s.t, k, s.puan)}`; };
+export const gunMetin = (o, ad = '') => { const s = o.ek.gs, k = o.C[o.ben].k, n = Math.round(s.puan / 200); return `Atlas Orbis ${s.t}\n${ad ? `Oyuncu: ${ad}\n` : ''}${o.C[o.ben].ad}: ${GT[s.tur][0]}\n${'🟩'.repeat(n)}${'⬜'.repeat(5 - n)} ${s.puan}/1000 (${s.son} gün)\nKod: ${k}-${s.puan}-${imza(s.t, k, s.puan)}`; };
 /** arkadaşın yolladığı metindeki kod doğru mu */
 export function gunDenetle(m) { const t = /(\d{4}-\d\d-\d\d)/.exec(m)?.[1], k = /([A-Z]{3})-(\d{1,4})-([0-9A-Z]{3})\b/.exec(m); return !t || !k ? null : { t, k: k[1], p: +k[2], ok: imza(t, k[1], +k[2]) === k[3] }; }

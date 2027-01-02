@@ -197,3 +197,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] "Barış yap" alınan toprağı sormadan geri vermiyor; karşı taraf hepsini vermezse verebileceği kısmı söylüyor ("verdiklerini al")
 - [x] Savaş soruları: "barış isterler mi", "savaş ne zaman biter", "ne kadar kaybettik", "Halep kimde"; "hepsini al", "Almanya'dan silah al"
 - [x] Tarihî emirler: cihat, tekâlif-i milliye, kuvâ-yi milliye, kağnı kolları, halifelik; terfi, sansür, meclisi topla; "Yunanları denize dök", "Çanakkale'de durdur", "kafkasya cephesine asker yolla"
+- [x] Arkadaş ligi: günün görevinden gelen kodlar tabloya giriyor, hafta / gün / hepsi sıralaması, tek mesajla tablo paylaşma, sunucu gerektirmez
