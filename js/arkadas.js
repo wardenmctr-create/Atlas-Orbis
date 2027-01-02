@@ -17,7 +17,7 @@ export async function dosyaYolla(b, ad) {
 }
 export async function metinYolla(m) { if (globalThis.Telefon?.metin) { Telefon.metin(m); return 'Paylaşma ekranı açılıyor.'; } try { await navigator.clipboard.writeText(m); return 'Kopyalandı, istediğin yere yapıştır.'; } catch { return ''; } }
 /** dünya devredilince eski oyuncuya ait defterler silinir */
-export function oyuncuSil(o) { o.ben = -1; Object.assign(o, { hedefler: [], olay: null, teklifler: [], sohbet: { no: 0, l: [], kota: {} } }); for (const k of ['surgun', 'koal', 'krz', 'haf', 'senet', 'engel', 'bask', 'halk', 'durum', 'foto', 'fotG', 'terc', 'kroki', 'katla', 'gs', 'sira', 'anit', 'el', 'joker', 'blof', 'iki']) delete o.ek[k]; for (const c of o.C) c.oyuncu = 0; o.katKur(); }
+export function oyuncuSil(o) { o.ben = -1; Object.assign(o, { hedefler: [], olay: null, teklifler: [], sohbet: { no: 0, l: [], kota: {} } }); for (const k of ['surgun', 'koal', 'krz', 'haf', 'senet', 'engel', 'bask', 'halk', 'durum', 'foto', 'fotG', 'terc', 'kroki', 'katla', 'gs', 'sira', 'odl', 'anit', 'el', 'joker', 'blof', 'iki']) delete o.ek[k]; for (const c of o.C) c.oyuncu = 0; o.katKur(); }
 
 export function arkadasKur(A) {
   const { es, soru, haber, bayrak, dur, kaydet } = A, O = () => A.oyun(); const ad = { al() { try { return localStorage.getItem('ao-ad') || ''; } catch { return ''; } }, yaz(v) { try { localStorage.setItem('ao-ad', v); } catch {} } };

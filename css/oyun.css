@@ -140,3 +140,5 @@ body.panelli #haberler div:not(:last-child){display:none}
 
 .cubuk + .iki { margin-top: 8px; }
 .lig { list-style: none; margin: 8px 0; padding: 0; } .lig li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; column-gap: 8px; padding: 8px; border-bottom: 1px solid var(--cizgi, #0002); } .lig li i { grid-row: span 2; font-style: normal; font-weight: 800; font-size: 18px; text-align: center; } .lig li small { grid-column: 2; font-size: 13px; opacity: .8; } .lig li span { grid-column: 3; grid-row: 1 / span 2; font-weight: 800; font-size: 18px; } .lig li.ben { background: var(--zemin); border-radius: 8px; }
+.odlO{display:grid;gap:8px;margin:10px 0}.odlO button{display:block;width:100%;min-height:58px;padding:10px 14px;text-align:left;border:1px solid var(--cizgi);border-radius:12px;background:var(--zemin);color:inherit;font:inherit}.odlO b{display:block;font-size:17px}.odlO span{display:block;font-size:14px;line-height:1.3;color:var(--ikincil)}
+.ligO{margin:8px 0;padding:8px 10px;border:1px solid var(--cizgi);border-radius:10px;font-size:14px;line-height:1.35}

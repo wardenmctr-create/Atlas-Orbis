@@ -209,3 +209,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Başkentini ya da parasını kaybeden ülke çok daha yavaş asker topluyor
 - [x] İki bölümlü olaylar: mucit, define, sığınan muhalif, köy devleti, gazeteci, papağan, marş; seçim aylar sonra geri dönüyor
 - [x] Komşu krizleri altı farklı sebepten çıkıyor, karşı taraf para, gümrük ya da ordunu küçültmeni istiyor; aynı komşu arka arkaya gelmiyor
+- [x] Hedefin ödülü üç kutudan seçiliyor (kasa, şenlik, sanayi, akademi, gönüllü, sancak, dostluk turu); yeni hedef türleri ve "Değiştir" düğmesi
+- [x] Çökmüş ülkenin boş yere hedef tamamlaması düzeltildi
