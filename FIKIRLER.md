@@ -191,3 +191,6 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Olumsuz emirler ("ittifakı bozma", "asker toplama"), yön tarifiyle asker kaydırma, rapor, anlamadığı işe para harcamadan önce sorma
 - [x] Panel açılınca haritanın yarım kalması (siyah şerit) kökünden çözüldü
 - [x] Sohbet: saldırma, geri çek, ne kadar verirsin, az, cimri, yemeğe gel, toprak ver, silah sat, dün ne dedin gibi yeni konular ve önceki cümleyi hatırlama
+- [x] Emirler birbirini hatırlıyor: "aynısını Gürcistan'a da yap", "20 tane daha", "biraz düşür", "eski haline getir", "onunla ittifak yap"
+- [x] "İptal et": sipariş, vergi, proje, bekleyen emir ve yürüyüş geri alınıyor; siparişe iptal düğmesi
+- [x] "100 milyon gönder" artık milyar göndermiyor, küçük paralar milyonla yazılıyor; "kaç tankım var" tek sayı söylüyor
