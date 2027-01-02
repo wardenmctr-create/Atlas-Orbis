@@ -170,3 +170,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Başka ülkeye silah satma; lider adıyla, konuşma diliyle yazılan emirler
 - [x] Fermanlar: genel af, memur zammı, yaz saati gibi 24 anlık iç emir
 - [x] Sohbette havadan sudan konuşma: 65 ülkenin sofrası, sporu, müziği, günü; konu dışı söze anlamlı cevap
+- [x] Sohbette gerçek pazarlık: teklif, karşı teklif, indirim, "anlaştık"; para, borç, toprak, kaynak, silah, ambargo, savaş, geçiş izni
