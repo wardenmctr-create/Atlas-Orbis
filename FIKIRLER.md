@@ -223,4 +223,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Sohbette birlik ve pakt: davet et, kapılarını çal, memnuniyet sor, oylama yokla; gerçek sebebi söylerler
 - [x] Cephe anları: savaşta kendi kolordunun başına gelen, yeri belli 11 seçimli olay; seçim taarruzu hızlandırır, durdurur ya da birliği değiştirir
 - [x] Ulusal hünerler: 130'dan fazla ülkenin kendine özgü, yılda bir kullanılan gücü (Çay diplomasisi, General Kış…); botlar da kullanır
+- [x] 77 ülkeye daha kendine özel dört tarihî görev, bitirene ikinci ve üçüncü perde
 - [x] Çılgın projeler: 31 yeri belli dev iş (Kanal İstanbul, Bering Tüneli, Süveyş…) ve sıfırdan şehir; haritada uzar, olay çıkarır, ortak ister, geliri toprağı tutana gider, botlar da yapar

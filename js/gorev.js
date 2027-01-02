@@ -1,4 +1,5 @@
 // Tarihî görevler: her senaryoda, her ülkeye dört büyük görev. Ülkeye özel yazılmamışsa genel dörtlü gelir.
+import { EK, PERDE } from './gorevek.js'; 
 const gn = (o, d) => { const [g, a, y] = d.split('.').map(Number); return Math.round((Date.UTC(y, a - 1, g) - o.tarih(0).getTime()) / 864e5); };
 const i_ = (o, k) => o.ix.get(k), yari = (a, b) => b > 0 ? Math.max(0, Math.min(1, a / b)) : 0;
 const bizde = (o, p) => o.efendi(o.sahip[p]) === o.ben && o.efendi(o.hakim[p]) === o.ben;
@@ -75,18 +76,30 @@ const GENEL = [
   ['Uzun barış', () => 'Altı yıl boyunca hiç savaşma; savaş çıkarsa sayaç baştan başlar', o => yari(o.gun - (o.ek.tg.sv || 0), 2190)],
   ['Gelecek nesil', () => 'Ekonomini iki katına çıkar', o => buyut(o, 2)]
 ];
+const ordu = (o, n) => { const f = c => c.ordu * c.teknik, g = f(o.C[o.ben]); let s = 1; for (const c of o.C) if (c.parca && c.usta < 0 && c.i !== o.ben && f(c) > g) s++; return s <= n ? 1 : n / s; };
+const KOS = { b: () => baskent, s: () => sessiz, h: a => o => o.C[o.ben].istikrar >= +a, u: a => o => ulke(o, a) > .9, t: a => o => ulke(o, a) > .99, x: a => o => savasiz(o, a) };
+/** kısa yazımın ölçüleri */
+const OLC = {
+  sira: a => o => sira(o, +a), sirah: () => o => sira(o, o.ek.tg.b.h), tic: a => o => tic(o, +a), dost: a => { const [n, e] = a.split(' '); return o => dost(o, +n, +(e || 40)); }, bilim: a => o => bilim(o, +a), huzur: a => o => huzur(o, +a), buyut: a => o => buyut(o, +a), ulke: a => { const [k, n] = a.split(' '); return U(k, +n); }, il: a => I(new RegExp(`^(${a})$`)), ordu: a => o => ordu(o, +a),
+  ara: a => o => { const L = a.split(',').map(x => x.split(' ')).filter(([k]) => o.ix.has(k) && o.var(i_(o, k))); return L.length ? Math.min(...L.map(([k, n]) => ara(o, k, +n))) : -1; }, mega: a => o => megaYol(o, a), sarki: () => o => (o.ek.srkS || []).some(x => x[1] === o.ben && x[0] >= o.tarih(o.ek.tg.g0).getUTCFullYear()), rek: () => o => o.hrk().L.some(e => e.rek && o.eserSahip(e) === o.ben) ? 1 : Math.max(0, ...o.hrk().L.filter(e => e.c === o.ben && e.bit > o.gun).map(e => (o.gun - e.bas) / (e.bit - e.bas) * .95)), eser: a => o => yari(o.eserleri(o.ben).length, +a), uz: a => o => yari(o.uzSeviye(o.ben), +a), alan: a => o => yari(o.C[o.ben].alan / (o.ek.tg.b.al ||= o.C[o.ben].alan) - 1, a - 1), sessiz: a => o => a ? savasiz(o, a) ? 1 : .2 : sessiz(o) ? 1 : .6, bar: a => o => savasiz(o, a) ? 1 : .4,
+  dayan: a => { const [d, k] = a.split(' '); return dayan(d, k.startsWith('sira') ? o => sira(o, +k.slice(4)) === 1 : KOS[k[0]](k.slice(1))); }, masa: a => o => yari(Math.max(o.ek.org ? Object.keys(o.ek.org.gv || {}).length : 0, o.C.filter(c => c.parca && c.usta < 0 && c.i !== o.ben && o.muttefik(o.ben, c.i)).length), +a), uzun: a => o => yari(o.gun - Math.max(o.ek.tg.g0, o.ek.tg.sv || 0), +a), alkis: () => o => Math.max(+OLC.sarki()(o), OLC.rek()(o))
+};
+const megaYol = (o, k) => { let v = 0; for (const q of o.ek.mg?.L || []) if ((q.c === o.ben || q.o === o.ben) && (!k || q.k === k) && q.bas >= o.ek.tg.g0) v = Math.max(v, q.bit ? 1 : q.v * .99); return v; };
+const olcu = s => { const P = s.split(',').reduce((a, x) => (/^[A-Z]{3} /.test(x) ? a[a.length - 1] += ',' + x : a.push(x), a), []).map(x => { const i = x.indexOf(' '); return OLC[i < 0 ? x : x.slice(0, i)](i < 0 ? '' : x.slice(i + 1)); }); return P.length === 1 ? P[0] : o => P.reduce((t, f) => t + f(o), 0) / P.length; };
+{ let y; for (const l of EK.split('\n')) { const b = /^(\d+) ([A-Z]{3})$/.exec(l); if (b) { y = (T[b[1]] ||= {})[b[2]] = []; continue; } const [ad, m, s, son] = l.split('|'); y.push(son ? [ad, m, olcu(s), son] : [ad, m, olcu(s)]); } }
+const PER = PERDE.map(p => p.map(([ad, m, s]) => [ad, o => m.replace('{h}', o.ek.tg.b.h), olcu(s)]));
 export const ozelGorev = (cag, k) => T[cag || 0]?.[k];
 export const TGT = T;
-const kimin = o => T[o.cag || 0]?.[o.C[o.ben].k] || GENEL;
+const kimin = o => o.ek.tg?.p > 1 ? PER[o.ek.tg.p - 2] : T[o.cag || 0]?.[o.C[o.ben].k] || GENEL;
 export const gorevler = {
   tgKur() { const B = this.ben, c = this.C[B]; if (this.ek.tg?.c === B) return this.ek.tg; let s = 1; for (const x of this.C) if (x.parca && x.usta < 0 && x.gsyh > c.gsyh) s++; return this.ek.tg = { c: B, g0: this.gun, d: [0, 0, 0, 0], b: { g: c.gsyh, sira: s, h: Math.max(1, s > 60 ? s - 20 : s > 20 ? s - 8 : s - 3), ar: Object.values(c.ar || {}).filter(x => x === 1).length } }; },
   /** görevlerin görünen hâli: [{ad, metin, y, d, son}]; d: 0 sürüyor, 1 bitti, -1 kaçtı */
   tgListe() { const t = this.tgKur(); return kimin(this).map(([ad, m, f, son], i) => ({ ad, metin: typeof m === 'function' ? m(this) : m, y: t.d[i] > 0 ? 1 : t.d[i] < 0 ? 0 : Math.max(0, f(this)), d: Math.sign(t.d[i]), son: son && gn(this, son) })); },
   tgGunu() {
-    if (this.ben < 0 || !this.var(this.ben) || this.gun % 15 !== 7) return; const t = this.tgKur(), c = this.C[this.ben]; if (this.savasta(this.ben).length) t.sv = this.gun; if (t.d.every(x => x)) return;
+    if (this.ben < 0 || !this.var(this.ben) || this.gun % 15 !== 7) return; const t = this.tgKur(), c = this.C[this.ben]; if (this.savasta(this.ben).length) t.sv = this.gun; if (t.d.every(x => x)) { if ((t.p || 1) <= PER.length && this.gun - Math.max(...t.d.map(Math.abs), t.sonG || 0) > 20) { const p = (t.p || 1) + 1, sv = t.sv; delete this.ek.tg; const n = this.tgKur(); n.p = p; if (sv) n.sv = sv; this.yaz(`${p}. perde açıldı: dört yeni tarihî görev seni bekliyor.`, 'zafer', [this.ben]); } return; }
     kimin(this).forEach(([ad, , f, son], i) => { if (t.d[i]) return; const v = f(this);
       if (v >= 1) { t.d[i] = this.gun || 1; const pa = c.gsyh * .012; c.para += pa; c.istikrar = Math.min(100, c.istikrar + 5); this.puan += 250; this.yaz(`Tarihî görev tamam: "${ad}". Hazineye ${pa.toLocaleString('tr', { maximumFractionDigits: pa < 10 ? 1 : 0 })} milyar $ ve istikrar geldi.`, 'zafer', [this.ben]); }
-      else if (v < 0 || son && this.gun > gn(this, son)) { t.d[i] = -1; this.yaz(`"${ad}" görevi kaçtı. Tarih başka bir sayfadan devam ediyor.`, 'olay', [this.ben]); } });
-    if (t.d.every(x => x > 0)) { this.basar('tarihci'); this.puan += 1000; }
+      else if (v < 0 || son && this.gun > gn(this, son)) { t.d[i] = -1; t.sonG = this.gun; this.yaz(`"${ad}" görevi kaçtı. Tarih başka bir sayfadan devam ediyor.`, 'olay', [this.ben]); } });
+    if (t.d.every(x => x > 0)) { this.basar((t.p || 1) > 1 ? 'perde' : 'tarihci'); this.puan += 1000; }
   }
 };
