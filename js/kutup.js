@@ -15,6 +15,8 @@ const KRIZ = [
 ];
 const yan = (o, c) => o.ek.kut?.U?.[c], lid = o => o.ek.kut?.L;
 export const kutup = {
+  /** 1985: Doğu Almanya duvarı kendi isteğiyle açar */
+  duvarAc() { return [true, OLAYLAR.th1985duvar.s[0][2](this, {})]; },
   kutG() { return Math.round(this.ek.kut?.g || 0); }, kutAsama() { const g = this.kutG(); return ASAMA.find(a => g < a[0]); },
   /** ülkenin bloğu: 0, 1 ya da -1 */
   kutYan(c) { return yan(this, this.efendi(c)) ?? -1; },
