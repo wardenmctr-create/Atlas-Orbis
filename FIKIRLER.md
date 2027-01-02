@@ -168,3 +168,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Oyunun filmi: ileri geri sarma ve video olarak yollama
 - [x] Ülkelerin devirleri: ekonomik atılım, durgunluk, iç karışıklık ve komşu karışınca taraf seçme
 - [x] Başka ülkeye silah satma; lider adıyla, konuşma diliyle yazılan emirler
+- [x] Fermanlar: genel af, memur zammı, yaz saati gibi 24 anlık iç emir
