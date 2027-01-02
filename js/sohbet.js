@@ -1,5 +1,5 @@
 // Atlas Messages'ın beyni: ülkeler mesajlara yapay zekâ ile (açıksa) ya da duruma bakan çevrimdışı akılla karşılık verir. Kimse cevap vermek zorunda değildir.
-import { sade, claudeSor } from './komut.js'; import { ulkeBul } from './emir.js'; import { PLAN, dosya, yapabilir, eylemYap, planKoy, unutma, ekli } from './beyin.js'; import { yanitla, ilkSoz } from './yerel.js'; import { dalas, engelli, senetler } from './sosyal.js';
+import { sade, claudeSor } from './komut.js'; import { ulkeBul } from './emir.js'; import { PLAN, dosya, yapabilir, eylemYap, planKoy, unutma, ekli } from './beyin.js'; import { yanitla, ilkSoz, sec } from './yerel.js'; import { dalas, engelli, senetler } from './sosyal.js'; import { pazarlikIlk } from './pazarlik.js';
 export const EN_COK = 8;
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 export const bul = (o, id) => o.sohbet.l.find(s => s.id === id);
@@ -71,4 +71,5 @@ export async function cevapla(o, s, yazi, yerel = 0) {
 /** ülke kendiliğinden yazar (pencere açılmaz, yalnız sohbet düğmesinde sayı çıkar) */
 export function yazdir(o, i, m) { if (!o.var(i) || i === o.ben || !m || engelli(o, i)) return; const s = ac(o, [i]); ekle(o, s, i, m); s.yeni++; o.ek.ilkG = o.gun; }
 /** 10 günde bir: oyuncuyu ilgilendiren yeni olaydan sonra ilgili ülke yazabilir */
-export function ilkBak(o) { const E = o.ek, g0 = E.ilkBak ?? o.gun; E.ilkBak = o.gun - 1; if (o.gun - (E.ilkG ?? -99) < 25) return false; for (const g of o.gunluk.filter(g => g.g > g0).reverse()) { const r = ilkSoz(o, g); if (r) { yazdir(o, ...r); return true; } } return false; }
+export function ilkBak(o) { const E = o.ek, g0 = E.ilkBak ?? o.gun; E.ilkBak = o.gun - 1; if (o.gun - (E.ilkG ?? -99) < 25) return false; for (const g of o.gunluk.filter(g => g.g > g0).reverse()) { const r = ilkSoz(o, g); if (r) { yazdir(o, ...r); return true; } }
+  if (o.gun - (E.pzG ??= o.gun - 20) > 55 && Math.random() < .3 && !o.sohbet.l.some(s => s.paz?.kendi && o.gun - s.paz.g < 30)) { E.pzG = o.gun; const r = pazarlikIlk(o, (k, l) => sec(o, k, l)); if (r && !engelli(o, r[0])) { yazdir(o, r[0], r[1]); const s = ac(o, [r[0]]); s.paz = { ...r[2], i: r[0], g: o.gun }; return true; } } return false; }

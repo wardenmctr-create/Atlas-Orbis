@@ -171,3 +171,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Fermanlar: genel af, memur zammı, yaz saati gibi 24 anlık iç emir
 - [x] Sohbette havadan sudan konuşma: 65 ülkenin sofrası, sporu, müziği, günü; konu dışı söze anlamlı cevap
 - [x] Sohbette gerçek pazarlık: teklif, karşı teklif, indirim, "anlaştık"; para, borç, toprak, kaynak, silah, ambargo, savaş, geçiş izni
+- [x] Ülkeler kendileri de pazarlık getirir: petrol, tank, ambargo, batınca şehir satma; parası alınan ambargoyu kaldırmak itibar yer
