@@ -198,3 +198,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Savaş soruları: "barış isterler mi", "savaş ne zaman biter", "ne kadar kaybettik", "Halep kimde"; "hepsini al", "Almanya'dan silah al"
 - [x] Tarihî emirler: cihat, tekâlif-i milliye, kuvâ-yi milliye, kağnı kolları, halifelik; terfi, sansür, meclisi topla; "Yunanları denize dök", "Çanakkale'de durdur", "kafkasya cephesine asker yolla"
 - [x] Arkadaş ligi: günün görevinden gelen kodlar tabloya giriyor, hafta / gün / hepsi sıralaması, tek mesajla tablo paylaşma, sunucu gerektirmez
+- [x] Uzak sömürgeler savaş masasında daha az sayılıyor; haritada olmayan ülkenin toprağına saldırılabiliyor (1815'te "Belçika'yı al")
+- [x] 1815/1938/1985 emirleri: Waterloo, Maginot, top dök, süvari birliği, perestroyka, Küba'ya füze yerleştir; ordusu biten ülkede bozuk sayı hatası giderildi

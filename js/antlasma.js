@@ -9,7 +9,7 @@ export const MADDE = {
 };
 export const antlasma = {
   /** masadaki durum: bütün cephe ya da karşındaki ülkenin kendi çöküşü, hangisi büyükse. Dostları güçlüyse biraz daha direnir */
-  masaDurum(ben, s, r) { const d = this.durum(ben, s), t = this.taraf(ben, s), K = s[t], B = s[t === 'A' ? 'B' : 'A']; let a = 0, n = 0; for (let p = 0; p < this.h.n; p++) if (this.efendi(this.sahip[p]) === r) { const w = this.h.nufus[p] + this.h.alan[p] * 20; n += w; if (K.includes(this.efendi(this.hakim[p]))) a += w; } const g = l => l.reduce((q, x) => q + this.C[x].ordu, 1); return cl(Math.max(d, a ? 96 * a / n + Math.min(0, 10 * Math.log10(g(K) / g(B))) : d), -100, 100); },
+  masaDurum(ben, s, r) { const d = this.durum(ben, s), t = this.taraf(ben, s), K = s[t], B = s[t === 'A' ? 'B' : 'A']; let a = 0, n = 0; for (let p = 0; p < this.h.n; p++) if (this.efendi(this.sahip[p]) === r) { const w = this.agirlik(p, r); n += w; if (K.includes(this.efendi(this.hakim[p]))) a += w; } const g = l => l.reduce((q, x) => q + this.C[x].ordu, 1); return cl(Math.max(d, a ? 96 * a / n + Math.min(0, 10 * Math.log10(g(K) / g(B))) : d), -100, 100); },
   /** küçük ülkeyi bağlamak kolay, dev bir ülkeyi bağlamak çok zor */
   maddeBedel(ben, r, mad = []) { const A = this.C[ben], B = this.C[r], k = cl(Math.pow((B.nufus + 1) / (A.nufus + 1), .3), .6, 1.7); return mad.reduce((t, m) => t + (MADDE[m]?.[2] || 0) * (m === 'bagla' ? k : 1), 0); },
   maddeOlur(r, m) { const C = this.C[r]; return m === 'ittifak' ? this.C.some(x => x.parca && x.i !== r && this.muttefik(r, x.i)) : m === 'silah' ? C.ordu > 1 && !(C.silah?.g > this.gun) : true; },
