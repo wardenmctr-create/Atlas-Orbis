@@ -214,3 +214,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Komşu felaketleri ve şantaj farklı biçimlerde geliyor; "hep ekip yolla, bana sorma" seçeneği
 - [x] Emir: hedef değiştir, ödül al, teklife bak, zayıf yeri sor, mayın döşe, birlikte saldır (müttefik değilse ona saldırmaz), komşulara yardım
 - [x] Ülken işgal edilince: dağa çık (direniş gücü, sabotaj, çağrı, genel ayaklanma), sürgüne git ya da teslim ol; bir yıl beklersen savaş kendiliğinden biter
+- [x] Botların işgal altındaki ülkeleri de ayaklanır; işgalci oyuncu bir ay önceden uyarılır
+- [x] Dostluk maçı, "bana saldırır mı", "kim kazanıyor", "X ay bekle sonra…", "donanmayı gezdir" emirleri
