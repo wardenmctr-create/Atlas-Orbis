@@ -167,3 +167,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] 1985 Soğuk Savaş senaryosu: NATO ve Varşova Paktı, iki Almanya, süren savaşlar, on iki tarihî karar
 - [x] Oyunun filmi: ileri geri sarma ve video olarak yollama
 - [x] Ülkelerin devirleri: ekonomik atılım, durgunluk, iç karışıklık ve komşu karışınca taraf seçme
+- [x] Başka ülkeye silah satma; lider adıyla, konuşma diliyle yazılan emirler
