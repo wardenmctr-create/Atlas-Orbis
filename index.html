@@ -9,12 +9,13 @@
 <div id="yukleme"><h1>Atlas Orbis</h1><p id="yuzde">Harita yükleniyor</p><progress id="ilerleme" max="100" value="0"></progress></div>
 <section id="giris" hidden>
   <h1>Atlas Orbis</h1><p>Haritadan ülkene dokun ya da listeden bul.</p>
-  <input id="ulkeAra" type="search" placeholder="Ülke ara" autocomplete="off" aria-label="Ülke ara">
+  <div class="araS"><input id="ulkeAra" type="search" placeholder="Ülke ara" autocomplete="off" aria-label="Ülke ara"><button id="onerB">Ülke öner</button></div>
   <div id="ulkeListe"></div>
-  <div id="secilen"></div><button id="kurB">Kendi ülkeni kur</button>
-  <div class="gzs"><label class="gz2">Senaryo<select id="senaryo"><option value="">Bugünün dünyası</option><option value="barut">Barut fıçısı</option><option value="sehir">Tek şehir</option><option value="1815">1815, yüz gün</option><option value="1914">1914, büyük savaş</option><option value="1920">1920, Kurtuluş Savaşı</option><option value="1938">1938, fırtına öncesi</option><option value="1985">1985, Soğuk Savaş</option><option value="yaz">Kendin yaz</option></select></label><label class="gz2">Gazete<select id="gazeteAra"><option value="0">Kapalı</option><option value="30">Her ay</option><option value="90">3 ayda bir</option><option value="180" selected>6 ayda bir</option><option value="365">Yılda bir</option></select></label><label class="gz2" id="yzSec" hidden>Öteki ülkeler<select id="kimOynar"><option value="1">Claude yönetsin</option><option value="">Oyun yönetsin</option></select></label></div>
+  <div id="secilen"></div>
+  <div class="gzs"><label class="gz2">Senaryo<select id="senaryo"><option value="">Bugünün dünyası</option><option value="barut">Barut fıçısı</option><option value="sehir">Tek şehir</option><option value="1815">1815, yüz gün</option><option value="1914">1914, büyük savaş</option><option value="1920">1920, Kurtuluş Savaşı</option><option value="1938">1938, fırtına öncesi</option><option value="1985">1985, Soğuk Savaş</option><option value="yaz">Kendin yaz</option></select></label><div class="gz2"><span>Ya da</span><button id="kurB">Ülkeni kur</button></div><label class="gz2" id="yzSec" hidden>Öteki ülkeler<select id="kimOynar"><option value="1">Claude yönetsin</option><option value="">Oyun yönetsin</option></select></label></div>
   <label class="gz2" id="snKutu" hidden>Senaryon, her satıra bir iş<textarea id="snYaz" rows="6" maxlength="3000"></textarea></label>
-  <div class="iki ufak"><button id="gunS">Günün görevi</button><button id="ligB">Lig</button><button id="kayitB">Kayıtlar</button><button id="dosyaAcB">Dosya aç</button><input id="dosyaG" type="file" hidden></div>
+  <details id="dahaG"><summary>Kayıtlar, günün görevi, lig, gazete</summary><div class="gzs"><label class="gz2">Gazete<select id="gazeteAra"><option value="0">Kapalı</option><option value="30">Her ay</option><option value="90">3 ayda bir</option><option value="180" selected>6 ayda bir</option><option value="365">Yılda bir</option></select></label></div>
+  <div class="iki ufak"><button id="gunS">Günün görevi</button><button id="ligB">Lig</button><button id="kayitB">Kayıtlar</button><button id="dosyaAcB">Dosya aç</button><input id="dosyaG" type="file" hidden></div></details>
   <div class="iki"><button id="devam" hidden>Devam et</button><button id="basla" class="ana" disabled>Oyunu başlat</button></div>
 </section>
 <header id="ust" hidden>
