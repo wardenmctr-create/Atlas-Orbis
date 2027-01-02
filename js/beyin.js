@@ -9,7 +9,6 @@ export function ekli(ad, t) {
 }
 /** sık tekrar eden anlaşma haberleri; sıra güne ve ülkelere bakar, rastgele sayı harcamaz */
 const ANL = {
-  ittifak: [(a, b) => `${a} ile ${b} ittifak kurdu.`, (a, b) => `${a} ve ${ekli(b, 'in')} düşmanları artık ortak, ittifak kurdular.`, (a, b) => `${a} ve ${b} gece yarısı ittifak kurdu, mürekkep sabaha kurumuştu.`, (a, b) => `Generaller el sıkıştı, ${a} ile ${b} ittifak kurdu.`, (a, b) => `${a}, ${ekli(b, 'le')} ittifak kurdu. Komşuları haritaya yeniden bakıyor.`],
   tic: [(a, b) => `${a} ile ${b} serbest ticaret anlaşması imzaladı.`, (a, b) => `${a} ve ${b} arasında gümrük kalktı, sınır kapısında ilk kuyruk oluştu.`, (a, b) => `${ekli(a, 'in')} malları ${ekli(b, 'e')} artık vergisiz giriyor, tersi de geçerli.`, (a, b) => `${a}, ${ekli(b, 'le')} ticaret anlaşması yaptı. İki tarafın tüccarları da kendini kazançlı sanıyor.`, (a, b) => `Uzun pazarlık bitti, ${a} ile ${b} gümrük duvarlarını indirdi.`]
 };
 export function anlasma(o, a, b, t) { const L = ANL[t], A = o.C[a], B = o.C[b]; return L[(o.gun * 7 + a * 3 + b * 5) % L.length](A.ad, B.ad); }
