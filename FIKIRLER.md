@@ -231,3 +231,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Aile defteri: ülkende yaşayan bir ailenin günlüğü, kararlarının evdeki karşılığı ve mektuplar
 - [x] 77 ülkeye daha kendine özel dört tarihî görev, bitirene ikinci ve üçüncü perde
 - [x] Çılgın projeler: 31 yeri belli dev iş (Kanal İstanbul, Bering Tüneli, Süveyş…) ve sıfırdan şehir; haritada uzar, olay çıkarır, ortak ister, geliri toprağı tutana gider, botlar da yapar
+- [x] Maliye bakanı, ordu giderinin iki kez sayılmaması, kendi kendine kapanan açık, 14 ticaret anlaşması, işgal geliri (js/maliye.js)
+- [x] Claude sohbeti: düz yazı biçimi, akan cevap, hata olunca oyunun kendi aklı
