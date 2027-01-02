@@ -188,3 +188,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Bekleyen emirler: para, istikrar, asker, tarih, mevsim, savaş, isyan, afet ve şehir şartları; anlaşılmayan şart uygulanmaz, söylenir
 - [x] Bağlı ülke kurarken bayrağını da tasarla
 - [x] Miras: yedi uzun yol, üç kademe, unvan ve kürsü sahnesi
+- [x] Olumsuz emirler ("ittifakı bozma", "asker toplama"), yön tarifiyle asker kaydırma, rapor, anlamadığı işe para harcamadan önce sorma
+- [x] Panel açılınca haritanın yarım kalması (siyah şerit) kökünden çözüldü
