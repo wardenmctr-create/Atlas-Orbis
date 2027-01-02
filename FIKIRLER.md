@@ -200,3 +200,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Arkadaş ligi: günün görevinden gelen kodlar tabloya giriyor, hafta / gün / hepsi sıralaması, tek mesajla tablo paylaşma, sunucu gerektirmez
 - [x] Uzak sömürgeler savaş masasında daha az sayılıyor; haritada olmayan ülkenin toprağına saldırılabiliyor (1815'te "Belçika'yı al")
 - [x] 1815/1938/1985 emirleri: Waterloo, Maginot, top dök, süvari birliği, perestroyka, Küba'ya füze yerleştir; ordusu biten ülkede bozuk sayı hatası giderildi
+- [x] Devlet bütçesi: okul, yol, sağlık, bilim, kültür ve savunmaya her ay pay (Ekonomi > Bütçe ya da "okullara bütçeden pay ayır"); etkisi birikir, kesilince söner
+- [x] "Enflasyon ne durumda", "ihracatı artır" ve "Amazon'u koru" anlaşılıyor; danışman boşta duran parayı hatırlatıyor

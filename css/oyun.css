@@ -130,6 +130,7 @@ body.panelli #haberler div:not(:last-child){display:none}
 #soru .iki.tek{grid-template-columns:1fr;display:grid}
 .ndn{display:grid;grid-template-columns:38px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--cizgi);line-height:1.35}.ndn b{font-variant-numeric:tabular-nums}.ndn .art{color:var(--iyi)}.ndn .eks{color:var(--yaziV)}.ndn small{color:var(--ikincil);white-space:nowrap}
 .dsv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.dsv span{opacity:.5}.dsc{height:8px;border-radius:4px;background:var(--envY);margin-bottom:6px;overflow:hidden}.dsc i{display:block;height:100%;background:#D93A26}
+.btcO{display:flex;gap:8px;margin:8px 0}.btcO span{flex:1;padding:8px 10px;border:1px solid var(--cizgi);border-radius:10px;font-size:14px;color:var(--ikincil)}.btcO b{display:block;font-size:18px;color:var(--yazi,inherit);font-variant-numeric:tabular-nums}.btcO b.eksi{color:var(--yaziV)}.btcS{padding:10px 0;border-top:1px solid var(--cizgi)}.btcS small{display:block;color:var(--ikincil);font-size:14px;line-height:1.3}.btcS .gb{display:block;margin:6px 0}
 .krS{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--cizgi)}.krS small{display:block;color:var(--ikincil);font-size:14px;line-height:1.3}.krS button{flex:none}
 .pazD{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pazD button{min-height:44px;padding:4px 14px;font-size:15px;flex:1 1 auto}
 .yuz.cb{overflow:visible;background:none}.yuz.cb img{width:100%;height:auto;display:block}
