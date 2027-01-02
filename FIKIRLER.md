@@ -177,3 +177,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Kendi ülkeni kur: ad, renk, 13 desen ve 14 simgeyle bayrak tasarımı, şehir, bölge ya da bütün ülkeden başlama; yeni doğan ülkelere kendi bayrağı
 - [x] Tanınma: kurulan ülkeyi dünya tek tek tanır, elçilik istenir, eski sahip hak iddia eder, yarısı tanıyınca Birleşmiş Milletler
 - [x] Haritanın fotoğrafını çek: ülkenin topu, adı ve tarihiyle tek resim, arkadaşa yolla
+- [x] Sohbette gerçek cevaplar: korku, silah sayısı, petrol, tahıl, dost, düşman, sır saklama, saldırı planını sızdırma, şiir
