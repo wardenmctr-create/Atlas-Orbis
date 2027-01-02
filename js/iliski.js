@@ -11,9 +11,9 @@ export function iliskiGunu(o) {
 /** Claude'un dünya gündemi: sırayla yaşanan, duruma özel gelişmeler */
 function gundem(o) { const q = o.ek.gundem; while (q?.length) { const x = q.shift(); if (!o.var(x.a) || !o.var(x.b) || o.savas(x.a, x.b) || o.gun - x.g > 400) continue; o.iliskiEkle(x.a, x.b, x.d); o.yaz(x.m, 'iliski', [x.a, x.b]); return true; } return false; }
 function olay(o, ana) { if (o.ek.gundem?.length && o.sans() < .22 && gundem(o)) return;
-  const L = o.C.filter(c => c.parca && c.usta < 0), w = c => Math.sqrt(c.gsyh) + 2; let x = o.sans() * L.reduce((t, c) => t + w(c), 0), a = L[0]; if (ana) a = ana; else for (const c of L) if ((x -= w(c)) <= 0) { a = c; break; }
+  const L = o.C.filter(c => c.parca && c.usta < 0 && c.nufus > 500), w = c => Math.sqrt(c.gsyh) + 2; let x = o.sans() * L.reduce((t, c) => t + w(c), 0), a = L[0]; if (ana) a = ana; else for (const c of L) if ((x -= w(c)) <= 0) { a = c; break; }
   const K = new Set([...o.komsuUlkeler(a.i).keys()].map(i => o.efendi(i))); for (const [k, v] of o.iliskiler) if (Math.abs(v) > 15) { const p = k / 4096 | 0, q = k % 4096; if (p === a.i) K.add(q); else if (q === a.i) K.add(p); }
-  const l = [...K].filter(i => i !== a.i && o.var(i) && o.C[i].usta < 0 && !o.savas(a.i, i)); if (!l.length) return; const b = o.C[l[o.sans() * l.length | 0]], v = o.iliski(a.i, b.i), Da = o.dusmanlar(a.i), Db = o.dusmanlar(b.i);
+  const l = [...K].filter(i => i !== a.i && o.var(i) && o.C[i].usta < 0 && o.C[i].nufus > 500 && !o.savas(a.i, i)); if (!l.length) return; const b = o.C[l[o.sans() * l.length | 0]], v = o.iliski(a.i, b.i), Da = o.dusmanlar(a.i), Db = o.dusmanlar(b.i);
   let e = v / 100 * .35 + (o.blokMu(a.i, b.i) ? .35 : 0) - (o.kitle - 1) * .12; for (const d of Da) if (Db.has(d)) e += .6; for (const d of Da) if (o.iliski(b.i, d) > 40) e -= .5; if (o.ambargo.has(a.i * 4096 + b.i) || o.ambargo.has(b.i * 4096 + a.i)) e -= .4;
   const iyi = e + (o.sans() - .5) * 2 > 0, d = (4 + o.sans() * 9) * (iyi ? 1 : o.blokMu(a.i, b.i) ? -.5 : -1); o.iliskiEkle(a.i, b.i, d);
   if (a.i === o.ben || b.i === o.ben || o.sans() < .4) { const [p, q] = !iyi && a.i === o.ben ? [b, a] : [a, b]; o.yaz(sebepli(o, p, q, iyi), 'iliski', [a.i, b.i]); } // kötü işi oyuncu yapmış gibi yazılmaz

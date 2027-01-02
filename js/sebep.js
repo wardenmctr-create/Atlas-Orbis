@@ -1,5 +1,5 @@
 // Ülkeler arası haberlerin sebebi: metin dünyanın o anki hâlinden seçilir, çoğunun küçük de olsa gerçek bir etkisi vardır.
-import { cumle } from './cumle.js';
+import { cumle } from './cumle.js'; import { km } from './kuvvet.js';
 const sec = (o, l) => l[o.sans() * l.length | 0];
 /** a ile b arasında ne oldu: [haber, etki?]. Son kullanılan kalıplar bir süre beklemeye alınır */
 export function sebepli(o, a, b, iyi) {
@@ -23,13 +23,13 @@ export function sebepli(o, a, b, iyi) {
     if (rakip) e(6, 'k4', rakip.ad);
     if (o.ambargo.has(a.i * 4096 + b.i) || o.ambargo.has(b.i * 4096 + a.i)) e(6, 'k5', '');
     if (komsu) { e(4, 'k6', ''); e(3, 'k7', '', () => b.istikrar -= .5); if (a.ordu > b.ordu * 1.4) e(4, 'k8', '', () => b.istikrar -= 1); e(2, 'k9', ''); }
-    if (deniz) e(3, 'k10', '');
+    if (deniz && (() => { const m = o.h.merkez, p = a.baskent, q = b.baskent; return p >= 0 && q >= 0 && km(m[2 * p], m[2 * p + 1], m[2 * q], m[2 * q + 1]) < 2600; })()) e(3, 'k10', '');
     if (b.istikrar < 40) e(4, 'k11', '', () => b.istikrar -= 1);
     if (b.gsyh > 300 && a.gsyh > 100) e(3, 'k12', '', () => { b.buyume -= .0001; });
     e(2, 'k16', ''); e(2, 'k13', '');
     e(2, 'k14', '');
     if (!es) e(2, 'k15', '', () => b.buyume -= .0001);
   }
-  const S = o.ek.sbp ||= [], l = L.filter(x => !S.includes(x[1])), K = l.length ? l : L; let r = o.sans() * K.reduce((t, x) => t + x[0], 0), q = K[0]; for (const x of K) if ((r -= x[0]) <= 0) { q = x; break; } S.push(q[1]); if (S.length > 14) S.shift(); q[3]?.();
+  const S = o.ek.sbp ||= [], bn = a.i === o.ben ? b.i : b.i === o.ben ? a.i : -1, M = bn < 0 ? null : ((o.ek.sbk ||= {})[bn] = (o.ek.sbk[bn] || []).filter(q => o.gun - q[1] < 540)), es0 = M ? L.filter(x => !M.some(q => q[0] === x[1])) : L, l0 = es0.filter(x => !S.includes(x[1])), l = l0.length ? l0 : es0, K = l.length ? l : L; let r = o.sans() * K.reduce((t, x) => t + x[0], 0), q = K[0]; for (const x of K) if ((r -= x[0]) <= 0) { q = x; break; } S.push(q[1]); if (S.length > 14) S.shift(); M?.push([q[1], o.gun]); q[3]?.();
   return cumle(o, q[1], { A, B, sa, sb, d: q[2], l: liman ? liman[0] : '', yan: bitisik, S: sinir() || sb || sa, v: at ? 'taş yol' : es ? 'demiryolu' : 'hızlı tren' });
 }

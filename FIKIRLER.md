@@ -205,3 +205,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Arkadaş ligi: haftanın özeti (lider, en iyi oyun, en çok toparlayan, en sadık oyuncu), paylaşılan metinde de var
 - [x] Sohbet: yeni yıl kutlaması, yardım teklifi, akıl verme, özür isteme, "beni nasıl buluyorsun", sır, fiyat sorma ve yarı fiyat pazarlığı
 - [x] "Maginot hattını aş", "Varşova Paktı'nı topla", "işçileri sustur" emirleri
+- [x] Komşu haberleri tekrar etmiyor (aynı ülkeyle aynı olay bir buçuk yıl beklemede), rakibin sataşmaları çoğaldı, ıssız adalar diplomasi yapmıyor
+- [x] Başkentini ya da parasını kaybeden ülke çok daha yavaş asker topluyor
