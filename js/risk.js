@@ -15,7 +15,7 @@ export function riskHesabi(o, a, b) {
   const kayip = cl(.5 / Math.pow(Math.max(.3, oran), 1.1), .04, .9); ekle('Bana neye mal olur?', `ordumun %${Math.round(kayip * 100)} kadarı`, -kayip * 45);
   if (nk) ekle('Nükleer risk var mı?', nukleer(B) ? 'karşımdaki nükleer güç' : 'yardımcıları nükleer güç', -nk * (nukleer(A) ? 38 : 70));
   // 3. Ekonomim dayanır mı?
-  const amb = Math.min(.45, o.tepkililer(a, b, 38).reduce((t, c) => t + cl(c.gsyh / 90000, 0, .25), 0)), ay = A.para / Math.max(.01, (A.gider || .1) * 1.5 - (A.gelir || 0) * (1 - amb)); if (amb > .02) ekle('Dünya ne der?', `ambargo gelirimi %${Math.round(amb * 100)} azaltır`, -amb * 75);
+  const amb = Math.min(.45, o.tepkililer(a, b, 38).reduce((t, c) => t + cl(c.gsyh / 90000, 0, .25), 0)), ay = A.para / Math.max(.01, (A.gider || .1) * (a === o.ben ? 1.1 : 1.5) - (A.gelir || 0) * (1 - amb)); if (amb > .02) ekle('Dünya ne der?', `ambargo gelirimi %${Math.round(amb * 100)} azaltır`, -amb * 75);
   if (ay > 0 && ay < 12) ekle('Param yeter mi?', `hazinem ${Math.max(0, Math.round(ay))} ay dayanır`, -(12 - ay) * 1.6);
   // 4. Ben ne durumdayım?
   if (A.istikrar < 60) ekle('Ne durumdayım?', `istikrarım %${Math.round(A.istikrar)}`, -(60 - A.istikrar) * .7); if (baska) ekle('Başka cephem var mı?', 'zaten savaştayım', -28);

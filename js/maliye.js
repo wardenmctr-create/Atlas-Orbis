@@ -14,6 +14,10 @@ export const maliye = {
     const B = this.ben; if (B < 0 || this.gun % 30 !== 15 || this.ek.surgun || !this.var(B)) return; const C = this.C[B]; if (this.malAcik()) this.malBak();
     if (C.para < 0 && this.gun - (this.ek.malG ?? -999) > 360) { this.ek.malG = this.gun; this.yaz(`Kasa boşaldı, ${ekli(C.ad, 'in')} maaşları taksitle ödeniyor. Giderler kısıldığı için hazine her ay biraz toparlanacak.`, 'kriz', [B]); }
   },
+  /** yoksul ülkede asker de ucuzdur: başlangıç ordusu gelirin üçte birinden çoğunu yemez */
+  maasKat(c) { if (c.i !== this.ben) return 1; const t = (c.ordu0 || c.ordu) * .0016 * c.teknik; return t > 0 && c.gelir > 0 ? cl(.34 * c.gelir * 25 / (c.vergi || 25) / t, .02, 1) : 1; },
+  /** bin askeri silah altına almanın bedeli */
+  kaydPara(c) { return .012 * this.C[c].teknik * (c === this.ben ? cl(this.C[c].mk ?? 1, .25, 1) : 1); },
   /** cephede alınan yerlerden gelen aylık para: barışa kadar sürer */
   isgalGelir(c) { return c === this.ben && this.gnmE ? Math.min(this.gnmE * .06 / 12, this.C[c].gsyh * .02 / 12) : 0; },
   /** oyuncunun gideri. Ordu büyüyünce yalnız ordunun masrafı artar; kasa boşsa maaşlar taksitlenir, açık kendi kendine büyümez */
