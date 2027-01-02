@@ -187,3 +187,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Doğal afetler: deprem, yanardağ, kasırga, sel, kuraklık, orman yangını kendi bölgelerinde olur, haritada görünür; yardım eden ülkeyle ara düzelir
 - [x] Bekleyen emirler: para, istikrar, asker, tarih, mevsim, savaş, isyan, afet ve şehir şartları; anlaşılmayan şart uygulanmaz, söylenir
 - [x] Bağlı ülke kurarken bayrağını da tasarla
+- [x] Miras: yedi uzun yol, üç kademe, unvan ve kürsü sahnesi

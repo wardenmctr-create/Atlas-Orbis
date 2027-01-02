@@ -1,5 +1,5 @@
 // Tek telefonda ikili: iki kişi aynı dünyada sırayla 30'ar gün oynar. Kişiye ait her şey sıra değişince saklanır.
-const AL = ['hedefler', 'olay', 'teklifler', 'sohbet', 'puan', 'sonOlaylar'], EK = ['surgun', 'krz', 'haf', 'senet', 'engel', 'bask', 'halk', 'durum', 'dEski', 'foto', 'fotG', 'terc', 'kroki', 'sira', 'anit', 'joker', 'blof', 'bas', 'casus', 'borc', 'kusG', 'anaG', 'koltukG', 'ozel'];
+const AL = ['hedefler', 'olay', 'teklifler', 'sohbet', 'puan', 'sonOlaylar'], EK = ['mir', 'surgun', 'krz', 'haf', 'senet', 'engel', 'bask', 'halk', 'durum', 'dEski', 'foto', 'fotG', 'terc', 'kroki', 'sira', 'anit', 'joker', 'blof', 'bas', 'casus', 'borc', 'kusG', 'anaG', 'koltukG', 'ozel'];
 const bos = () => ({ hedefler: [], olay: null, teklifler: [], sohbet: { no: 0, l: [], kota: {} }, puan: 0, sonOlaylar: [], ek: { bas: [], casus: 0 } });
 const isaret = o => { for (const c of o.C) c.oyuncu = 0; const K = o.ek.iki; if (K) o.C[K.l[1 - K.s]].oyuncu = 1; };
 export const ikiSure = 30;
