@@ -1,0 +1,7 @@
+// Haritanın fotoğrafı: ekranda görünen harita, altında ülkenin topu, adı ve tarihiyle tek resim olur.
+import { topCiz } from './simge.js'; import { dosyaYolla } from './arkadas.js';
+export function fotoCek(z, o) {
+  z.iste = 1; z.sonIm = ''; if (z.m) z.kareGL(performance.now()); const W = z.t.width, H = z.t.height, K = W / z.G, T = document.createElement('canvas'), s = Math.round(64 * K); T.width = W; T.height = H + s; const c = T.getContext('2d'); if (z.m) c.drawImage(z.m.t, 0, 0, W, H); c.drawImage(z.t, 0, 0);
+  c.fillStyle = '#12282E'; c.fillRect(0, H, W, s); c.save(); c.translate(0, H); c.scale(K, K); const C = o.ben >= 0 ? o.C[o.ben] : null, tr = o.tarih().toLocaleDateString('tr', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); let x = 16; if (C) { topCiz(c, C, 36, 32, 46); x = 70; } c.textBaseline = 'alphabetic'; c.fillStyle = '#fff'; let b = 21; const ad = C?.ad || 'Dünya', yer = z.G - x - 126; do c.font = `800 ${b}px "Alegreya Sans",sans-serif`; while (c.measureText(ad).width > yer && --b > 13); c.fillText(ad, x, 29, yer); c.font = '500 15px "Alegreya Sans",sans-serif'; c.fillStyle = '#FFFFFFC0'; c.fillText(tr, x, 50); c.textAlign = 'right'; c.font = '800 16px "Alegreya Sans",sans-serif'; c.fillStyle = '#F5C84E'; c.fillText('ATLAS ORBIS', z.G - 14, 38); c.restore(); return T;
+}
+export async function fotoYolla(z, o) { const T = fotoCek(z, o), b = await new Promise(r => T.toBlob(r, 'image/png')); return b ? dosyaYolla(b, `atlas-orbis-${o.tarih().toISOString().slice(0, 10)}.png`) : 'Bu cihaz fotoğraf çekemedi.'; }
