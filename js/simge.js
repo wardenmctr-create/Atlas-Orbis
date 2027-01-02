@@ -1,5 +1,5 @@
 // Haritadaki 3D birlikler. Tek bir boş countryball vardır; bayrak, ülke ekrana ilk geldiğinde koddan giydirilir.
-import { EN, sar, Y as ENLEM } from './harita.js'; import { BIRIM, km } from './kuvvet.js'; import { cag } from './komut.js'; import { topArabasi, yelkenli, sapka, eskiResim } from './eski.js';
+import { EN, sar, Y as ENLEM } from './harita.js'; import { BIRIM, km } from './kuvvet.js'; import { cag } from './komut.js'; import { bayrakZ } from './bayrakci.js'; import { topArabasi, yelkenli, sapka, eskiResim } from './eski.js';
 const AR = ['tank', 'arazi', 'topcu', 'heli', 'hss', 'fuze', 'ucak', 'siha', 'iha', 'gemi', 'denizalti', 'cikarma', 'ucakgemi'], K = 104, FW = 96, FH = 72, CB = 168, R = 57.5, OX = 84, OY = 90;
 const KIRPIK = new Set('ca fr gr ch az jp cz cn dk id fi kr es kg hu kktc sg pa cl bm'.split(' '));
 let arac, cb, bay, BN = 0, BK = 0, BL = [], OL = [], hazir = 0; const toplar = new Map(), al = u => new Promise((r, h) => { const i = new Image(); i.onload = () => r(i); i.onerror = h; i.src = u; });
@@ -8,10 +8,14 @@ export async function simgeYukle(b) {
   // sade bayraklar çizim kodundan, armalılar görselden gelir; ikisi tek tabloda birleşir
   const ks = Math.ceil(b.n / 16) * FH, rs = Math.ceil((BL.length - b.n) / 16) * FH; bay = document.createElement('canvas'); bay.width = 16 * FW; bay.height = ks + rs; const g = bay.getContext('2d'); g.drawImage(kod, 0, 0, 16 * FW, ks); g.drawImage(res, 0, ks); BN = b.n; BK = ks / FH * 16; hazir = 1;
 }
+/** tasarlanan bayrağı tablonun sonuna ekler; 'zdene' kutusu tasarım ekranında hep yeniden boyanır */
+function ekle(k, ciz = k) { let n = BL.indexOf(k); if (n < 0) n = BL.push(k) - 1; const q = ciz.split('-'), orta = ['duz', 'isin', 'dikey', 'ikid', 'capraz', 'iki'].includes(q[1]); OL[n] = orta && q[5] === 'hilal' && OL[BL.indexOf('tr')] || [1.5, 2, .75, orta && !['yok', 'hilal'].includes(q[5]) ? -.3 : 0]; const [x, y] = yeri(n); if (y + FH > bay.height) { const e = document.createElement('canvas'); e.width = bay.width; e.height = y + FH * 3; e.getContext('2d').drawImage(bay, 0, 0); bay = e; } const g = bay.getContext('2d'); g.clearRect(x, y, FW, FH); bayrakZ(g, ciz, x, y, FW, FH); return n; }
+const sira = k => { const n = BL.indexOf(k); return n < 0 && hazir && k?.[0] === 'z' && k[1] === '-' ? ekle(k) : n; };
+export function denemeTopu(k, kirpik, b) { if (!hazir) return ''; ekle('zdene', k); toplar.delete('zdenefalse'); toplar.delete('zdenetrue'); return topResim({ bayrak: 'zdene', kirpik, renk: '#888888' }, b); }
 const yeri = n => { const k = n < BN ? n : BK + n - BN; return [k % 16 * FW, (k >> 4) * FH]; }, sinif = new Map();
 /** listelerdeki bayrak: gerçek oranında, ince çerçeveli; her bayrak bir kez çizilip stil kuralı olarak saklanır */
 export function bayrakSinif(k) {
-  const n = BL.indexOf(k); if (!hazir || n < 0) return ''; if (sinif.has(n)) return sinif.get(n); const ad = 'bay-' + n, en = OL[n][0], w = Math.round(Math.min(70, 46 * en)), h = Math.round(w / en), c = document.createElement('canvas'), [x, y] = yeri(n), X = (72 - w) >> 1, Y = (48 - h) >> 1; c.width = 72; c.height = 48; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+  const n = sira(k); if (!hazir || n < 0) return ''; if (sinif.has(n)) return sinif.get(n); const ad = 'bay-' + n, en = OL[n][0], w = Math.round(Math.min(70, 46 * en)), h = Math.round(w / en), c = document.createElement('canvas'), [x, y] = yeri(n), X = (72 - w) >> 1, Y = (48 - h) >> 1; c.width = 72; c.height = 48; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
   if (k !== 'np') { g.fillStyle = '#0003'; g.fillRect(X - 1, Y - 1, w + 2, h + 2); g.clearRect(X, Y, w, h); } g.drawImage(bay, x + .6, y + .6, FW - 1.2, FH - 1.2, X, Y, w, h);
   let s = document.getElementById('bayStil'); if (!s) { s = document.createElement('style'); s.id = 'bayStil'; document.head.append(s); } s.sheet.insertRule(`.${ad}{background-image:url(${c.toDataURL()});--b:${(48 / h).toFixed(2)}}`); sinif.set(n, ad); return ad;
 }
@@ -20,7 +24,7 @@ export const kodu = c => c.k === 'CYN' ? 'kktc' : c.bayrak;
 export const kirpikVar = c => c.kirpik ?? KIRPIK.has(kodu(c));
 /** ülkenin countryball'u: boş topun beyaz ve siyah çizimi arasında bayrağın rengi karıştırılır, ışık ve gözler aynen kalır */
 export function top(c) {
-  if (!hazir) return null; const kod = kodu(c), kr = !!kirpikVar(c), ad = (BL.includes(kod) ? kod : c.renk) + kr; let t = toplar.get(ad); if (t) return t;
+  if (!hazir) return null; const kod = kodu(c), kr = !!kirpikVar(c), ad = (sira(kod) >= 0 ? kod : c.renk) + kr; let t = toplar.get(ad); if (t) return t;
   t = document.createElement('canvas'); t.width = t.height = CB; const g = t.getContext('2d', { willReadFrequently: true }); g.drawImage(cb, kr ? -2 * CB : 0, 0); const W = g.getImageData(0, 0, CB, CB); g.clearRect(0, 0, CB, CB); g.drawImage(cb, kr ? -3 * CB : -CB, 0); const S = g.getImageData(0, 0, CB, CB).data, w = W.data, n = BL.indexOf(kod);
   let f = null; const rk = /^#(..)(..)(..)/.exec(c.renk || '#8899aa')?.slice(1).map(x => parseInt(x, 16)) || [136, 153, 170]; if (n >= 0) { const q = document.createElement('canvas'); q.width = FW; q.height = FH; const e = q.getContext('2d', { willReadFrequently: true }); const [bx, by] = yeri(n); e.fillStyle = '#fff'; e.fillRect(0, 0, FW, FH); e.drawImage(bay, bx + .5, by + .5, FW - 1, FH - 1, 0, 0, FW, FH); f = e.getImageData(0, 0, FW, FH).data; }
   const [en, G, ax, ay] = OL[n] || [1.5, 2, .75, 0]; for (let y = 0; y < CB; y++) for (let x = 0; x < CB; x++) { const i = 4 * (y * CB + x); if (!w[i + 3]) continue; let r = rk; if (f) { const u = Math.min(FW - 1.01, Math.max(0, ((x - OX) / R / G + ax) / en * FW - .5)), v = Math.min(FH - 1.01, Math.max(0, ((y - OY) / R / G - ay + .5) * FH - .5)), a = u | 0, b = v | 0, p = u - a, q = v - b, j = 4 * (b * FW + a); r = [0, 1, 2].map(k => (f[j + k] * (1 - p) + f[j + 4 + k] * p) * (1 - q) + (f[j + 4 * FW + k] * (1 - p) + f[j + 4 * FW + 4 + k] * p) * q); } else if (Math.abs((y - OY) / R + .05) < .3) r = [245, 245, 240]; for (let k = 0; k < 3; k++) w[i + k] = S[i + k] + Math.max(0, w[i + k] - S[i + k]) * Math.pow(r[k] / 255, .9); w[i + 3] = Math.max(w[i + 3], S[i + 3]); }
@@ -71,7 +75,7 @@ const isaretler = () => isaret ||= { tank: new Path2D('M1 9h14l-1.800 3.200H2.80
 const gucM = new WeakMap(), gucu = (o, b) => { let g = gucM.get(b); if (!g || g.g !== o.gun || g.a !== b.asker || g.em !== b.em) gucM.set(b, g = { g: o.gun, a: b.asker, em: b.em, v: o.birlikGuc(b) }); return g.v; };
 export const gucYaz = n => n >= 1e4 ? (n / 1e3).toLocaleString('tr', { maximumFractionDigits: n < 1e5 ? 1 : 0 }) + 'B' : n.toLocaleString('tr');
 const tipi = b => b.s === 'kara' ? (b.gemide ? 'deniz' : yuz(b)[0] === 'fuze' ? 'fuze' : 'tank') : b.s, tipCiz = (c, b, x, y, k, renk) => { const P = isaretler(), t = tipi(b); c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = renk; c.fill(t === 'tank' && (cag.yil && !(b.kv.tank > 0) || !(b.kv.tank > 0) && b.kv.topcu > 0) ? ESKI : t === 'tank' && !(b.kv.tank > 0) ? PIYADE : P[t]); c.restore(); };
-function bayrakCiz(c, u, x, y, w, h) { const n = BL.indexOf(kodu(u)); if (n < 0) { c.fillStyle = u.renk; c.fillRect(x, y, w, h); return; } const [a, b] = yeri(n); c.imageSmoothingQuality = 'high'; c.drawImage(bay, a + 1, b + 1, FW - 2, FH - 2, x, y, w, h); }
+function bayrakCiz(c, u, x, y, w, h) { const n = sira(kodu(u)); if (n < 0) { c.fillStyle = u.renk; c.fillRect(x, y, w, h); return; } const [a, b] = yeri(n); c.imageSmoothingQuality = 'high'; c.drawImage(bay, a + 1, b + 1, FW - 2, FH - 2, x, y, w, h); }
 /** uzaktan künye: yarı saydam siyah kare, üstte bayrak, altta ağırlıklı sınıfın işareti ve birliğin gücü */
 function kunyeCiz(c, x, y, b, u, n, biz, dus, sec, coklu) {
   const en = Math.max(.9, Math.min(1.9, OL[BL.indexOf(kodu(u))]?.[0] || 1.5)); c.font = '800 13px "Alegreya Sans",sans-serif'; const yw = n ? c.measureText(n).width : 0, bh = n ? 17 : 13, bw = Math.round(bh * en), w = Math.max(bw + 8, n ? yw + 25 : 0), h = n ? 39 : 20, X = Math.round(x - w / 2), Y = Math.round(y - h / 2);

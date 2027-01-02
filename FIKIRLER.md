@@ -174,3 +174,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Ülkeler kendileri de pazarlık getirir: petrol, tank, ambargo, batınca şehir satma; parası alınan ambargoyu kaldırmak itibar yer
 - [x] Kayıt yuvaları: ad vererek saklama, yeni oyunda eskisi silinmez, her yılbaşı kendiliğinden kopya
 - [x] Emirle oyun yönetimi: koyu tema, uydu harita, kayıtlar, hız; boykot, yurda dönüş, beyin göçü, gazilere destek
+- [x] Kendi ülkeni kur: ad, renk, 13 desen ve 14 simgeyle bayrak tasarımı, şehir, bölge ya da bütün ülkeden başlama; yeni doğan ülkelere kendi bayrağı
