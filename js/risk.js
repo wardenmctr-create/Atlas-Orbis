@@ -9,6 +9,7 @@ export function riskHesabi(o, a, b) {
   const A = o.C[a = o.efendi(a)], B = o.C[b = o.efendi(b)], il = o.iliski(a, b), kom = o.komsuUlkeler(a), kb = o.komsuUlkeler(b), soru = [], ekle = (s, c, p) => soru.push({ s, c, p: Math.round(p) });
   // 1. Gücüm yeter mi? Kimler yardıma gelir?
   let yardim = 0, nk = nukleer(B) ? 1 : 0; const gel = []; for (const c of o.C) { const p = o.savasaGirer(a, b, c.i); if (!p) continue; const yakin = kom.has(c.i) || kb.has(c.i) ? .8 : Math.min(.35, 5 * Math.pow(c.donanma, .6) / (c.ordu + 1)); yardim += guc(c) * p * yakin; if (nukleer(c)) nk = Math.max(nk, p * .7); if (p > .25) gel.push(c); }
+  if (a !== o.ben && o.ben >= 0 && o.usVar(o.ben, b) && !gel.includes(o.C[o.ben])) { yardim += guc(o.C[o.ben]) * .2; gel.push(o.C[o.ben]); }
   const baska = o.savasta(a).length, zir = c => o.birlikleri(c.i, 'kara').length ? o.zirh(o.birlikleri(c.i, 'kara').map(x => [x, 1])) : .8, bm = o.h.merkez, G = guc(A) * zir(A) * o.havaEtki(a, b, B.baskent >= 0 ? [bm[2 * B.baskent], bm[2 * B.baskent + 1]] : null) * (baska ? .45 : 1), D = guc(B) * zir(B) * 1.12 * (o.savasta(b).length ? .6 : 1), oran = G / (D + yardim + .5), sans = Math.pow(oran, 2.2) / (Math.pow(oran, 2.2) + 1.3);
   ekle('Gücüm yeter mi?', `kazanma ihtimali %${Math.round(sans * 100)}`, (sans - .55) * 90); if (gel.length) ekle('Kimler yardıma gelir?', o.adlar(gel.sort((x, y) => y.ordu - x.ordu)), -Math.min(20, gel.length * 3));
   // 2. Ne kaybederim?

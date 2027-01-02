@@ -7,7 +7,7 @@ Object.assign(OLAYLAR, {
     ['Yolu kapalı tut', 'İsteyen biraz kırılır, tarafsız kalırsın', (o, c) => { o.iliskiEkle(o.ben, c.u, -6); return 'Sınır kapısındaki çay ocağı açık, yol kapalı.'; }]] }
 });
 export const gecit = {
-  izinli(c, k) { const d = this.ek.izn?.[this.efendi(c) + ',' + this.efendi(k)]; return d > this.gun; },
+  izinli(c, k) { const d = this.ek.izn?.[this.efendi(c) + ',' + this.efendi(k)]; return d > this.gun || this.usVar(this.efendi(c), this.efendi(k)); },
   /** c ülkesinin ordusu k'nin elindeki toprakta yürüyebilir mi, oradan saldırabilir mi? */
   gecer(c, k) { return this.dost(c, k) || this.muttefik(c, k) || this.izinli(c, k); },
   izinYaz(c, u) { (this.ek.izn ||= {})[c + ',' + u] = this.gun + SURE; const D = [...this.dusmanlar(c)].map(x => this.efendi(x)).filter((x, i, l) => l.indexOf(x) === i && x !== u); for (const d of D) if (this.var(d)) this.iliskiEkle(u, d, -18); this.yaz(`${this.C[u].ad}, ${ekli(this.C[c].ad, 'in')} ordusuna yol verdi.`, 'iliski', [c, u]); },

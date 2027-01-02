@@ -237,3 +237,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Ticaret gemileri haritada gidip gelir, deniz yolları gösterilir (js/gemi.js); ülke planları küçük modelde hafifledi
 - [x] Şart defteri: ülke sohbette şart koşar, oyuncu yapınca sözünü kendiliğinden tutar (js/sart.js); "sınırdan askerleri çek" emri
 - [x] Claude kapalıyken de ülkeler kendi derdine göre şart koşar; "cepheden çekil" emri
+- [x] Yurt dışı askerî üsler: dost ülkede kira ile üs, asker yollama, caydırıcılık, ev sahibi saldırıya uğrayınca karar, üs olayları (js/us.js); yirmi kadar gündelik emir düzeltmesi
