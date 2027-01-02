@@ -194,3 +194,5 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Emirler birbirini hatırlıyor: "aynısını Gürcistan'a da yap", "20 tane daha", "biraz düşür", "eski haline getir", "onunla ittifak yap"
 - [x] "İptal et": sipariş, vergi, proje, bekleyen emir ve yürüyüş geri alınıyor; siparişe iptal düğmesi
 - [x] "100 milyon gönder" artık milyar göndermiyor, küçük paralar milyonla yazılıyor; "kaç tankım var" tek sayı söylüyor
+- [x] "Barış yap" alınan toprağı sormadan geri vermiyor; karşı taraf hepsini vermezse verebileceği kısmı söylüyor ("verdiklerini al")
+- [x] Savaş soruları: "barış isterler mi", "savaş ne zaman biter", "ne kadar kaybettik", "Halep kimde"; "hepsini al", "Almanya'dan silah al"
