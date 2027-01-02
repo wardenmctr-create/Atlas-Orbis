@@ -234,3 +234,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Maliye bakanı, ordu giderinin iki kez sayılmaması, kendi kendine kapanan açık, 14 ticaret anlaşması, işgal geliri (js/maliye.js)
 - [x] Claude sohbeti: düz yazı biçimi, akan cevap, hata olunca oyunun kendi aklı
 - [x] Yoksul ülkede ucuz asker: 200 ülkenin hiçbiri oyuna ekside başlamıyor; danışmana kurmay hesabı
+- [x] Ticaret gemileri haritada gidip gelir, deniz yolları gösterilir (js/gemi.js); ülke planları küçük modelde hafifledi
