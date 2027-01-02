@@ -202,3 +202,6 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] 1815/1938/1985 emirleri: Waterloo, Maginot, top dök, süvari birliği, perestroyka, Küba'ya füze yerleştir; ordusu biten ülkede bozuk sayı hatası giderildi
 - [x] Devlet bütçesi: okul, yol, sağlık, bilim, kültür ve savunmaya her ay pay (Ekonomi > Bütçe ya da "okullara bütçeden pay ayır"); etkisi birikir, kesilince söner
 - [x] "Enflasyon ne durumda", "ihracatı artır" ve "Amazon'u koru" anlaşılıyor; danışman boşta duran parayı hatırlatıyor
+- [x] Arkadaş ligi: haftanın özeti (lider, en iyi oyun, en çok toparlayan, en sadık oyuncu), paylaşılan metinde de var
+- [x] Sohbet: yeni yıl kutlaması, yardım teklifi, akıl verme, özür isteme, "beni nasıl buluyorsun", sır, fiyat sorma ve yarı fiyat pazarlığı
+- [x] "Maginot hattını aş", "Varşova Paktı'nı topla", "işçileri sustur" emirleri
