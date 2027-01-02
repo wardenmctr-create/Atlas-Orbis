@@ -178,3 +178,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Tanınma: kurulan ülkeyi dünya tek tek tanır, elçilik istenir, eski sahip hak iddia eder, yarısı tanıyınca Birleşmiş Milletler
 - [x] Haritanın fotoğrafını çek: ülkenin topu, adı ve tarihiyle tek resim, arkadaşa yolla
 - [x] Sohbette gerçek cevaplar: korku, silah sayısı, petrol, tahıl, dost, düşman, sır saklama, saldırı planını sızdırma, şiir
+- [x] Yeni emirler: savaş özeti, iki cepheden saldır, komşularla zirve, seçim yaptır, elektrik sat, generali görevden al
