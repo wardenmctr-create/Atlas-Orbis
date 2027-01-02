@@ -2,7 +2,7 @@
 import { DESEN, SIMGE, bayrakZ, coz, kodla, karisik } from './bayrakci.js'; import { denemeTopu } from './simge.js'; import { yerler, ulkeBul } from './emir.js'; import { sade } from './komut.js';
 const $ = i => document.getElementById(i);
 const tuval = (k, w, h) => { const c = document.createElement('canvas'), q = 2; c.width = w * q; c.height = h * q; c.style.width = w + 'px'; c.style.height = h + 'px'; bayrakZ(c.getContext('2d'), k, 0, 0, w * q, h * q); return c; };
-const bosBayrak = () => coz(karisik());
+export const bosBayrak = () => coz(karisik());
 /** bayrak ekranının içi; durum b nesnesinde tutulur */
 export const bayrakIc = () => `<div id="byO"></div><div class="bys" id="byD" aria-label="Desen"></div><div class="bys" id="byS" aria-label="Simge"></div><div class="byr">${['1. renk', '2. renk', '3. renk', 'Simge'].map((a, i) => `<label>${a}<input type="color" data-r="${i}"></label>`).join('')}</div><button type="button" id="byK">Karıştır</button>`;
 export function bayrakCanli(b, kirpik = () => 0) {

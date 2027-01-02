@@ -186,3 +186,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Dünya harikaları: 42 gerçek eser haritada, toprağı alan sahip olur; kendi eserini dik, adını koy, dünya rekoru kır; bot ülkeler de yarışır
 - [x] Doğal afetler: deprem, yanardağ, kasırga, sel, kuraklık, orman yangını kendi bölgelerinde olur, haritada görünür; yardım eden ülkeyle ara düzelir
 - [x] Bekleyen emirler: para, istikrar, asker, tarih, mevsim, savaş, isyan, afet ve şehir şartları; anlaşılmayan şart uygulanmaz, söylenir
+- [x] Bağlı ülke kurarken bayrağını da tasarla
