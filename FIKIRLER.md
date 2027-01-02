@@ -169,3 +169,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Ülkelerin devirleri: ekonomik atılım, durgunluk, iç karışıklık ve komşu karışınca taraf seçme
 - [x] Başka ülkeye silah satma; lider adıyla, konuşma diliyle yazılan emirler
 - [x] Fermanlar: genel af, memur zammı, yaz saati gibi 24 anlık iç emir
+- [x] Sohbette havadan sudan konuşma: 65 ülkenin sofrası, sporu, müziği, günü; konu dışı söze anlamlı cevap
