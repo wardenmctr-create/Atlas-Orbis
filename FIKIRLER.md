@@ -190,3 +190,4 @@ Hepsi oyuna girecek. Biten işaretlenir; yanında kısa not varsa fikrin nasıl 
 - [x] Miras: yedi uzun yol, üç kademe, unvan ve kürsü sahnesi
 - [x] Olumsuz emirler ("ittifakı bozma", "asker toplama"), yön tarifiyle asker kaydırma, rapor, anlamadığı işe para harcamadan önce sorma
 - [x] Panel açılınca haritanın yarım kalması (siyah şerit) kökünden çözüldü
+- [x] Sohbet: saldırma, geri çek, ne kadar verirsin, az, cimri, yemeğe gel, toprak ver, silah sat, dün ne dedin gibi yeni konular ve önceki cümleyi hatırlama
