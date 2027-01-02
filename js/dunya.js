@@ -103,6 +103,6 @@ export const dunya = {
   filmGunu() { const h = this.h, s = this.hakim; if (!this.filmOn || this.filmOn.length !== h.n) { const e = this.filmOn; this.filmOn = Int16Array.from(s.subarray(0, h.n)); if (!e) return; for (let p = 0; p < Math.min(e.length, h.n); p++) this.filmOn[p] = e[p]; } const on = this.filmOn, d = []; for (let p = 0; p < h.n; p++) if (s[p] !== on[p]) { d.push(p, on[p]); on[p] = s[p]; } if (!d.length) return; this.yaraEkle(d); const F = this.ek.film ||= []; F.push([this.gun, d]); let t = 0; for (let i = F.length - 1; i >= 0; i--) if ((t += F[i][1].length) > 36000) { F.splice(0, i + 1); break; } },
   // --- her gün ve her ay
   dunyaGunu() {
-    this.atesGunu(); if (this.gun % 10 === 0 || !this.filmOn) this.filmGunu(); if (this.gun % 30 === 0) { this.icAy(); this.koalisyonAy(); this.gozBak(); } const B = this.ben; if (B < 0) return; if (this.ek.surgun) { if (this.gun % 30 === 0) this.surgunAy(); return; } if (this.var(B)) this.sinirKrizGunu();
+    this.atesGunu(); if (this.gun % 10 === 0 || !this.filmOn) this.filmGunu(); if (this.gun % 30 === 0) { this.icAy(); this.koalisyonAy(); } if (this.gun % 30 === 7 || !this.gozde) this.gozBak(); const B = this.ben; if (B < 0) return; if (this.ek.surgun) { if (this.gun % 30 === 0) this.surgunAy(); return; } if (this.var(B)) this.sinirKrizGunu();
   }
 };

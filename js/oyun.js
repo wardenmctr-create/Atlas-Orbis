@@ -1,5 +1,5 @@
 // Oyun kuralları. Birim adım = 1 gün. Çizim ve arayüzden bağımsızdır; olaylar `bildir` ile dışarı verilir.
-import { taninma } from './taninma.js'; import { kendiBayragi } from './bayrakci.js'; import { iliskiGunu, birlikDurum, birlikGorus, birlikEkle } from './iliski.js'; import { Katman } from './harita.js';
+import './bicim.js'; import { taninma } from './taninma.js'; import { kendiBayragi } from './bayrakci.js'; import { iliskiGunu, birlikDurum, birlikGorus, birlikEkle } from './iliski.js'; import { Katman } from './harita.js';
 import { kuvvet, km } from './kuvvet.js';
 import { strateji } from './strateji.js'; import { girisim, NATO } from './girisim.js'; import { dunya as dunyaKat } from './dunya.js'; import { ciz as cizKat } from './ciz.js'; import { kurmay, TAKTIK } from './kurmay.js';
 import { gecit } from './gecit.js'; import { iklim } from './iklim.js'; import { devir } from './devir.js'; import { ferman } from './ferman.js'; import { riskHesabi, savasHesabi, nukleer } from './risk.js'; import { planIs, plan, unutma, dogal, ekli, anlasma } from './beyin.js';

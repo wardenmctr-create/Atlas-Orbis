@@ -27,7 +27,7 @@ export const kriz = {
   krizGunu() {
     const E = ek(this), a = E.a; if (!a) { if (this.gun % 10 !== 3) return; const d = this.tarih(), yil = d.getUTCFullYear(), ay = d.getUTCMonth(), ix = k => { const i = this.ix.get(k); return i !== undefined && this.var(i) ? i : undefined; }; if (this.cag === 1914 && yil === 1918 && ay === 2 && !E.t) { E.t = 1; this.krzBasla('salgin', ix('USA'), 'Büyük grip'); return; } if (this.cag === 1815 && yil === 1817 && ay === 7 && !E.t) { E.t = 1; this.krzBasla('salgin', ix('IND') ?? ix('GBR'), 'Kolera'); return; }
       if (!E.son) E.son = this.gun + 420 + this.sans() * 480 | 0; if (this.cag === 1914 && yil < 1919) return; if (this.gun >= E.son) { const t = E.gec === 'salgin' ? 'buhran' : E.gec === 'buhran' ? 'salgin' : this.sans() < .5 ? 'salgin' : 'buhran'; this.krzBasla(t); } return; }
-    if (this.gun % 5) return; if (a.t === 'salgin') this.salginAdim(a); else this.buhranAdim(a);
+    if (this.gun % 5 !== 3) return; if (a.t === 'salgin') this.salginAdim(a); else this.buhranAdim(a);
   },
   krzBitir(m) { const E = ek(this), a = E.a; E.gec = a.t; E.son = this.gun + 800 + this.sans() * 700 | 0; E.a = null; for (const c of this.C) { delete c.krz; delete c.bun; delete c.sal; } this.yaz(m, 'baris', []); if (this.ben >= 0) (E.es ||= []).push({ ad: a.ad, t: a.t, g: a.g, s: this.gun, o: a.olu || 0 }); },
   salginAdim(a) {
