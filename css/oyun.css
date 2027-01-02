@@ -132,3 +132,4 @@ body.panelli #haberler div:not(:last-child){display:none}
 .dsv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.dsv span{opacity:.5}.dsc{height:8px;border-radius:4px;background:var(--envY);margin-bottom:6px;overflow:hidden}.dsc i{display:block;height:100%;background:#D93A26}
 .krS{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--cizgi)}.krS small{display:block;color:var(--ikincil);font-size:14px;line-height:1.3}.krS button{flex:none}
 .pazD{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pazD button{min-height:44px;padding:4px 14px;font-size:15px;flex:1 1 auto}
+.yuz.cb{overflow:visible;background:none}.yuz.cb img{width:100%;height:auto;display:block}
